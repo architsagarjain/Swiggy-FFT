@@ -137,7 +137,7 @@ function rectChanged(a, b) {
 /** Beside the phone: each way in, and the tour chapter it plays. */
 const WAYS = [
   ['Gullak', 'Sets money aside for tight days', <Jar key="a" rows={4} size={138} />],
-  ['Split', 'Clears what you owe friends', <span key="b" className="way-coins"><img src={coin} alt="" /><img src={coin} alt="" /></span>],
+  ['Split', 'Settles up with friends', <span key="b" className="way-coins"><img src={coin} alt="" /><img src={coin} alt="" /></span>],
   ['Potli', 'A surprise meal at your hostel gate', <Potli key="c" size={168} stage={3} />],
   ['Khana Khaya?', 'Lets Ma pay for dinner', <MaAsks key="d" size={176} />],
 ];

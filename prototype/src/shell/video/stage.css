@@ -1,0 +1,46 @@
+/* Video mode on a wide screen. Everything is drawn in a 1920x1080 box, then fitted to the window. */
+.vback, .vfront { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.vback { z-index: 1; }
+.vfront { z-index: 60; }
+.stage:has(> .vback) .stage-phone-wrap { position: relative; z-index: 10; }
+.vbox { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; }
+.vscene { position: absolute; inset: 0; }
+
+.vtap { position: absolute; z-index: 90; width: 0; height: 0; pointer-events: none; }
+.vtap b, .vtap i { position: absolute; left: -27px; top: -27px; width: 54px; height: 54px; border-radius: 50%; }
+.vtap b { background: rgba(31, 26, 23, 0.42); border: 3.5px solid #fff; box-shadow: 0 6px 18px rgba(60, 20, 0, 0.35); }
+.vtap i { border: 4px solid #fff; background: rgba(255, 255, 255, 0.22); box-shadow: 0 0 0 4px #ff5200, 0 4px 18px rgba(120, 40, 0, 0.3); }
+
+.vcover { position: absolute; }
+.vcloth {
+  position: absolute; inset: 0;
+  background:
+    repeating-linear-gradient(97deg, rgba(120, 30, 0, 0) 0 120px, rgba(120, 30, 0, 0.07) 210px, rgba(255, 190, 140, 0.09) 262px, rgba(120, 30, 0, 0) 330px),
+    #ff5200 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='92' height='92'%3E%3Cg fill='%23ff6a26'%3E%3Cpath d='M46 34l8 12-8 12-8-12Z'/%3E%3Ccircle r='4'/%3E%3Ccircle cx='92' r='4'/%3E%3Ccircle cy='92' r='4'/%3E%3Ccircle cx='92' cy='92' r='4'/%3E%3C/g%3E%3C/svg%3E") center;
+}
+.vart { position: absolute; left: 1510px; top: 540px; }
+.vart > img { display: block; max-width: none; translate: 0; }
+.vart > img:only-child { margin-left: 0; }
+.vbubble { position: relative; padding: 44px 54px; border-radius: 56px 56px 56px 14px; background: #fff; color: var(--ink-1); font: 800 66px/1.05 var(--font); letter-spacing: -0.045em; white-space: nowrap; }
+
+.vtitle { position: absolute; left: 0; top: 0; width: max-content; max-width: 560px; transform-origin: 0 0; color: var(--ink-1); }
+.vtitle span { color: #a83200; }
+.vtitle strong { color: #ff5200; }
+.vtitle.white, .vtitle.white strong, .vtitle.white span { color: #fff; }
+.vwhen { display: flex; align-items: center; gap: 13px; margin-bottom: 11px; font: 700 21px/1 var(--font); letter-spacing: -0.02em; }
+.vwhen b { padding: 8px 12px; border-radius: 9px; font-weight: 800; background: var(--ink-1); color: #fff; }
+.vtitle strong { display: block; font: 800 62px/0.96 var(--font); letter-spacing: -0.055em; white-space: nowrap; }
+.vtitle p { margin-top: 11px; max-width: 420px; font: 700 23px/1.24 var(--font); letter-spacing: -0.02em; text-wrap: balance; }
+
+.vcap {
+  position: absolute; left: 50%; top: 948px; display: flex; gap: 0 0.25em; padding: 17px 32px 20px; border-radius: 22px;
+  background: var(--ink-1); color: #fff; font: 700 48px/1 var(--font); letter-spacing: -0.035em; white-space: nowrap;
+}
+.vcap .on { color: #ff8a4d; }
+
+.vend, .vend-in { position: absolute; inset: 0; }
+.vend-in { display: flex; flex-direction: column; align-items: center; justify-content: center; color: #fff; padding-bottom: 20px; }
+.vend h2 { margin-top: 34px; display: flex; gap: 0.22em; font: 800 150px/1 var(--font); letter-spacing: -0.06em; }
+.vend h2 span { display: inline-block; }
+.vend p { margin-top: 34px; display: flex; align-items: center; gap: 14px; font: 800 44px/1 var(--font); letter-spacing: -0.04em; }
+.vend svg { width: 46px; }

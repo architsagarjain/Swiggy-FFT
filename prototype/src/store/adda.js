@@ -18,7 +18,7 @@ export const initialAdda = () => ({
   homeFood: null, // the dinner Ma chose
   homeNote: '',
   outlet: null, // a real outlet the team chose to show as the Potli's maker
-  debt: { ...DEBT }, // what this student owes, or null once square
+  debt: { ...DEBT }, // what a friend owes this student, or null once square
   settledBy: null, // upi | order | both
   picks: { tried: [], asked: [], rated: {} },
   ops: { sold: 19, scanned: [], atGate: false, featured: [] },

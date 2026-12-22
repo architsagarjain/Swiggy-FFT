@@ -27,9 +27,9 @@ const STEPS = {
     ['dinner', 'gullakDinner', 'dinner-pay', 'Dinner, with nothing to pay', 'An order she would have skipped.', ({ state }) => dinnerPaid(state)],
   ],
   Split: [
-    ['open', 'adda', 'way-split', 'Riya owes Aman ₹100', 'Aman paid for four last week.', on('split')],
+    ['open', 'adda', 'way-split', 'Aman owes Riya ₹100', 'Riya paid for four last week.', on('split')],
     ['next', 'split', 'split-next', 'Nobody has to ask', 'UPI works too. Or the next order can settle it.', on('nextOrder')],
-    ['shares', 'nextOrder', 'next-order', 'Riya pays ₹200, Aman pays ₹0', 'The four shares still add up to ₹400.', null],
+    ['shares', 'nextOrder', 'next-order', 'Aman pays ₹200, Riya pays ₹0', 'The four shares still add up to ₹400.', null],
     ['pay', 'nextOrder', 'next-pay', 'Place the order', 'Simulated, so nothing is ordered.', has('split-done', 'nextOrder')],
   ],
   Potli: [

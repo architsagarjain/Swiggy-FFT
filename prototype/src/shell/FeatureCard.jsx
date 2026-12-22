@@ -20,7 +20,7 @@ export const MaAsks = ({ size = 220 }) => (
 /** One per tour chapter, in the deck's words: when, which fix, what it does, its picture. */
 export const FEATURES = {
   Gullak: { day: 'Day 16', fix: 1, line: 'Sets aside ₹25 an order, for when money is tight', art: <Jar rows={4} size={200} /> },
-  Split: { day: 'Day 18', fix: 2, line: 'The next order settles what she owes', art: <Faces /> },
+  Split: { day: 'Day 18', fix: 2, line: 'The next order settles what she’s owed', art: <Faces /> },
   Potli: { day: 'Day 21', fix: 3, line: 'A surprise meal for ₹119, at her hostel gate', art: <Potli size={250} /> },
   'Khana Khaya?': { day: 'Day 24', fix: 4, line: 'Ma pays for dinner from Kolkata', art: <MaAsks size={270} /> },
   'She goes back': { day: 'Day 30', line: 'The shop she loved, at full price', art: <Potli size={250} stage={3} /> },

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { useStore } from '../../store/store.jsx';
 import { potliById, soldOut, tonightsPick } from '../../store/adda.js';
@@ -79,10 +79,12 @@ function Pick({ pick }) {
 export function PotliOffer() {
   const { state, dispatch } = useStore();
   const { tonight } = state.adda;
-  const pick = tonightsPick(state.adda);
+  const paid = useRef(null); // once paid for, this page keeps showing it while it slides away
+  const pick = paid.current || tonightsPick(state.adda);
   const { bag } = pick;
   if (!bag) return <Page title="Potli"><NoPotli /></Page>;
   const claim = () => {
+    paid.current = pick;
     dispatch({ type: 'ADDA_POTLI_BUY' });
     dispatch({ type: 'REPLACE', screen: 'potliPass' });
   };

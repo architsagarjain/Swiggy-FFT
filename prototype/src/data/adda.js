@@ -101,8 +101,8 @@ export const PEOPLE = {
   zoya: { name: 'Zoya', hue: 275 },
   kabir: { name: 'Kabir', hue: 340 },
 };
-/** What Riya owes, from the group order Aman paid for. */
-export const DEBT = { from: 'you', to: 'aman', amt: SPLIT.riyaOwes };
+/** What Aman owes, from the group order Riya paid for. */
+export const DEBT = { from: 'aman', to: 'you', amt: SPLIT.amanOwes };
 
 // ---------------- Local Picks ----------------
 const p = (id, name, place, art, diet, allergens, local, all, locals, by, tip, foodId) => ({

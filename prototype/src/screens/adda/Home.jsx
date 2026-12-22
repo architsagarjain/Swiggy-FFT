@@ -27,7 +27,7 @@ export default function StudentHome() {
   const bag = tonightsBag(adda);
   const fixes = [
     ['gullak', 'Gullak', saved ? `${rs(saved)} set aside for a tight day` : 'Set money aside for a tight day', <Jar rows={Math.floor(saved / GULLAK.step)} size={37} />],
-    ['split', 'Split', debt ? `You owe ${PEOPLE[debt.to].name} ${rs(debt.amt)}` : 'You and Aman are square', <Avatar who="aman" size={46} />],
+    ['split', 'Split', debt ? `${PEOPLE[debt.from].name} owes you ${rs(debt.amt)}` : 'You and Aman are square', <Avatar who="aman" size={46} />],
     ['khana', 'Khana Khaya?', home === 'offered' ? 'Ma paid for your dinner' : 'Let Ma pay for dinner', <span className="ma-ava">Ma</span>],
   ];
   const again = AGAIN.map((id) => FOODS.find((f) => f.id === id)).filter((f) => suits(f, prefs));

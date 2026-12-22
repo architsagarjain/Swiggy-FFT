@@ -75,9 +75,9 @@ test('dinners suit the person, fit the budget and come from different shops', ()
 });
 test('jain food suits everyone', () => DIETS.forEach((diet) => assert.ok(suits({ diet: 'jain', allergens: [] }, { diet, allergies: [] }))));
 
-test('the next order adds up: 200 + 0 + 100 + 100 = 400', () => {
+test('the next order adds up: 0 + 200 + 100 + 100 = 400', () => {
   const rows = adjustNextOrder(SPLIT.nextOrder.total, Object.keys(PEOPLE), DEBT);
-  assert.deepEqual(rows.map((r) => [PEOPLE[r.id].name, r.pays]), [['Riya', 200], ['Aman', 0], ['Zoya', 100], ['Kabir', 100]]);
+  assert.deepEqual(rows.map((r) => [PEOPLE[r.id].name, r.pays]), [['Riya', 0], ['Aman', 200], ['Zoya', 100], ['Kabir', 100]]);
   rows.forEach((r) => assert.equal(r.pays, SPLIT.nextOrder[PEOPLE[r.id].name]));
   assert.equal(rows.reduce((n, r) => n + r.pays, 0), 400);
   assert.ok(adjustNextOrder(400, Object.keys(PEOPLE), null).every((r) => r.pays === 100));

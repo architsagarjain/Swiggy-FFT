@@ -14,7 +14,7 @@ const pop = (t, a, b) => { const s = clamp((t - a) / (b - a)) - 1; return 1 + 2.
 const mix = (a, b, v) => a + (b - a) * v;
 
 const END = 8.5;
-const BITS = [['₹25', 'set aside'], ['₹100', 'owed to a friend'], ['4 rolls', 'made fresh tonight']];
+const BITS = [['₹25', 'set aside'], ['₹100', 'owed by a friend'], ['4 rolls', 'made fresh tonight']];
 const THICK = 10; // slices that give the handset its depth
 const METAL = ['#454a54', '#8b919b', '#c3c8cd', '#7d828d', '#565a64', '#474c57', '#3d424c', '#5c616a', '#858993', '#3a3f49'];
 

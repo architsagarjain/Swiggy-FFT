@@ -15,7 +15,7 @@ Riya is 19, from Kolkata, and lives in a hostel. It’s the 15th, with ₹1,500 
 | | What it does | In Riya’s month |
 | --- | --- | --- |
 | **Gullak** | Sets aside ₹25 an order early in the month, for when money is tight | Day 16: ₹100 from four orders pays for tonight’s dinner |
-| **Split** | Shows who owes whom. Pay by UPI, or adjust in the next group order | Day 18: Riya pays ₹200, Aman pays ₹0, and they’re square |
+| **Split** | Shows who owes whom. Ask by UPI, or adjust in the next group order | Day 18: Aman owes ₹100, so this time Aman pays ₹200, Riya pays ₹0, and they’re square |
 | **Potli** | A surprise meal from a shop near campus, brought to the hostel gate | Day 21: ₹119 + ₹5.95 GST = ₹124.95, worth ₹200 or more |
 | **Khana Khaya?** | A parent in any city picks and pays for one dinner, and sees nothing else | Day 24: Ma pays from Kolkata |
 

@@ -15,13 +15,13 @@
   "split": {
     "firstOrder": 400,
     "people": 4,
-    "paidBy": "Aman",
-    "riyaOwes": 100,
+    "paidBy": "Riya",
+    "amanOwes": 100,
     "options": [
-      "Pay by UPI",
+      "Ask by UPI",
       "Adjust in next order"
     ],
-    "nextOrder": { "total": 400, "Riya": 200, "Aman": 0, "Zoya": 100, "Kabir": 100 }
+    "nextOrder": { "total": 400, "Riya": 0, "Aman": 200, "Zoya": 100, "Kabir": 100 }
   },
   "budget": { "left": 1500, "days": 15, "perDay": 100 },
   "tag": "Made fresh tonight",

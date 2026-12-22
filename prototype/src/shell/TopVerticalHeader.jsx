@@ -44,6 +44,8 @@ export default function TopVerticalHeader({ theme = 'food', active = 'food', chi
 
   return (
     <>
+      {/* keeps the clock and the SIMULATED label readable once the page scrolls under them */}
+      <div className="sb-mask" style={{ background: theme === 'food' ? '#e04300' : bgStyle }} />
       <div style={{ background: bgStyle, paddingTop: 'calc(var(--status-h) + 6px)' }}>
         <div className="row-b" style={{ padding: '0 16px 10px' }}>
           <button
