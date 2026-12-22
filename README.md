@@ -4,6 +4,7 @@
 
 **An interactive, end-to-end mobile web prototype re-imagining Swiggy for gated Indian university campuses (BITS Pilani pilot).**
 
+[![Live Prototype](https://img.shields.io/badge/Live_Demo-GitHub_Pages-FC8019?style=for-the-badge&logo=githubpages&logoColor=white)](https://architsagarjain.github.io/Swiggy-FFT/)
 [![React](https://img.shields.io/badge/React-18.3-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)](https://react.dev/)
 [![Vite](https://img.shields.io/badge/Vite-6.0-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vitejs.dev/)
 [![Framer Motion](https://img.shields.io/badge/Framer_Motion-11.18-0055FF?style=for-the-badge&logo=framer&logoColor=white)](https://www.framer.com/motion/)
@@ -163,9 +164,8 @@ Opening the prototype on a desktop viewport (`> 960px`) lets reviewers explore f
 
 ```text
 .
-├── .github/workflows/
-│   └── deploy.yml                  # Automated GitHub Pages CI/CD build & deploy
-├── docs/screenshots/               # Verified prototype screenshots displayed in README
+├── index.html                      # Redirects to docs/
+├── docs/                           # Built site served by GitHub Pages + README screenshots
 ├── Swiggy_Final_Master_Document.pdf
 ├── Swiggy Food for Thought 2.0 - Idea Brief.pdf
 └── prototype/
@@ -209,15 +209,7 @@ npm run build
 npm run preview
 ```
 
-To build for a subpath deployment (such as GitHub Pages):
-
-```bash
-# Linux / macOS
-VITE_BASE="/swiggy-student-hub/" npm run build
-
-# Windows PowerShell
-$env:VITE_BASE="/swiggy-student-hub/"; npm run build
-```
+To update the live site, build, copy `prototype/dist/` into `docs/`, and push to `main`.
 
 ---
 
