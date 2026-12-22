@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import './styles/tokens.css';
 import './styles/base.css';
 import './styles/components.css';
+import './styles/adda.css';
 import App from './App.jsx';
 
 // No StrictMode on purpose: its double-invocation in dev makes every MCP call

@@ -7,7 +7,7 @@ import MapCanvas from '../components/MapCanvas.jsx';
 import { AppBar, CheckItem } from '../components/UI.jsx';
 import {
   HubMark, BatchMark, IcClock, IcFlame, IcCoffee,
-  IcCheck, IcShield, IcChevron,
+  IcCheck, IcShield, IcChevron, IcUsers, IcWallet, IcPin,
 } from '../components/Icons.jsx';
 
 /* ======================================================================
@@ -23,8 +23,16 @@ const PITCH = [
   { Icon: IcCoffee, name: 'Spaces', metric: 'Free café desks' },
 ];
 
+const ADDA_PITCH = [
+  { Icon: IcFlame, name: 'Surprise Dabba', metric: '₹99, worth ₹200+' },
+  { Icon: IcUsers, name: 'Gang', metric: 'One cart, no maths' },
+  { Icon: IcWallet, name: 'Gullak and Broke Mode', metric: 'For the end of the month' },
+  { Icon: IcPin, name: 'Local Picks', metric: 'From students who know the city' },
+];
+
 export function HubIntro() {
-  const { dispatch } = useStore();
+  const { state, dispatch } = useStore();
+  const adda = state.adda.pending;
 
   return (
     <div style={{ position: 'absolute', inset: 0, background: '#fff' }}>
@@ -40,7 +48,7 @@ export function HubIntro() {
           </div>
           <div className="sp4" />
           <div style={{ font: '800 24px/1.2 var(--font)', color: '#fff', letterSpacing: '-.02em' }}>
-            Student Hub
+            {adda ? 'Adda' : 'Student Hub'}
           </div>
           <div style={{ font: '600 13px/1.4 var(--font)', color: 'rgba(255,255,255,.78)', marginTop: 4 }}>
             Free · {CAMPUS.shortName}
@@ -48,7 +56,7 @@ export function HubIntro() {
         </div>
 
         <div style={{ padding: 18 }}>
-          {PITCH.map(({ Icon, name, metric, mark }) => (
+          {(adda ? ADDA_PITCH : PITCH).map(({ Icon, name, metric, mark }) => (
             <div
               key={name}
               className="row gap3"
@@ -89,7 +97,7 @@ const ACCOUNTS = [
 ];
 
 export function SignIn() {
-  const { dispatch } = useStore();
+  const { state, dispatch } = useStore();
   const [stage, setStage] = useState('choose'); // choose | custom | consent | verifying
   const [picked, setPicked] = useState(null);
   const [customEmail, setCustomEmail] = useState('');
@@ -110,7 +118,7 @@ export function SignIn() {
     const res = await mcp('food', 'campus.verify_student', { email: picked.email, campusId: CAMPUS.id });
     setTimeout(() => {
       dispatch({ type: 'VERIFY', email: picked.email });
-      dispatch({ type: 'REPLACE', screen: 'hubAdded' });
+      dispatch({ type: 'REPLACE', screen: state.adda.pending ? 'addaPrefs' : 'hubAdded' });
     }, 1100);
     return res;
   };

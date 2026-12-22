@@ -1,0 +1,92 @@
+/* =========================================================
+   Adda: student mode
+   ========================================================= */
+.adda-switch {
+  display: flex; align-items: center; gap: 6px; height: 36px; padding: 0 5px 0 11px; border-radius: 999px;
+  font: 800 12px/1 var(--font); margin-left: auto; margin-right: 8px; flex: none;
+  background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.2); color: #fff;
+}
+.adda-switch.light { background: #fff; border-color: var(--line); color: var(--ink-2); }
+.adda-switch i { width: 36px; height: 24px; border-radius: 99px; background: rgba(140, 146, 158, 0.6); position: relative; transition: background 0.2s; }
+.adda-switch i::after { content: ''; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; transition: transform 0.2s; }
+.adda-switch.on i { background: var(--brand); }
+.adda-switch.on i::after { transform: translateX(12px); }
+
+.adda-pad { padding: 14px 14px 0; }
+.adda-stack { display: flex; flex-direction: column; gap: 12px; }
+.adda-card { background: #fff; border-radius: 18px; padding: 16px; width: 100%; text-align: left; display: block; }
+.adda-num { font: 800 30px/1 var(--font); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; color: var(--ink-1); }
+
+/* Tonight's Dabba: turmeric card, steel tiffin */
+.dabba-hero { position: relative; overflow: hidden; border-radius: 22px; background: #ffb52e; color: #2b0f06; width: 100%; text-align: left; display: block; }
+.dabba-hero .top { display: flex; padding: 18px 0 0 18px; min-height: 190px; }
+.dabba-hero .art { position: absolute; right: 2px; top: 20px; }
+.dabba-hero h2 { font: 800 27px/1.05 var(--font); letter-spacing: -0.03em; }
+.dabba-hero .price { font: 800 44px/1 var(--font); letter-spacing: -0.05em; }
+.dabba-hero .foot { display: flex; background: #2b0f06; color: #fff; padding: 12px 18px; align-items: center; justify-content: space-between; }
+.dabba-hero .foot b { font: 800 15px/1.2 var(--font); font-variant-numeric: tabular-nums; display: block; }
+.dabba-hero .foot span.l { font: 600 11px/1.3 var(--font); color: rgba(255, 255, 255, 0.72); }
+
+.facts { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.facts > div { background: #fff; padding: 11px 13px; }
+.facts .k { font: 600 11px/1.3 var(--font); color: var(--ink-4); }
+.facts .v { font: 700 14px/1.35 var(--font); color: var(--ink-2); margin-top: 2px; }
+
+.set-line { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips button { min-height: 40px; padding: 0 15px; border-radius: 999px; border: 1.5px solid var(--line); background: #fff; font: 700 13px/1 var(--font); color: var(--ink-3); }
+.chips button.on { border-color: var(--brand); background: var(--brand-tint); color: #a34a00; }
+.pick-select { width: 100%; height: 48px; border-radius: 12px; border: 1.5px solid var(--line); background: #fff; padding: 0 12px; font: 600 15px/1 var(--font); color: var(--ink-2); }
+
+/* pass + scan + reveal */
+.steps { display: flex; gap: 6px; }
+.steps > div { flex: 1; font: 700 11px/1.3 var(--font); color: var(--ink-5); }
+.steps > div::before { content: ''; display: block; height: 5px; border-radius: 9px; background: var(--surface-3); margin-bottom: 7px; }
+.steps > .done { color: var(--ink-2); }
+.steps > .done::before { background: var(--green); }
+.night { position: absolute; inset: 0; background: radial-gradient(circle at 50% 38%, #6d2a0c 0%, #2b0f06 58%, #1a0803 100%); color: #fff; overflow: hidden; }
+.viewfinder { position: relative; width: 250px; height: 250px; border-radius: 28px; display: grid; place-items: center; background: #3a3f49; overflow: hidden; }
+.viewfinder::after { content: ''; position: absolute; inset: 14px; border-radius: 20px; pointer-events: none;
+  background: linear-gradient(#fff, #fff) 0 0/34px 4px, linear-gradient(#fff, #fff) 0 0/4px 34px, linear-gradient(#fff, #fff) 100% 0/34px 4px, linear-gradient(#fff, #fff) 100% 0/4px 34px,
+    linear-gradient(#fff, #fff) 0 100%/34px 4px, linear-gradient(#fff, #fff) 0 100%/4px 34px, linear-gradient(#fff, #fff) 100% 100%/34px 4px, linear-gradient(#fff, #fff) 100% 100%/4px 34px; background-repeat: no-repeat; }
+.scanline { position: absolute; left: 22px; right: 22px; height: 3px; border-radius: 3px; background: var(--brand); box-shadow: 0 0 18px 4px rgba(252, 128, 25, 0.7); }
+.rays { position: absolute; left: 50%; top: 38%; width: 900px; height: 900px; margin: -450px; border-radius: 50%;
+  background: repeating-conic-gradient(rgba(255, 181, 46, 0.2) 0 9deg, transparent 9deg 20deg); -webkit-mask: radial-gradient(circle, #000 0, transparent 62%); mask: radial-gradient(circle, #000 0, transparent 62%); }
+.confetti { position: absolute; left: 50%; top: 38%; width: 8px; height: 14px; border-radius: 2px; }
+
+/* people */
+.ava { border-radius: 50%; display: grid; place-items: center; font: 800 14px/1 var(--font); color: #fff; flex: none; }
+.stars { display: flex; gap: 4px; }
+.stars button { width: 44px; height: 44px; font-size: 30px; line-height: 1; color: #d5d7de; }
+.stars button.on { color: #ffb52e; }
+.stars.dark button { color: rgba(255, 255, 255, 0.28); }
+.stars.dark button.on { color: #ffb52e; }
+
+/* phone-in-phone notice */
+.notice { background: #13161c; border-radius: 20px; padding: 16px; color: #fff; }
+
+/* parent page: deliberately not the Swiggy app */
+.parent { position: absolute; inset: 0; background: #fbf7ef; color: #2b2118; }
+.parent .btn { background: #1f6b45; }
+
+/* chart */
+.nights { display: flex; align-items: flex-end; gap: 8px; height: 150px; position: relative; }
+.nights button { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; height: 100%; font: 700 11px/1 var(--font); color: var(--ink-4); gap: 6px; }
+.nights .b { width: 100%; max-width: 26px; border-radius: 4px 4px 0 0; background: #f6b98a; transition: height 0.4s; }
+.nights .on .b { background: var(--brand-dark); }
+.nights .on { color: var(--ink-1); }
+.nights .goal { position: absolute; left: 0; right: 0; border-top: 1.5px dashed var(--ink-4); pointer-events: none; }
+.range { width: 100%; accent-color: var(--brand); height: 32px; }
+.tbl { width: 100%; border-collapse: collapse; font: 600 13px/1.35 var(--font); }
+.tbl th { text-align: right; font: 600 11px/1.3 var(--font); color: var(--ink-4); padding: 0 0 8px 8px; }
+.tbl td { text-align: right; padding: 9px 0 9px 8px; border-top: 1px solid var(--line-2); color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.tbl th:first-child, .tbl td:first-child { text-align: left; padding-left: 0; }
+
+.screen-root button:focus-visible, .screen-root select:focus-visible, .screen-root input:focus-visible { outline: 2.5px solid var(--blue); outline-offset: 2px; }
+
+.adda-card.row, .adda-card.row-b { display: flex; }
+.range { appearance: none; -webkit-appearance: none; background: linear-gradient(var(--surface-3), var(--surface-3)) center / 100% 6px no-repeat; border-radius: 6px; }
+.range::-webkit-slider-thumb { -webkit-appearance: none; width: 26px; height: 26px; border-radius: 50%; background: var(--brand); border: 3px solid #fff; box-shadow: 0 1px 5px rgba(0, 0, 0, 0.3); }
+.range::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; background: var(--brand); border: 3px solid #fff; }
+/* On a phone the floating tour button would sit on top of Adda's own buttons. */
+@media (max-width: 460px) { .coach-launcher.tucked { display: none; } }

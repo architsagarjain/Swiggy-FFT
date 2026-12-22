@@ -11,9 +11,10 @@ const NO_NAV = new Set([
   'splash', 'permission', 'signin', 'hubIntro', 'hubAdded',
   'checkout', 'payment', 'upiPin', 'processing', 'success',
   'tracking', 'aheadCheckout', 'spaceCheckout', 'search', 'account',
+  'addaPrefs', 'dabba', 'dabbaPass', 'dabbaScan', 'dabbaReveal', 'khanaParent',
 ]);
 
-const LIGHT_STATUS = new Set(['splash', 'processing', 'success', 'signin', 'food', 'dineout', 'scenes', 'hub']);
+const LIGHT_STATUS = new Set(['splash', 'processing', 'success', 'signin', 'food', 'dineout', 'scenes', 'hub', 'adda', 'dabbaScan', 'dabbaReveal']);
 
 export default function PhoneFrame() {
   const { state } = useStore();
@@ -24,7 +25,7 @@ export default function PhoneFrame() {
   const stageRef = useRef(null);
   const phoneRef = useRef(null);
   const [launching, setLaunching] = useState(
-    () => !matchMedia('(prefers-reduced-motion: reduce)').matches && !new URLSearchParams(location.search).has('skipIntro'),
+    () => !matchMedia('(prefers-reduced-motion: reduce)').matches && !['skipIntro', 'adda', 'gang', 'khana'].some((k) => new URLSearchParams(location.search).has(k)),
   );
 
   return (

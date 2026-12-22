@@ -420,7 +420,7 @@ export default function CoachOverlay({ mode, onModeChange, stageRef, phoneRef })
           <span>LIVE</span>
         </div>
 
-        <div className="coach-launcher" aria-label="Interactive product tour">
+        <div className={`coach-launcher${state.adda.on || state.adda.pending || state.stack.at(-1).screen === 'khanaParent' ? ' tucked' : ''}`} aria-label="Interactive product tour">
           <button className="coach-start-btn" onClick={startTour}>
             <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" style={{ marginLeft: 3 }} aria-hidden="true">
               <path d="M8 5.2v13.6c0 .7.8 1.1 1.4.8l10.8-6.8c.5-.3.5-1.1 0-1.5L9.4 4.4c-.6-.3-1.4.1-1.4.8z" />
@@ -435,7 +435,7 @@ export default function CoachOverlay({ mode, onModeChange, stageRef, phoneRef })
         </div>
 
         <div className="stage-features-text" aria-label="Student Hub features">
-          Batch<span className="stage-feat-dot">·</span>Ahead<span className="stage-feat-dot">·</span>Below Retail<span className="stage-feat-dot">·</span>Spaces
+          Batch<span className="stage-feat-dot">·</span>Ahead<span className="stage-feat-dot">·</span>Below Retail<span className="stage-feat-dot">·</span>Spaces<span className="stage-feat-dot">·</span>Adda
         </div>
       </>
     );

@@ -22,6 +22,12 @@ import { Orders, OrderDetail } from '../screens/Orders.jsx';
 import Account from '../screens/Account.jsx';
 import Economics from '../screens/Economics.jsx';
 import PartnerView from '../screens/PartnerView.jsx';
+import AddaHome, { AddaPrefs } from '../screens/adda/Home.jsx';
+import { DabbaDetail, DabbaPass, DabbaScan, DabbaReveal } from '../screens/adda/Dabba.jsx';
+import Gang, { GangJoin } from '../screens/adda/Gang.jsx';
+import Money, { KhanaParent } from '../screens/adda/Money.jsx';
+import Picks from '../screens/adda/Picks.jsx';
+import Backstage from '../screens/adda/Backstage.jsx';
 
 const REGISTRY = {
   splash: Splash,
@@ -68,12 +74,25 @@ const REGISTRY = {
   account: Account,
   economics: Economics,
   partnerView: PartnerView,
+
+  adda: AddaHome,
+  addaPrefs: AddaPrefs,
+  dabba: DabbaDetail,
+  dabbaPass: DabbaPass,
+  dabbaScan: DabbaScan,
+  dabbaReveal: DabbaReveal,
+  gang: Gang,
+  gangJoin: GangJoin,
+  money: Money,
+  khanaParent: KhanaParent,
+  picks: Picks,
+  backstage: Backstage,
 };
 
 /** Screens that slide up like a modal rather than pushing from the right. */
 const MODAL = new Set(['checkout', 'payment', 'upiPin', 'cart', 'aheadCheckout', 'spaceCheckout']);
 /** Screens that cross-fade (tab switches and full-bleed moments). */
-const FADE = new Set(['splash', 'permission', 'signin', 'hubAdded', 'processing', 'success', 'swiggy', 'food', 'instamart', 'dineout', 'scenes', 'hub', 'orders', 'account']);
+const FADE = new Set(['splash', 'permission', 'signin', 'hubAdded', 'processing', 'success', 'swiggy', 'food', 'instamart', 'dineout', 'scenes', 'hub', 'orders', 'account', 'adda', 'dabbaReveal', 'khanaParent']);
 
 export default function Navigator() {
   const { state } = useStore();

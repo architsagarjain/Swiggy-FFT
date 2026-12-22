@@ -24,9 +24,11 @@ export default function TopVerticalHeader({ theme = 'green', active = 'food', ch
     return () => clearTimeout(t);
   }, [state.hubSpotlight, dispatch]);
 
-  const isDark = theme === 'green' || theme === 'dark';
+  const isDark = theme === 'green' || theme === 'dark' || theme === 'adda';
   const bgStyle =
-    theme === 'green'
+    theme === 'adda'
+      ? 'linear-gradient(180deg, #2b0f06 0%, #4a1a08 100%)'
+      : theme === 'green'
       ? 'linear-gradient(180deg, #072919 0%, #0b3a24 100%)'
       : theme === 'dark'
         ? '#0b0d10'
@@ -45,14 +47,14 @@ export default function TopVerticalHeader({ theme = 'green', active = 'food', ch
   ];
 
   const activeBg =
-    theme === 'green'
+    theme === 'green' || theme === 'adda'
       ? 'rgba(255,255,255,0.13)'
       : theme === 'dark'
         ? '#1d2229'
         : '#ffffff';
 
   const inactiveBg =
-    theme === 'green'
+    theme === 'green' || theme === 'adda'
       ? 'rgba(0,0,0,0.22)'
       : theme === 'dark'
         ? '#14171c'
@@ -64,7 +66,7 @@ export default function TopVerticalHeader({ theme = 'green', active = 'food', ch
         <div className="row-b" style={{ padding: '0 16px 10px' }}>
           <button
             className="row gap1"
-            style={{ textAlign: 'left', maxWidth: '80%' }}
+            style={{ textAlign: 'left', minWidth: 0 }}
             onClick={() => setLocSheet(true)}
           >
             <div style={{ minWidth: 0 }}>
@@ -87,6 +89,17 @@ export default function TopVerticalHeader({ theme = 'green', active = 'food', ch
                   : CAMPUS.city}
               </div>
             </div>
+          </button>
+
+          <button
+            data-wt="adda-switch"
+            role="switch"
+            aria-checked={state.adda.on}
+            aria-label="Adda, student mode"
+            className={`adda-switch${state.adda.on ? ' on' : ''}${isDark ? '' : ' light'}`}
+            onClick={() => dispatch({ type: 'ADDA_TOGGLE' })}
+          >
+            Adda<i />
           </button>
 
           <button

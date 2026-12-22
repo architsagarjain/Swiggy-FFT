@@ -33,6 +33,26 @@ Standard urban food-delivery economics break down inside residential Indian univ
 
 ---
 
+## Adda: Student Mode
+
+Flip the **Adda** switch at the top of the Food screen. Shortcuts for a demo:
+
+| Link | Opens |
+| :--- | :--- |
+| [`?adda`](https://architsagarjain.github.io/Swiggy-FFT/docs/?adda) | Adda home, already set up |
+| [`?gang=4K7P`](https://architsagarjain.github.io/Swiggy-FFT/docs/?gang=4K7P) | Join a Gang |
+| [`?khana=d-th3&from=Aarav`](https://architsagarjain.github.io/Swiggy-FFT/docs/?khana=d-th3&from=Aarav) | The page a parent sees |
+
+- **Surprise Dabba:** ₹99 surplus bag matched to diet and allergies, safety details up front, weekly auto-claim, gate QR, reveal, rating. If nothing matches, no charge and a 99 Store suggestion.
+- **Gang:** shared cart by link or QR, running tally, and whoever owes most pays next.
+- **Money:** Gullak, Broke Mode and Khana Khaya.
+- **Explore:** Local Picks, with a starter list for new students.
+- **Behind the scenes:** outlet, rider and Swiggy screens. They share state with the student app, so listing bags adds stock and a claim adds to bags sold.
+
+Everything here is simulated: verification, payments, friends joining, the camera, and all prices and figures. The rules live in `prototype/src/lib/adda.js`; run `npm test` in `prototype` to check them.
+
+---
+
 ## Architecture & User Flows
 
 ### 1. Native Opt-In Flow (Zero Clutter for Non-Students)

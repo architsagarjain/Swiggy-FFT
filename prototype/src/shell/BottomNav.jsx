@@ -3,6 +3,7 @@ import { useStore, cartCount } from '../store/store.jsx';
 import {
   IcFork, IcBolt, IcChef, IcHeart, IcRefresh, IcGrid, IcFlame,
   IcTable, IcCoffee, IcTicket, IcClock, HubMark, BatchMark, IcReceipt,
+  IcHome, IcUsers, IcWallet, IcPin,
 } from '../components/Icons.jsx';
 
 /**
@@ -17,6 +18,16 @@ export default function BottomNav() {
   const { state, dispatch } = useStore();
   const top = state.stack[state.stack.length - 1]?.screen;
   const n = cartCount(state.cart);
+
+  if (state.tab === 'adda') {
+    const items = [
+      { id: 'adda', label: 'Tonight', Icon: IcHome, on: top === 'adda', action: () => dispatch({ type: 'TAB', tab: 'adda' }) },
+      ...[['gang', 'Gang', IcUsers], ['money', 'Money', IcWallet], ['picks', 'Explore', IcPin]].map(([screen, label, Icon]) => ({
+        id: screen, label, Icon, on: top === screen, action: () => dispatch({ type: 'TAB', tab: 'adda', screen }),
+      })),
+    ];
+    return <BarRow items={items} />;
+  }
 
   if (state.tab === 'instamart') {
     const items = [

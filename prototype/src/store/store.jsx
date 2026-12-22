@@ -8,6 +8,7 @@ import { shouldLock, lockReason, nextTierNudge, TAG_ALONG_WINDOW_S } from '../li
 import { makeOtp, makeOrderId } from '../lib/otp.js';
 import { fmtClock } from '../lib/time.js';
 import { walkMins } from '../lib/geofence.js';
+import { initialAdda, addaReducer, addaTick, dropCoin, bootFromUrl } from './adda.js';
 
 const DEMO_START_MINS = 20 * 60 + 8; // 8:08 PM — prime dinner-Batch hour
 
@@ -74,6 +75,9 @@ const initial = () => ({
   // ---- spaces ----
   spaceBooking: null,
 
+  // ---- Adda (student mode) ----
+  adda: initialAdda(),
+
   // ---- ui ----
   toasts: [],
   notifications: [],
@@ -113,19 +117,29 @@ function reducer(state, action) {
     case 'RESET_TO':
       return { ...state, stack: [{ screen: action.screen, params: action.params || {} }], sheet: null };
     case 'BACK':
-      return state.stack.length > 1 ? { ...state, stack: state.stack.slice(0, -1), sheet: null } : state;
-    case 'TAB':
+      if (state.stack.length < 2) return state;
       return {
         ...state,
-        tab: action.tab,
+        stack: state.stack.slice(0, -1),
+        sheet: null,
+        // Backing out of setup cancels the Adda switch.
+        adda: state.stack.length === 2 ? { ...state.adda, pending: false } : state.adda,
+      };
+    case 'TAB': {
+      // With Adda on, "Food" means the Adda home. Asking for a sub-tab still opens regular Food.
+      const tab = action.tab === 'food' && !action.sub && !action.screen && state.adda.on ? 'adda' : action.tab;
+      return {
+        ...state,
+        tab,
         foodNav: action.tab === 'food' ? (action.sub || 'food') : state.foodNav,
-        stack: [{ screen: action.screen || action.tab, params: {} }],
+        stack: [{ screen: action.screen || tab, params: {} }],
         sheet: null,
         hubSeen: action.tab === 'hub' ? true : state.hubSeen,
         hubJustAdded: action.tab === 'hub' ? false : state.hubJustAdded,
         hubPulse: action.tab === 'hub' ? false : state.hubPulse,
         hubSpotlight: action.tab === 'hub' ? false : state.hubSpotlight,
       };
+    }
     case 'FOOD_SUB':
       return { ...state, foodNav: action.sub };
     case 'SHEET':
@@ -327,6 +341,7 @@ function reducer(state, action) {
 
       let nextState = {
         ...state,
+        adda: dropCoin(state.adda),
         orders: [o, ...state.orders],
         activeOrderId: o.id,
         cart: null,
@@ -556,7 +571,7 @@ function reducer(state, action) {
       return tick(state, action.dt);
 
     default:
-      return state;
+      return action.type.startsWith('ADDA_') ? addaReducer(state, action, { toast: addToast, push }) : state;
   }
 }
 
@@ -566,6 +581,7 @@ function reducer(state, action) {
 function tick(state, dt) {
   let s = { ...state, tickCount: state.tickCount + 1 };
   s.simMins = state.simMins + dt / 60;
+  s.adda = addaTick(state.adda, dt);
 
   // --- Tag-Along offer window ---------------------------------
   if (s.tagAlong) {
@@ -721,7 +737,7 @@ function tick(state, dt) {
 const Ctx = createContext(null);
 
 export function StoreProvider({ children }) {
-  const [state, dispatch] = useReducer(reducer, undefined, initial);
+  const [state, dispatch] = useReducer(reducer, undefined, () => bootFromUrl(initial(), window.location.search));
   const raf = useRef({ last: 0, acc: 0 });
 
   useEffect(() => {
