@@ -185,7 +185,6 @@ Opening the prototype on a desktop viewport (`> 960px`) lets reviewers explore f
 .
 ├── index.html                      # Redirects to docs/
 ├── docs/                           # Built site served by GitHub Pages + README screenshots
-├── Swiggy_Final_Master_Document.pdf
 ├── Swiggy Food for Thought 2.0 - Idea Brief.pdf
 └── prototype/
     ├── index.html
@@ -235,7 +234,6 @@ To update the live site, build, copy `prototype/dist/` into `docs/`, and push to
 ## Case Reference Documents
 
 Included at the repository root for full competition context:
-- [`Swiggy_Final_Master_Document.pdf`](Swiggy_Final_Master_Document.pdf) — Complete campus unit economics, batching guardrails, and product design spec
 - [`Swiggy Food for Thought 2.0 - Idea Brief.pdf`](Swiggy%20Food%20for%20Thought%202.0%20-%20Idea%20Brief.pdf) — Problem framing and competition brief
 
 <div align="center">
