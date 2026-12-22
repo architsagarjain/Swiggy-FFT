@@ -14,8 +14,6 @@ const ICONS = {
 
 export default function Toasts() {
   const { state, dispatch } = useStore();
-  // Keep the top bar fully unobstructed while the surprise Student tab red circle is shown
-  if (state.hubSpotlight) return null;
   const visible = state.toasts.slice(-1);
   return (
     <div className="toasts">

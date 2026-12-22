@@ -7,7 +7,6 @@ import { inr, feeForCount } from '../lib/pricing.js';
 import { fmtClock, fmtCountdown } from '../lib/time.js';
 import { walkMins } from '../lib/geofence.js';
 import MapCanvas from '../components/MapCanvas.jsx';
-import McpChip from '../components/McpChip.jsx';
 import { AppBar, Callout, Bar, SecTitle, CheckItem, Sheet, BillRow } from '../components/UI.jsx';
 import {
   IcRider, IcPin, IcClock, IcShare, IcUsers, IcCheck, IcShield, IcChevron,
@@ -60,7 +59,6 @@ export default function Tracking({ orderId }) {
           title={headline}
           sub={`${order.id} · ${drop.name}`}
           onBack={() => dispatch({ type: 'TAB', tab: 'orders' })}
-          right={<McpChip tools={['track_food_order']} />}
         />
 
         {/* map */}
@@ -185,9 +183,9 @@ export default function Tracking({ orderId }) {
               </div>
             </div>
             {order.creditedBack > 0 && (
-              <div className="callout green" style={{ marginTop: 11 }}>
-                <div className="ci"><IcWallet size={15} stroke="var(--green)" /></div>
-                <div className="t-cap c-green grow">
+              <div className="callout ok" style={{ marginTop: 11 }}>
+                <div className="ci"><IcWallet size={15} stroke="var(--ok)" /></div>
+                <div className="t-cap c-ok grow">
                   {order.cod ? (
                     <><b>{inr(order.creditedBack)} saved</b> on Cash on Delivery ({order.batchCountAtJoin} to {batch.orderCount} orders)</>
                   ) : (
@@ -220,7 +218,7 @@ export default function Tracking({ orderId }) {
       {order.status === 'at_gate' && (
         <div className="cta-bar">
           <button
-            className="btn block lg green"
+            className="btn block lg ok"
             onClick={async () => {
               await mcp('food', 'get_food_delivery_status', { orderId: order.id, status: 'DELIVERED' });
               dispatch({ type: 'UPDATE_ORDER', id: order.id, patch: { status: 'delivered' } });
@@ -247,12 +245,12 @@ export default function Tracking({ orderId }) {
               dispatch({ type: 'TOAST', toast: { kind: 'ok', title: 'OTP forwarded', body: 'Rohit can collect your order at the Batch Point.' } });
             }}
           >
-            Forward to Rohit (Bhavan A, 214)
+            Forward to Rohit (Hostel A, 214)
           </button>
         }
       >
         <div className="col gap2">
-          {['Rohit · Bhavan A, 214', 'Ishaan · Bhavan A, 109', 'Neel · Bhavan B, 302'].map((p, i) => (
+          {['Rohit · Hostel A, 214', 'Ishaan · Hostel A, 109', 'Neel · Hostel B, 302'].map((p, i) => (
             <div key={p} className="card-flat row-b" style={{ padding: 13 }}>
               <div className="row gap3">
                 <div className="center" style={{ width: 34, height: 34, borderRadius: '50%', background: 'var(--surface-3)', color: 'var(--ink-4)', font: '700 13px/1 var(--font)' }}>
@@ -260,7 +258,7 @@ export default function Tracking({ orderId }) {
                 </div>
                 <div className="t-h3">{p}</div>
               </div>
-              {i === 0 && <span className="pill green">Nearest</span>}
+              {i === 0 && <span className="pill ok">Nearest</span>}
             </div>
           ))}
         </div>

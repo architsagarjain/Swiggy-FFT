@@ -171,3 +171,21 @@ export function joinNotice(batch, dropPointName) {
     `Collect with your OTP within 10m`,
   ];
 }
+
+// Stand-ins for Batches other students have open, so any restaurant has one.
+const OPEN_BATCHES = [
+  { suffix: 62, minsLeft: 24, timerMins: 30, orderCount: 6, value: 1420, cap: 3000 },
+  { suffix: 41, minsLeft: 11, timerMins: 15, orderCount: 4, value: 840, cap: 2400 },
+];
+
+/** The cheapest open Batch from this restaurant that closes within half an hour. */
+export function bestBatch({ cart, total, batches }) {
+  const live = batches.filter((b) => b.state === 'open' && !b.youIn && b.sourceId === cart.sourceId && b.secondsLeft > 60 && b.secondsLeft <= 31 * 60);
+  const others = OPEN_BATCHES.map((t) => ({
+    id: `B-${((cart.sourceId.charCodeAt(2) || 77) * 37 + t.suffix * 13) % 9000 + 1000}`,
+    orderCount: t.orderCount, value: t.value, cap: t.cap, secondsLeft: t.minsLeft * 60, timerTotalS: t.timerMins * 60, pickupClusters: 1,
+  })).filter((o) => !batches.some((b) => b.id === o.id));
+  return [...live.map((b) => ({ ...b, isExisting: true })), ...others]
+    .filter((b) => b.value + total <= b.cap)
+    .sort((a, b) => feeForCount(a.orderCount + 1) - feeForCount(b.orderCount + 1) || a.secondsLeft - b.secondsLeft)[0] || null;
+}

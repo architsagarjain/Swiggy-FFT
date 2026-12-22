@@ -1,10 +1,8 @@
 # Swiggy MCP — what this prototype uses, and what it asks for
 
 The prototype scoring criteria include *"use of the available Swiggy MCP
-capabilities"*. This file is the honest answer to that, and the same split is
-visible in the app: press **`M`** to open the MCP console, which logs every
-call with its server, tool, params, latency and result, tagged **LIVE TODAY**
-or **PROPOSED**.
+capabilities"*. This file lists what exists today
+and what is proposed.
 
 ---
 
@@ -21,8 +19,7 @@ That was a deliberate choice, not only a constraint. Two of the live tools —
 orders**, and none of the three servers exposes a cancel tool. A demo that can
 place a real biryani order at a judge's address is not a demo worth having.
 Both are flagged `guard: true` in the catalogue and hard-blocked unless
-`allowWriteTools` is switched on; you can watch them being blocked in the MCP
-console during the payment step.
+`allowWriteTools` is switched on.
 
 ---
 
@@ -100,7 +97,7 @@ Dineout's existing table-booking surface, pointed at the 3–7 PM dead zone.
 
 ---
 
-## 4. PROPOSED — 16 tools the campus layer needs
+## 4. PROPOSED — tools the campus layer needs
 
 These do not exist. They are the ask, and the prototype shows exactly what
 each one would return.
@@ -127,9 +124,8 @@ meals mapped onto scheduled Batch drops.
 ### Below-retail supply
 
 `surplus.list_bulk_unlocks`, `surplus.list_flash`,
-`surplus.list_closing_bags`, `surplus.join_unlock` — brand-funded hostel
-unlocks, dark-store flash surplus with best-before, and merchant closing bags
-with FSSAI, rating and allergen metadata.
+`surplus.join_unlock` — brand-funded hostel
+unlocks, dark-store flash surplus with best-before.
 
 ### Spaces
 
@@ -140,17 +136,4 @@ verified Wi-Fi speed, socket coverage, noise level and the off-peak window.
 
 `campus.verify_student`, `campus.geofence` — college-domain verification and
 the approved Batch Point set for a campus. Both are prerequisites for
-everything else: no verification, no Student Hub.
-
----
-
-## 5. Reading the console during the demo
-
-Open it with `M` at any point. Each row shows the server, the tool, the JSON
-params, the latency and a one-line result summary, with filters for **All**,
-**Live today** and **Proposed**. The three states worth pointing at on camera:
-
-- a green **LIVE** row — a tool that exists today, called with its real shape;
-- a violet **PROPOSED** row — the campus layer we are asking Swiggy to add;
-- a red **BLOCKED** row on `place_food_order`, with *"would place a real
-  order"* — the guard doing its job.
+everything else: no verification, no student mode.

@@ -18,14 +18,14 @@ export default function Picks() {
   const toggle = (l, id) => dispatch({ type: 'ADDA_PICK', list: l, id });
 
   return (
-    <Page title="Local Picks" sub="Rated by students who know Pilani">
+    <Page title="Local Picks" sub="Rated by people who know Gurugram">
       <div className="seg" style={{ background: '#e4e5ea' }}>
         <button className={tab === 'new' ? 'on' : ''} data-wt="picks-new" onClick={() => setTab('new')}>New here?</button>
         <button className={tab === 'all' ? 'on' : ''} data-wt="picks-all" onClick={() => setTab('all')}>All picks</button>
       </div>
       {tab === 'new' && list.length > 0 && (
         <div className="adda-card" data-wt="picks-starter">
-          <div className="t-h1">Your first {list.length} in Pilani</div>
+          <div className="t-h1">Your first {list.length} in Gurugram</div>
           <div className="t-body c4" style={{ marginTop: 4 }}>Start at the top. {done ? `${done} of ${list.length} tried.` : 'Tick them off as you go.'}</div>
         </div>
       )}
@@ -55,7 +55,7 @@ export default function Picks() {
               {food
                 ? <button className="btn sm grow" onClick={() => dispatch({ type: 'NAV', screen: 'restaurant', params: { id: food.rid } })}>Order</button>
                 : <button className="btn soft sm grow" aria-pressed={asked} onClick={() => toggle('asked', x.id)}>{asked ? 'We’ll ask them to join' : 'Not on Swiggy. Ask for it'}</button>}
-              <button className={`btn sm grow ${tried ? 'green' : 'ghost-dark'}`} aria-pressed={tried} onClick={() => toggle('tried', x.id)}>{tried ? '✓ Tried it' : 'Tried it'}</button>
+              <button className={`btn sm grow ${tried ? 'ok' : 'ghost-dark'}`} aria-pressed={tried} onClick={() => toggle('tried', x.id)}>{tried ? '✓ Tried it' : 'Tried it'}</button>
             </div>
             {local && (
               <div className="row-b" style={{ marginTop: 10 }}><span className="t-bodys c4">You’re local. Rate it</span><Stars value={picks.rated[x.id] || 0} onRate={(n) => dispatch({ type: 'ADDA_PICK_RATE', id: x.id, rating: n })} /></div>

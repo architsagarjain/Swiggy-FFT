@@ -1,0 +1,48 @@
+.intro {
+  position: absolute; inset: 0; z-index: 90; overflow: hidden; cursor: pointer;
+  background: #fff4e9; color: var(--ink-1);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(26px, 6vh, 56px);
+  animation: intro-lift 0.62s cubic-bezier(0.76, 0, 0.24, 1) 3.08s both;
+}
+.intro-day { display: flex; align-items: stretch; gap: clamp(8px, 1vw, 14px); height: clamp(96px, 19vh, 170px); }
+.intro-day i, .intro-day b {
+  display: flex; align-items: flex-end; border-radius: clamp(14px, 1.6vw, 24px); overflow: hidden;
+  font: 700 clamp(15px, 1.5vw, 22px)/1.1 var(--font); letter-spacing: -0.01em;
+}
+.intro-day i {
+  width: clamp(120px, 14vw, 210px); padding: clamp(12px, 1.3vw, 20px); background: #fff; color: var(--ink-3);
+  box-shadow: inset 0 0 0 1.5px #f3dfcd; animation: intro-drop 0.62s cubic-bezier(0.2, 1.25, 0.4, 1) both;
+}
+.intro-day i:nth-of-type(2) { animation-delay: 0.09s; }
+.intro-day i:nth-of-type(3) { animation-delay: 0.18s; }
+.intro-day i:nth-of-type(4) { animation-delay: 0.27s; }
+.intro-day b {
+  --gap: clamp(120px, 14vw, 210px);
+  width: 0; margin-left: calc(-1 * clamp(8px, 1vw, 14px)); align-items: center; justify-content: center;
+  background: #ff5200; color: #fff; animation: intro-gap-w 0.55s cubic-bezier(0.3, 1.35, 0.5, 1) 0.95s both;
+}
+.intro-day b span { animation: intro-pin-in 0.6s cubic-bezier(0.2, 1.4, 0.4, 1) 1.2s both; }
+.intro-day b svg { width: clamp(46px, 5.4vw, 78px); }
+.intro h1 { font: 800 clamp(38px, 6.2vw, 88px)/1 var(--font); letter-spacing: -0.045em; text-align: center; }
+.intro h1 span { display: inline-block; animation: intro-word 0.55s cubic-bezier(0.2, 0.9, 0.3, 1) 1.5s both; }
+.intro h1 span:last-child { color: #e64a00; animation-delay: 1.64s; }
+.intro-fill { position: absolute; left: 50%; top: 50%; width: 220vmax; height: 220vmax; margin: -110vmax; border-radius: 50%; background: #ff5200; animation: intro-fill 0.55s cubic-bezier(0.7, 0, 0.3, 1) 2.5s both; }
+.intro-pin { position: absolute; left: 50%; top: 50%; width: 104px; margin: -52px; animation: intro-pin-in 0.42s cubic-bezier(0.2, 1.4, 0.4, 1) 2.72s both; }
+.intro-skip { position: absolute; right: 20px; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); min-width: 64px; min-height: 44px; font: 700 14px/1 var(--font); color: var(--ink-3); animation: intro-skip 2.5s linear both; }
+
+@keyframes intro-drop { from { opacity: 0; transform: translateY(-46vh) rotate(-7deg); } }
+@keyframes intro-gap-w { from { width: 0; margin-left: calc(-1 * clamp(8px, 1vw, 14px)); } to { width: var(--gap); margin-left: 0; } }
+@keyframes intro-gap-h { from { height: 0; margin-top: -8px; } to { height: 112px; margin-top: 0; } }
+@keyframes intro-pin-in { from { opacity: 0; transform: translateY(-70px) scale(0.6); } }
+@keyframes intro-word { from { opacity: 0; transform: translateY(0.5em); } }
+@keyframes intro-fill { from { transform: scale(0); } }
+@keyframes intro-skip { 0%, 92% { opacity: 1; visibility: visible; } to { opacity: 0; visibility: hidden; } }
+@keyframes intro-lift { from { clip-path: inset(0 0 0 0); } to { clip-path: inset(0 0 100% 0); } }
+
+/* On a phone the day stacks up like a calendar. */
+@media (max-aspect-ratio: 1/1) {
+  .intro-day { flex-direction: column; height: auto; gap: 8px; width: min(76vw, 330px); }
+  .intro-day i { width: 100%; height: 58px; align-items: center; font-size: 17px; padding: 0 18px; }
+  .intro-day b { width: 100%; height: 0; margin: -8px 0 0; animation-name: intro-gap-h; }
+  .intro-day b svg { width: 56px; }
+}

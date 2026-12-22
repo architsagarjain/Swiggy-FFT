@@ -91,7 +91,7 @@ export const RESTAURANTS = [
   },
   {
     id: 'r-bakehouse',
-    name: 'Pilani Bake House',
+    name: 'Cyber Bake House',
     cuisines: ['Bakery', 'Desserts', 'Patisserie'],
     rating: 4.6,
     ratingCount: '3.8K',

@@ -15,7 +15,7 @@ body,
 body {
   font-family: var(--font);
   color: var(--ink-2);
-  background: #0f1115;
+  background: #fff4e9;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   overscroll-behavior: none;
@@ -109,11 +109,11 @@ svg {
 @keyframes liveBlink {
   0%, 100% {
     opacity: 1;
-    box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.7), 0 0 12px rgba(74, 222, 128, 0.9);
+    box-shadow: 0 0 0 0 rgba(255, 138, 60, 0.7), 0 0 12px rgba(255, 138, 60, 0.9);
   }
   50% {
     opacity: 0.35;
-    box-shadow: 0 0 0 6px rgba(74, 222, 128, 0), 0 0 4px rgba(74, 222, 128, 0.35);
+    box-shadow: 0 0 0 6px rgba(255, 138, 60, 0), 0 0 4px rgba(255, 138, 60, 0.35);
   }
 }
 
@@ -136,7 +136,7 @@ svg {
   width: 9px;
   height: 9px;
   border-radius: 50%;
-  background: #4ade80;
+  background: #ff8a3c;
   animation: liveBlink 1.3s ease-in-out infinite;
 }
 
@@ -156,7 +156,7 @@ svg {
   font: 600 12.5px/1.4 var(--font);
   color: rgba(255, 247, 237, 0.78);
   text-align: center;
-  max-width: 190px;
+  max-width: 250px;
   text-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
 }
 
@@ -217,6 +217,10 @@ svg {
   pointer-events: none;
   text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
 }
+
+.coach-chapters { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; justify-content: center; max-width: 260px; }
+.coach-chapters button { min-height: 36px; padding: 0 13px; border-radius: 999px; background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.24); color: #fff; font: 700 13px/1 var(--font); }
+.coach-chapters button:hover { background: rgba(255, 255, 255, 0.22); }
 
 .stage-feat-dot {
   margin: 0 9px;
@@ -786,3 +790,4 @@ svg {
 .body.pad-status:has(> .appbar) {
   padding-top: 0;
 }
+@media (max-width: 960px) { .coach-chapters { display: none; } }

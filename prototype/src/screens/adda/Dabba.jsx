@@ -56,7 +56,7 @@ export function DabbaHero() {
       </div>
       <div className="foot">
         {mine ? (
-          <div><b>{label}</b><span className="l">{dabba.phase === 'claimed' ? `Main Gate at ${fmtClock(pickup)}` : bag.outlet && dabba.phase === 'opened' ? bag.outlet : 'Scan the QR on the box'}</span></div>
+          <div><b>{label}</b><span className="l">{dabba.phase === 'claimed' ? `Cyberpark Gate at ${fmtClock(pickup)}` : bag.outlet && dabba.phase === 'opened' ? bag.outlet : 'Scan the QR on the box'}</span></div>
         ) : (
           <>
             <div><b>{bag.left} left</b><span className="l">for your diet</span></div>
@@ -103,7 +103,7 @@ export function DabbaDetail() {
           <div><div className="k">Contains</div><div className="v">{bag.allergens.length ? bag.allergens.join(', ') : 'None of the 5 we check'}</div></div>
           <div><div className="k">Made at</div><div className="v">{fmtClock(t.made)}</div></div>
           <div><div className="k">Eat by</div><div className="v">{fmtClock(t.eatBy)}</div></div>
-          <div><div className="k">Pick up</div><div className="v">Main Gate, {fmtClock(t.pickup)}</div></div>
+          <div><div className="k">Pick up</div><div className="v">Cyberpark Gate, {fmtClock(t.pickup)}</div></div>
           <div><div className="k">Outlet rating</div><div className="v">{bag.rating}★, name hidden</div></div>
         </div>
         <div className="t-bodys c4" style={{ margin: '10px 2px 0' }}>
@@ -163,7 +163,7 @@ export function DabbaPass() {
         </div>
         <div className="center" style={{ padding: '22px 0 8px' }}><Tiffin size={132} wiggle={phase === 'gate'} /></div>
         <div className="ta-c">
-          <div className="t-h1">{phase === 'claimed' ? `Main Gate, ${fmtClock(t.pickup)}` : phase === 'gate' ? 'Your Dabba is at Main Gate' : 'Collected'}</div>
+          <div className="t-h1">{phase === 'claimed' ? `Cyberpark Gate, ${fmtClock(t.pickup)}` : phase === 'gate' ? 'Your Dabba is at Cyberpark Gate' : 'Collected'}</div>
           <div className="t-bodys c4" style={{ marginTop: 4 }}>
             {phase === 'opened' ? `From ${dabba.bag.outlet}` : `${DROP_POINTS[0].walkMins[state.hostelId]} min walk from ${hostel.name}. No peeking till then.`}
           </div>
@@ -200,7 +200,7 @@ export function DabbaScan() {
             <QR text="ADDA-DABBA-D-4417" size={140} label="QR code on the Dabba box" />
           </motion.div>
           {hit
-            ? <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }} className="center" style={{ position: 'absolute', width: 72, height: 72, borderRadius: '50%', background: 'var(--green)', fontSize: 34, zIndex: 2 }}>✓</motion.div>
+            ? <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }} className="center" style={{ position: 'absolute', width: 72, height: 72, borderRadius: '50%', background: 'var(--ok)', fontSize: 34, zIndex: 2 }}>✓</motion.div>
             : <motion.div className="scanline" initial={{ top: 30 }} animate={{ top: [30, 214, 30] }} transition={{ duration: 2.4, repeat: Infinity }} />}
         </div>
         <button className="btn lg" data-wt="dabba-scan-btn" style={{ width: 250 }} disabled={hit} onClick={() => setHit(true)}>Scan</button>
@@ -221,7 +221,7 @@ const CONFETTI = Array.from({ length: 34 }, (_, i) => ({
   x: Math.cos(i * 2.4) * (90 + (i * 37) % 130),
   y: Math.sin(i * 2.4) * (80 + (i * 53) % 120) - 40,
   r: (i * 97) % 540,
-  c: ['#fc8019', '#ffb52e', '#1ba672', '#ffffff', '#e23744'][i % 5],
+  c: ['#fc8019', '#ffb52e', '#e65000', '#ffffff', '#e23744'][i % 5],
 }));
 
 export function DabbaReveal() {
@@ -297,7 +297,7 @@ export function DabbaReveal() {
             <div className="row-b">
               <div><div className="t-caps c4">Menu price</div><div className="adda-num">₹{worth}</div></div>
               <div><div className="t-caps c4">You paid</div><div className="adda-num">₹{DABBA_PRICE}</div></div>
-              <div><div className="t-caps c4">Saved</div><div className="adda-num c-green">₹{worth - DABBA_PRICE}</div></div>
+              <div><div className="t-caps c4">Saved</div><div className="adda-num c-ok">₹{worth - DABBA_PRICE}</div></div>
             </div>
             <div className="divider" style={{ margin: '15px 0 10px' }} />
             <div className="center col" data-wt="reveal-rate">

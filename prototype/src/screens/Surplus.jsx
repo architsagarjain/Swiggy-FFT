@@ -6,7 +6,6 @@ import { fmtClock } from '../lib/time.js';
 import FoodTile, { PackTile } from '../components/FoodTile.jsx';
 import { CartBar } from './Food.jsx';
 import { AppBar, SecTitle, Bar, AddControl } from '../components/UI.jsx';
-import { IcUsers } from '../components/Icons.jsx';
 
 export default function Surplus({ tab: initialTab = 'unlocks' }) {
   const { state } = useStore();
@@ -18,19 +17,19 @@ export default function Surplus({ tab: initialTab = 'unlocks' }) {
 
   useEffect(() => {
     mcp('im', 'surplus.list_bulk_unlocks', { hostelId: state.hostelId });
-    mcp('im', 'surplus.list_flash', { storeId: 'ds-pilani-1' });
+    mcp('im', 'surplus.list_flash', { storeId: 'ds-cyberpark-1' });
     // eslint-disable-next-line
   }, []);
 
   return (
     <div style={{ position: 'absolute', inset: 0, background: 'var(--surface-2)' }}>
       <div className="body pad-status has-nav">
-        <AppBar title="Below Retail" sub="Instamart pools and flash deals" />
+        <AppBar title="Group deals" sub="From Instamart" />
 
         <div style={{ background: '#fff', padding: '12px 16px', borderBottom: '1px solid var(--line-2)' }}>
           <div className="seg">
-            <button data-wt="surplus-tab-unlocks" className={tab === 'unlocks' ? 'on' : ''} onClick={() => setTab('unlocks')}>Bulk Unlocks</button>
-            <button data-wt="surplus-tab-flash" className={tab === 'flash' ? 'on' : ''} onClick={() => setTab('flash')}>Flash Surplus</button>
+            <button data-wt="surplus-tab-unlocks" className={tab === 'unlocks' ? 'on' : ''} onClick={() => setTab('unlocks')}>Buy together</button>
+            <button data-wt="surplus-tab-flash" className={tab === 'flash' ? 'on' : ''} onClick={() => setTab('flash')}>Flash deals</button>
           </div>
 
           <div
@@ -45,14 +44,8 @@ export default function Surplus({ tab: initialTab = 'unlocks' }) {
           >
             <span className="t-caps c3" style={{ fontWeight: 600 }}>
               {tab === 'unlocks'
-                ? 'Pay MRP now or wait ~30-40 min · BR Credits on fill'
-                : 'Single Pilani dark store · Sealed items'}
-            </span>
-            <span
-              className={`pill ${tab === 'unlocks' ? '' : 'green'}`}
-              style={{ fontSize: 9.5, fontWeight: 800, flex: 'none' }}
-            >
-              {tab === 'unlocks' ? 'No Batch' : 'Batch valid'}
+                ? 'Pay MRP now. If enough people join, you get the difference back.'
+                : 'Sealed items from one nearby dark store.'}
             </span>
           </div>
         </div>
@@ -76,16 +69,15 @@ function BulkUnlocks() {
   return (
     <div style={{ background: '#fff', padding: '14px 16px 18px' }}>
       <SecTitle
-        sub="Pay MRP now or notify once pool fills"
         right={
           state.brCredits > 0 ? (
-            <span className="pill green" style={{ fontWeight: 800 }}>
-              {inr(state.brCredits)} BR Credits
+            <span className="pill ok" style={{ fontWeight: 800 }}>
+              {inr(state.brCredits)} credits
             </span>
           ) : null
         }
       >
-        Hostel bulk pools
+        Your hostel is buying
       </SecTitle>
 
       <div className="col gap3">
@@ -98,7 +90,7 @@ function BulkUnlocks() {
           const watching = Boolean(notifySet[u.id]);
           const inCartQty = state.cart?.items.find((i) => i.id === u.productId)?.qty || 0;
           return (
-            <div key={u.id} className="card-flat" style={{ padding: 14, borderColor: hit || u.youIn ? 'var(--green)' : undefined }}>
+            <div key={u.id} className="card-flat" style={{ padding: 14, borderColor: hit || u.youIn ? 'var(--ok)' : undefined }}>
               <div className="row gap3" style={{ alignItems: 'center' }}>
                 <PackTile
                   seed={u.productId}
@@ -109,46 +101,28 @@ function BulkUnlocks() {
                   style={{ border: '1px solid var(--line-2)', background: '#f8f9fb', padding: 4 }}
                 />
                 <div className="grow" style={{ minWidth: 0 }}>
-                  <div className="row gap2" style={{ marginBottom: 3 }}>
-                    <span className="pill" style={{ fontSize: 9.5, fontWeight: 700, padding: '2px 7px' }}>
-                      Instamart
-                    </span>
-                    <span className="t-caps c5">{u.hostelName}</span>
-                  </div>
                   <div className="t-h3 ell">{u.title}</div>
-                  <div className="t-caps c5" style={{ marginTop: 2 }}>{u.pack}</div>
+                  <div className="t-caps c5" style={{ marginTop: 2 }}>{u.pack}, {u.hostelName}</div>
                   <div className="row gap2 wrap" style={{ marginTop: 5, alignItems: 'center' }}>
                     <span className="t-h3 c2">{inr(u.mrp)} now</span>
-                    <span className="pill green" style={{ fontSize: 9.5, fontWeight: 800 }}>
-                      Slashes to {inr(u.unlockPrice)} (+{inr(gapCredit)} BR Credits)
+                    <span className="pill ok" style={{ fontWeight: 700 }}>
+                      {inr(gapCredit)} back when it fills
                     </span>
                   </div>
                 </div>
               </div>
 
               <div className="sp3" />
-              <Bar pct={pct} tone={hit ? 'green' : ''} />
+              <Bar pct={pct} tone={hit ? 'ok' : ''} />
               <div className="row-b" style={{ marginTop: 7 }}>
-                <span className="t-caps c3" style={{ fontWeight: 600 }}>
-                  <IcUsers size={10} style={{ display: 'inline', marginRight: 3 }} />
-                  {u.joined} of {u.needed} joined · {left} left
+                <span className="t-bodys c3">
+                  {u.joined} of {u.needed} joined
                 </span>
-                <span className="t-caps c-brand" style={{ fontWeight: 700 }}>
-                  Est. {estTime} to fill
+                <span className="t-bodys c4">
+                  About {estTime} to go
                 </span>
               </div>
 
-              <div
-                data-wt={idx === 0 ? 'unlock-est-note' : undefined}
-                className="t-caps c4"
-                style={{ marginTop: 6, lineHeight: 1.35 }}
-              >
-                {u.youIn
-                  ? `Joined at ${inr(u.mrp)}. Notifies once ${left} more join (~${estTime}) to credit ${inr(gapCredit)} BR Credits.`
-                  : hit
-                    ? `Pool filled! Checkout now for ${inr(u.unlockPrice)} (+${inr(gapCredit)} BR Credits).`
-                    : `Est. ${estTime} for ${left} more order${left > 1 ? 's' : ''}. Pay ${inr(u.mrp)} now or wait for ${inr(u.unlockPrice)} alert.`}
-              </div>
 
               <div className="row gap2" style={{ marginTop: 11 }}>
                 <button
@@ -160,11 +134,11 @@ function BulkUnlocks() {
                     dispatch({
                       type: 'ADD_ITEM',
                       vertical: 'instamart',
-                      sourceId: 'ds-pilani-1',
-                      sourceName: 'Instamart · Pilani 1',
+                      sourceId: 'ds-cyberpark-1',
+                      sourceName: 'Instamart · Cyber City',
                       item: {
                         id: u.productId,
-                        name: `${u.title} (Bulk Pool)`,
+                        name: u.title,
                         price: u.mrp,
                         mrp: u.mrp,
                         unlockPrice: u.unlockPrice,
@@ -175,26 +149,18 @@ function BulkUnlocks() {
                         hue: u.hue,
                       },
                     });
-                    dispatch({
-                      type: 'TOAST',
-                      toast: {
-                        kind: 'campus',
-                        title: `Added at ${inr(u.mrp)} · Est. ${estTime}`,
-                        body: `Notifies you when ${left} more join, crediting +${inr(gapCredit)} to BR Credits.`,
-                      },
-                    });
                   }}
                 >
                   {u.youIn
-                    ? 'Paid & Joined'
+                    ? 'Joined'
                     : inCartQty > 0
-                      ? `In Cart (${inCartQty})`
-                      : `Buy now · ${inr(u.mrp)}`}
+                      ? `In cart (${inCartQty})`
+                      : `Join for ${inr(u.mrp)}`}
                 </button>
                 <button
                   data-wt={idx === 0 ? 'unlock-notify-first' : undefined}
                   className={`btn sm ${watching ? '' : 'ghost-dark'}`}
-                  style={{ padding: '0 10px', fontSize: 11 }}
+                  style={{ padding: '0 12px' }}
                   onClick={() => {
                     const next = !watching;
                     setNotifySet((prev) => ({ ...prev, [u.id]: next }));
@@ -203,14 +169,14 @@ function BulkUnlocks() {
                         type: 'TOAST',
                         toast: {
                           kind: 'ok',
-                          title: `Notify set for ${inr(u.unlockPrice)}`,
-                          body: `Est. ${estTime} for ${left} more students to unlock ${u.title}.`,
+                          title: `We’ll tell you at ${inr(u.unlockPrice)}`,
+                          body: `${left} more to go for ${u.title}.`,
                         },
                       });
                     }
                   }}
                 >
-                  {watching ? `Notifying ✓` : `Notify at ${inr(u.unlockPrice)}`}
+                  {watching ? '✓ We’ll tell you' : `Tell me at ${inr(u.unlockPrice)}`}
                 </button>
               </div>
             </div>
@@ -260,7 +226,7 @@ function FlashSurplus() {
                 qty={qty}
                 onAdd={() =>
                   dispatch({
-                    type: 'ADD_ITEM', vertical: 'instamart', sourceId: 'ds-pilani-1', sourceName: 'Instamart · Pilani 1',
+                    type: 'ADD_ITEM', vertical: 'instamart', sourceId: 'ds-cyberpark-1', sourceName: 'Instamart · Cyber City',
                     item: { id: f.productId, name: f.title, price: f.price, veg: true, hue: f.hue, flashSurplus: true },
                   })
                 }

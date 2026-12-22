@@ -8,13 +8,12 @@ import { Sheet } from '../components/UI.jsx';
 import {
   IcBack, IcDotsVert, IcPin, IcWallet, IcRefresh, IcCard, IcTicket,
   IcCrown, IcReceipt, IcTrain, IcBriefcase, HubMark, IcBookmark,
-  IcHeart, IcGift, IcInfo, IcChevron, IcUsers, IcShield,
+  IcHeart, IcGift, IcInfo, IcChevron, IcUsers, IcStore,
 } from '../components/Icons.jsx';
 
 /**
  * My Account — modeled directly on IMG_4563.PNG, IMG_4564.PNG, IMG_4565.PNG.
- * Tapping "Student Rewards" launches college verification and unlocks the
- * 5th top vertical tab ("Student Hub") back on the main Swiggy screen.
+ * "Student Rewards" is the second way into student mode, after the Adda switch.
  */
 export default function Account() {
   const { state, dispatch } = useStore();
@@ -31,7 +30,7 @@ export default function Account() {
           id: 'PAST-1',
           sourceId: 'r-burgerbay',
           title: 'Burger Bay',
-          area: 'Pilani Bazaar',
+          area: 'Cyber City',
           items: [
             { id: 'd-bb1', name: 'Classic Veg Burger', qty: 1, price: 99 },
             { id: 'd-bb3', name: 'Peri Fries', qty: 1, price: 89 },
@@ -140,7 +139,7 @@ export default function Account() {
                 </div>
                 <div className="t-caps c5" style={{ marginTop: 2 }}>
                   {state.verified
-                    ? 'Student Hub active on your top bar'
+                    ? 'Free with Student Rewards'
                     : 'Renew now to unlock exclusive benefits'}
                 </div>
               </div>
@@ -173,19 +172,14 @@ export default function Account() {
           {/* Verified Campus Settings (only once unlocked) */}
           {state.verified && (
             <div className="set-group" style={{ margin: '12px 0 0', borderRadius: 16 }}>
-              <button className="set-row" onClick={() => setSheet('hostel')}>
+              <button className="set-row" data-wt="account-prefs" onClick={() => go('addaPrefs')}>
                 <div className="ic"><IcUsers size={18} /></div>
-                <div className="tx"><b>Hostel</b><i>{hostel?.name} · {CAMPUS.shortName}</i></div>
+                <div className="tx"><b>Student preferences</b><i>Food, allergies and {hostel?.name}</i></div>
                 <IcChevron size={17} stroke="var(--ink-6)" />
               </button>
-              <button className="set-row" onClick={() => setSheet('drop')}>
-                <div className="ic"><IcPin size={18} /></div>
-                <div className="tx"><b>Default Batch Point</b><i>{drop?.name} · {drop?.walkMins[state.hostelId]} min walk</i></div>
-                <IcChevron size={17} stroke="var(--ink-6)" />
-              </button>
-              <button className="set-row">
-                <div className="ic"><IcShield size={18} /></div>
-                <div className="tx"><b>Batch COD eligibility</b><i>{state.noShows}/2 no-shows · COD active</i></div>
+              <button className="set-row" data-wt="account-backstage" onClick={() => go('backstage')}>
+                <div className="ic"><IcStore size={18} /></div>
+                <div className="tx"><b>Behind the scenes</b><i>Demo: outlet, rider and Swiggy screens</i></div>
                 <IcChevron size={17} stroke="var(--ink-6)" />
               </button>
             </div>
@@ -195,7 +189,7 @@ export default function Account() {
           <div className="set-group" style={{ margin: '12px 0 0', borderRadius: 16 }}>
             <Row icon={<IcCard size={19} />} title="Swiggy HDFC Bank Credit Card" />
             <Row icon={<IcTicket size={19} />} title="My Vouchers" />
-            <Row icon={<IcCrown size={19} />} title="Partner Rewards" badge="NEW" />
+            <Row icon={<IcCrown size={19} />} title="Partner Rewards" />
             <Row icon={<IcReceipt size={19} />} title="Account Statement" />
             <Row icon={<IcTrain size={19} />} title="Order Food on Train" />
             <Row icon={<IcBriefcase size={19} />} title="Corporate Rewards" />
@@ -204,7 +198,7 @@ export default function Account() {
             <button
               className="set-row"
               data-wt="student-rewards-row"
-              onClick={() => go(state.verified ? 'hub' : 'hubIntro')}
+              onClick={() => dispatch(state.adda.on ? { type: 'TAB', tab: 'adda' } : { type: 'ADDA_TOGGLE' })}
               style={{ padding: '15px 16px' }}
             >
               <div className="ic" style={{ color: state.verified ? 'var(--brand)' : 'var(--ink-2)' }}>
@@ -214,7 +208,7 @@ export default function Account() {
                 <b style={{ fontSize: 15 }}>Student Rewards</b>
               </div>
               {state.verified ? (
-                <span className="pill green" style={{ fontSize: 10, fontWeight: 800 }}>ACTIVE</span>
+                <span className="pill ok" style={{ fontSize: 10, fontWeight: 800 }}>ACTIVE</span>
               ) : (
                 <span className="tag-new">FREE</span>
               )}
@@ -251,10 +245,10 @@ export default function Account() {
                     <FoodTile seed={o.sourceId || 'r-burgerbay'} size={44} radius={10} />
                     <div>
                       <div className="t-h3">{o.title}</div>
-                      <div className="t-caps c5">{o.area || drop?.short || 'Pilani'}</div>
+                      <div className="t-caps c5">{o.area || drop?.short || 'Gurugram'}</div>
                     </div>
                   </div>
-                  <span className="t-cap c-green" style={{ fontWeight: 700 }}>
+                  <span className="t-cap c-ok" style={{ fontWeight: 700 }}>
                     {o.status === 'placed' ? 'In Batch' : 'Delivered ✓'}
                   </span>
                 </div>
@@ -307,23 +301,7 @@ export default function Account() {
         <div className="sp8" />
       </div>
 
-      <Sheet open={sheet === 'hostel'} onClose={() => setSheet(null)} title="Your hostel" sub={`${HOSTELS.length} hostels`}>
-        <div className="col gap2">
-          {HOSTELS.map((h) => (
-            <button
-              key={h.id}
-              className="card-flat row-b"
-              style={{ padding: 13, borderColor: h.id === state.hostelId ? 'var(--brand)' : undefined }}
-              onClick={() => { dispatch({ type: 'SET_HOSTEL', hostelId: h.id }); setSheet(null); }}
-            >
-              <span className="t-h3">{h.name}</span>
-              <span className="pill">{h.rooms} rooms</span>
-            </button>
-          ))}
-        </div>
-      </Sheet>
-
-      <Sheet open={sheet === 'drop'} onClose={() => setSheet(null)} title="Saved Addresses & Batch Points" sub="Campus pickup gates">
+      <Sheet open={sheet === 'drop'} onClose={() => setSheet(null)} title="Pickup points">
         <div className="col gap2">
           {DROP_POINTS.filter((d) => d.active).map((d) => (
             <button
@@ -364,7 +342,7 @@ function QuickBox({ icon, label, sub, onClick }) {
       <div>{icon}</div>
       <div style={{ marginTop: 8 }}>
         <div style={{ font: '700 11.5px/1.2 var(--font)', color: 'var(--ink-2)' }}>{label}</div>
-        {sub && <div style={{ font: '700 10px/1.2 var(--font)', color: 'var(--green-dark)', marginTop: 2 }}>{sub}</div>}
+        {sub && <div style={{ font: '700 10px/1.2 var(--font)', color: 'var(--ok-dark)', marginTop: 2 }}>{sub}</div>}
       </div>
     </button>
   );

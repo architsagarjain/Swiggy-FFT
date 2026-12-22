@@ -1,12 +1,12 @@
 // Campus model for the pilot site. Coordinates are a local 0–100 grid used by
-// the hand-drawn MapCanvas, not real geodata.
+// the hand-drawn MapCanvas, not real geodata. The hostels are sample names.
 
 export const CAMPUS = {
-  id: 'bits-pilani',
-  name: 'BITS Pilani',
-  shortName: 'Pilani Campus',
-  city: 'Pilani, Rajasthan',
-  domain: 'pilani.bits-pilani.ac.in',
+  id: 'masters-union',
+  name: 'Masters’ Union',
+  shortName: 'Masters’ Union',
+  city: 'DLF Cyberpark, Gurugram',
+  domain: 'mastersunion.org',
   // Geofence polygon on the 0–100 local grid
   fence: [
     [14, 12],
@@ -20,36 +20,36 @@ export const CAMPUS = {
 
 export const DROP_POINTS = [
   {
-    id: 'dp-main-gate',
-    name: 'Main Gate',
-    short: 'Main Gate',
+    id: 'dp-cyberpark',
+    name: 'Cyberpark Gate',
+    short: 'Cyberpark Gate',
     x: 50,
     y: 88,
-    walkMins: { 'bh-a': 6, 'bh-b': 5, 'bh-c': 8, 'bh-d': 7 },
-    note: 'Primary campus delivery gate, open 24 hours',
+    walkMins: { 'h-a': 6, 'h-b': 5, 'h-c': 8, 'h-d': 7 },
+    note: 'DLF Cyberpark, Udyog Vihar Phase 2, Gurugram',
     active: true,
   },
 ];
 
 export const HOSTELS = [
-  { id: 'bh-a', name: 'Bhavan A', x: 24, y: 26, rooms: 420 },
-  { id: 'bh-b', name: 'Bhavan B', x: 36, y: 20, rooms: 380 },
-  { id: 'bh-c', name: 'Bhavan C', x: 70, y: 22, rooms: 440 },
-  { id: 'bh-d', name: 'Bhavan D', x: 80, y: 40, rooms: 360 },
+  { id: 'h-a', name: 'Hostel A', x: 24, y: 26, rooms: 420 },
+  { id: 'h-b', name: 'Hostel B', x: 36, y: 20, rooms: 380 },
+  { id: 'h-c', name: 'Hostel C', x: 70, y: 22, rooms: 440 },
+  { id: 'h-d', name: 'Hostel D', x: 80, y: 40, rooms: 360 },
 ];
 
 export const LANDMARKS = [
-  { id: 'lib', name: 'Library', x: 50, y: 48, kind: 'block' },
-  { id: 'acad', name: 'Academic block', x: 58, y: 62, kind: 'block' },
-  { id: 'sports', name: 'Sports ground', x: 26, y: 62, kind: 'green' },
-  { id: 'market', name: 'Campus market', x: 40, y: 76, kind: 'block' },
+  { id: 'tower-a', name: 'Tower A', x: 50, y: 48, kind: 'block' },
+  { id: 'tower-c', name: 'Tower C', x: 58, y: 62, kind: 'block' },
+  { id: 'court', name: 'Courtyard', x: 26, y: 62, kind: 'open' },
+  { id: 'cafe', name: 'Food court', x: 40, y: 76, kind: 'block' },
 ];
 
 /** Off-campus pickup clusters the rider collects from. */
 export const PICKUP_CLUSTERS = [
-  { id: 'cl-1', name: 'Pilani Bazaar cluster', x: 16, y: 104, restaurants: 9 },
-  { id: 'cl-2', name: 'NH-709 strip', x: 74, y: 104, restaurants: 7 },
-  { id: 'cl-3', name: 'Instamart dark store · Pilani 1', x: 46, y: 108, restaurants: 1, darkStore: true },
+  { id: 'cl-1', name: 'Udyog Vihar cluster', x: 16, y: 104, restaurants: 9 },
+  { id: 'cl-2', name: 'Cyber City strip', x: 74, y: 104, restaurants: 7 },
+  { id: 'cl-3', name: 'Instamart dark store · Cyber City', x: 46, y: 108, restaurants: 1, darkStore: true },
 ];
 
 /**
@@ -70,7 +70,7 @@ export const CAMPUS_DEMAND = {
     23: 0.6, 0: 0.3,
   },
   dropPoints: {
-    'dp-main-gate': 1.0,
+    'dp-cyberpark': 1.0,
   },
 };
 

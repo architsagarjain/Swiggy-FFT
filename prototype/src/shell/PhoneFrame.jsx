@@ -8,13 +8,12 @@ import { useStore } from '../store/store.jsx';
 import Launch from '../intro/Launch.jsx';
 
 const NO_NAV = new Set([
-  'splash', 'permission', 'signin', 'hubIntro', 'hubAdded',
-  'checkout', 'payment', 'upiPin', 'processing', 'success',
-  'tracking', 'aheadCheckout', 'spaceCheckout', 'search', 'account',
+  'payment', 'upiPin', 'processing', 'success',
+  'tracking', 'spaceCheckout', 'search', 'account',
   'addaPrefs', 'dabba', 'dabbaPass', 'dabbaScan', 'dabbaReveal', 'khanaParent',
 ]);
 
-const LIGHT_STATUS = new Set(['splash', 'processing', 'success', 'signin', 'food', 'dineout', 'scenes', 'hub', 'adda', 'dabbaScan', 'dabbaReveal']);
+const LIGHT_STATUS = new Set(['processing', 'success', 'food', 'dineout', 'scenes', 'adda', 'dabbaScan', 'dabbaReveal']);
 
 export default function PhoneFrame() {
   const { state } = useStore();
@@ -29,7 +28,7 @@ export default function PhoneFrame() {
   );
 
   return (
-    <div ref={stageRef} className={launching ? 'stage launching' : coachMode === 'active' ? 'stage coach-active' : 'stage'}>
+    <div ref={stageRef} className={coachMode === 'active' ? 'stage coach-active' : 'stage'}>
       <div className="stage-phone-wrap">
         <div ref={phoneRef} className="phone">
           <div className="screen-root" style={{ '--cta-bottom': showNav ? 'calc(var(--nav-h) + max(0px, env(safe-area-inset-bottom, 0px) - 6px))' : '0px' }}>
@@ -49,7 +48,7 @@ export default function PhoneFrame() {
         stageRef={stageRef}
         phoneRef={phoneRef}
       />
-      {launching && <Launch stageRef={stageRef} phoneRef={phoneRef} finish={setLaunching} />}
+      {launching && <Launch finish={setLaunching} />}
     </div>
   );
 }

@@ -63,7 +63,7 @@ export function FoodHome({ initialSub = null }) {
   useEffect(() => {
     let live = true;
     mcp('food', 'search_restaurants', {
-      lat: 28.3639, lng: 75.5874, campus: CAMPUS.id, vegOnly: veg, sort: sort || undefined,
+      lat: 28.5005, lng: 77.0890, campus: CAMPUS.id, vegOnly: veg, sort: sort || undefined,
     }).then((r) => live && setData(r));
     return () => { live = false; };
   }, [veg, sort]);
@@ -94,7 +94,7 @@ export function FoodHome({ initialSub = null }) {
   };
 
   const isDarkSub = subTab === 'gourmet' || subTab === 'bolt';
-  const headerTheme = subTab === 'gourmet' ? 'dark' : subTab === 'bolt' ? 'dark' : subTab === 'all' ? 'green' : 'white';
+  const headerTheme = subTab === 'gourmet' ? 'dark' : subTab === 'bolt' ? 'dark' : subTab === 'all' ? 'food' : 'white';
 
   const baseFiltered = restaurants.filter((r) => {
     if (veg && !r.veg) return false;
@@ -109,11 +109,11 @@ export function FoodHome({ initialSub = null }) {
   const allFiltered = baseFiltered.filter((r) => (dealTab === 'fast' ? r.etaMins <= 26 : true));
 
   const subStripColor = subTab === 'all' || isDarkSub ? '#fff' : 'var(--ink-1)';
-  const subStripMuted = subTab === 'all' || isDarkSub ? 'rgba(255,255,255,0.68)' : 'var(--ink-4)';
+  const subStripMuted = subTab === 'all' || isDarkSub ? 'rgba(255,255,255,0.92)' : 'var(--ink-4)';
   const subStripBar = subTab === 'all' || isDarkSub ? '#fff' : 'var(--brand)';
 
   return (
-    <div style={{ position: 'absolute', inset: 0, background: subTab === 'gourmet' ? '#0b100e' : 'var(--surface-2)' }}>
+    <div style={{ position: 'absolute', inset: 0, background: subTab === 'gourmet' ? '#140c08' : 'var(--surface-2)' }}>
       <div className="body has-nav">
         <TopVerticalHeader theme={headerTheme} active="food">
           {/* Search + VEG Toggle */}
@@ -142,9 +142,9 @@ export function FoodHome({ initialSub = null }) {
                 height: 42,
                 padding: '0 10px',
                 borderRadius: 12,
-                background: veg ? '#1ba672' : isDarkSub ? '#1c2126' : '#fff',
+                background: veg ? '#e65000' : isDarkSub ? '#1c2126' : '#fff',
                 border: subTab === 'all' || isDarkSub ? '1px solid rgba(255,255,255,0.14)' : '1px solid var(--line)',
-                color: veg ? '#fff' : isDarkSub ? '#4fd0a0' : 'var(--green-dark)',
+                color: veg ? '#fff' : isDarkSub ? '#ffb27a' : 'var(--ok-dark)',
                 display: 'flex',
                 flexDirection: 'column',
                 alignItems: 'center',
@@ -159,7 +159,7 @@ export function FoodHome({ initialSub = null }) {
                   width: 24,
                   height: 11,
                   borderRadius: 99,
-                  background: veg ? '#fff' : '#d6ebe1',
+                  background: veg ? '#fff' : '#ffdcc4',
                   position: 'relative',
                 }}
               >
@@ -171,7 +171,7 @@ export function FoodHome({ initialSub = null }) {
                     width: 8,
                     height: 8,
                     borderRadius: '50%',
-                    background: '#1ba672',
+                    background: '#e65000',
                     transition: 'left 0.15s',
                   }}
                 />
@@ -222,7 +222,7 @@ export function FoodHome({ initialSub = null }) {
 
           {/* Hero Strip for Gourmet matching frame_021 */}
           {subTab === 'gourmet' && (
-            <div style={{ padding: '14px 16px 18px', background: 'linear-gradient(160deg, #0b100e 0%, #102a1f 100%)' }}>
+            <div style={{ padding: '14px 16px 18px', background: 'linear-gradient(160deg, #140c08 0%, #3a1a0a 100%)' }}>
               <div style={{ font: '800 32px/1 var(--font)', color: '#d7b46a', letterSpacing: '-.02em' }}>
                 gourmet
               </div>
@@ -287,14 +287,14 @@ export function FoodHome({ initialSub = null }) {
               <div className="seg" style={{ marginTop: 14, borderRadius: 999, padding: 4 }}>
                 <button
                   className={dealTab === 'min100' ? 'on' : ''}
-                  style={{ borderRadius: 999, fontWeight: 800, fontSize: 11.5, color: dealTab === 'min100' ? '#1ba672' : undefined }}
+                  style={{ borderRadius: 999, fontWeight: 800, fontSize: 11.5, color: dealTab === 'min100' ? '#e65000' : undefined }}
                   onClick={() => setDealTab('min100')}
                 >
                   MIN Rs. 100 OFF
                 </button>
                 <button
                   className={dealTab === 'fast' ? 'on' : ''}
-                  style={{ borderRadius: 999, fontWeight: 800, fontSize: 11.5, color: dealTab === 'fast' ? '#1ba672' : undefined }}
+                  style={{ borderRadius: 999, fontWeight: 800, fontSize: 11.5, color: dealTab === 'fast' ? '#e65000' : undefined }}
                   onClick={() => setDealTab('fast')}
                 >
                   FAST DELIVERY
@@ -311,7 +311,7 @@ export function FoodHome({ initialSub = null }) {
             </div>
 
             <button
-              onClick={() => dispatch({ type: 'NAV', screen: state.verified ? 'hub' : 'account' })}
+              onClick={() => dispatch({ type: 'NAV', screen: 'account' })}
               style={{
                 width: '100%',
                 background: 'linear-gradient(90deg, #132248 0%, #1d356b 100%)',
@@ -363,7 +363,7 @@ export function FoodHome({ initialSub = null }) {
             </div>
 
             <div style={{ background: '#fff', marginTop: 8, padding: '14px 16px 0' }}>
-              <SecTitle sub={`${allFiltered.length} restaurants, ${drop?.short || 'Main Gate'}`}>
+              <SecTitle sub={`${allFiltered.length} restaurants, ${drop?.short || 'Cyberpark Gate'}`}>
                 Restaurants to explore
               </SecTitle>
               <div className="hscroll" style={{ paddingBottom: 10 }}>
@@ -393,14 +393,14 @@ export function FoodHome({ initialSub = null }) {
 
         {/* ================= VIEW 2: GOURMET (frame_021) ================= */}
         {subTab === 'gourmet' && (
-          <div style={{ background: '#0b100e', minHeight: '100%', padding: '12px 16px 32px', color: '#fff' }}>
-            <div style={{ display: 'flex', background: '#1b2220', borderRadius: 999, padding: 4, marginBottom: 14 }}>
+          <div style={{ background: '#140c08', minHeight: '100%', padding: '12px 16px 32px', color: '#fff' }}>
+            <div style={{ display: 'flex', background: '#241a13', borderRadius: 999, padding: 4, marginBottom: 14 }}>
               <button
                 onClick={() => setGourmetTab('rated')}
                 style={{
                   flex: 1, height: 34, borderRadius: 999, font: '800 12px/1 var(--font)',
-                  background: gourmetTab === 'rated' ? '#27312e' : 'transparent',
-                  color: gourmetTab === 'rated' ? '#4fd0a0' : 'rgba(255,255,255,0.65)',
+                  background: gourmetTab === 'rated' ? '#33231a' : 'transparent',
+                  color: gourmetTab === 'rated' ? '#ffb27a' : 'rgba(255,255,255,0.65)',
                 }}
               >
                 Top Rated
@@ -409,8 +409,8 @@ export function FoodHome({ initialSub = null }) {
                 onClick={() => setGourmetTab('fast')}
                 style={{
                   flex: 1, height: 34, borderRadius: 999, font: '800 12px/1 var(--font)',
-                  background: gourmetTab === 'fast' ? '#27312e' : 'transparent',
-                  color: gourmetTab === 'fast' ? '#4fd0a0' : 'rgba(255,255,255,0.65)',
+                  background: gourmetTab === 'fast' ? '#33231a' : 'transparent',
+                  color: gourmetTab === 'fast' ? '#ffb27a' : 'rgba(255,255,255,0.65)',
                 }}
               >
                 Food in 15 mins
@@ -429,7 +429,7 @@ export function FoodHome({ initialSub = null }) {
               style={{
                 borderRadius: 16,
                 padding: '14px 16px',
-                background: 'linear-gradient(90deg, #0d2e22 0%, #154d38 100%)',
+                background: 'linear-gradient(90deg, #3a1605 0%, #7a2e08 100%)',
                 border: '1px solid rgba(215,180,106,0.35)',
                 marginBottom: 18,
                 display: 'flex',
@@ -453,7 +453,7 @@ export function FoodHome({ initialSub = null }) {
                   key={r.id}
                   onClick={() => dispatch({ type: 'NAV', screen: 'restaurant', params: { id: r.id } })}
                   style={{
-                    borderRadius: 16, overflow: 'hidden', background: '#141a18',
+                    borderRadius: 16, overflow: 'hidden', background: '#1c130d',
                     border: '1px solid rgba(255,255,255,0.08)', textAlign: 'left',
                   }}
                 >
@@ -466,7 +466,7 @@ export function FoodHome({ initialSub = null }) {
                   <div style={{ padding: 12 }}>
                     <div className="row-b">
                       <div style={{ font: '800 16px/1.2 var(--font)', color: '#fff' }}>{r.name}</div>
-                      <span className="pill green" style={{ fontSize: 10 }}>★ {r.rating}</span>
+                      <span className="pill ok" style={{ fontSize: 10 }}>★ {r.rating}</span>
                     </div>
                     <div style={{ font: '500 12px/1.3 var(--font)', color: 'rgba(255,255,255,0.6)', marginTop: 3 }}>
                       {r.cuisines.join(', ')}, {r.etaMins} mins
@@ -499,7 +499,7 @@ export function FoodHome({ initialSub = null }) {
                 width: '100%',
                 borderRadius: 16,
                 padding: '14px 16px',
-                background: 'linear-gradient(90deg, #0d2e22 0%, #164431 100%)',
+                background: 'linear-gradient(90deg, #3a1605 0%, #6b2808 100%)',
                 textAlign: 'left',
                 marginBottom: 18,
               }}
@@ -1088,9 +1088,9 @@ export function CartBar() {
       onClick={() => dispatch({ type: 'NAV', screen: 'cart' })}
       style={{
         position: 'absolute', left: 10, right: 10, bottom: 'calc(var(--nav-h) + 8px)',
-        background: 'var(--green)', borderRadius: 14, padding: '11px 14px',
+        background: 'var(--ok)', borderRadius: 14, padding: '11px 14px',
         display: 'flex', alignItems: 'center', gap: 10, zIndex: 45,
-        boxShadow: '0 8px 22px rgba(27,166,114,.32)',
+        boxShadow: '0 8px 22px rgba(252, 128, 25,.32)',
       }}
     >
       <IcCart size={19} stroke="#fff" />

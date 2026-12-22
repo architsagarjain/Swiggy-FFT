@@ -3,7 +3,7 @@
 // Master doc §3.
 // ============================================================
 
-/** 1. Hostel Bulk Unlocks: pool everyday Instamart essentials together in a Bhavan. */
+/** 1. Hostel Bulk Unlocks: pool everyday Instamart essentials together in a Hostel. */
 export const BULK_UNLOCKS = [
   {
     id: 'bu-surf',
@@ -17,11 +17,11 @@ export const BULK_UNLOCKS = [
     needed: 10,
     joined: 8,
     estFill: '30-40 min',
-    hostelId: 'bh-a',
-    hostelName: 'Bhavan A',
+    hostelId: 'h-a',
+    hostelName: 'Hostel A',
     endsAt: 21 * 60 + 30,
     hue: 210,
-    note: 'Pool orders with your Bhavan so everyone pays the bulk price.',
+    note: 'Pool orders with your Hostel so everyone pays the bulk price.',
   },
   {
     id: 'bu-bar',
@@ -35,8 +35,8 @@ export const BULK_UNLOCKS = [
     needed: 10,
     joined: 6,
     estFill: '20-30 min',
-    hostelId: 'bh-a',
-    hostelName: 'Bhavan A',
+    hostelId: 'h-a',
+    hostelName: 'Hostel A',
     endsAt: 21 * 60 + 45,
     hue: 28,
     note: 'Order together from Instamart to unlock hostel wholesale pricing.',
@@ -53,11 +53,11 @@ export const BULK_UNLOCKS = [
     needed: 12,
     joined: 11,
     estFill: '10-15 min',
-    hostelId: 'bh-a',
-    hostelName: 'Bhavan A',
+    hostelId: 'h-a',
+    hostelName: 'Hostel A',
     endsAt: 22 * 60,
     hue: 205,
-    note: 'One more student unlocks the bulk price for everyone in Bhavan A.',
+    note: 'One more student unlocks the bulk price for everyone in Hostel A.',
   },
 ];
 

@@ -3,14 +3,15 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "Swiggy Food for Thought 2.0 - Campus prototype (Batch / Ahead / Surplus / Spaces)",
+  "description": "Swiggy Food for Thought 2.0 student prototype",
   "scripts": {
     "dev": "vite --host --port 5180",
     "build": "vite build",
     "preview": "vite preview --host --port 5180",
-    "test": "node --test scripts/adda.test.mjs"
+    "test": "node --test scripts/adda.test.mjs scripts/calendar.test.mjs"
   },
   "dependencies": {
+    "@fontsource-variable/figtree": "^5.3.1",
     "framer-motion": "^11.18.2",
     "qrcode-generator": "^1.5.2",
     "react": "^18.3.1",

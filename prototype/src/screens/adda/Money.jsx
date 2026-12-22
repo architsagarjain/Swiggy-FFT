@@ -130,7 +130,7 @@ function Broke({ onAsk }) {
               <span className="t-h3 tnum">{food ? `₹${food.price}` : '₹0'}</span>
             </div>
           ))}
-          <div className="row-b" style={{ paddingTop: 12, borderTop: '1px solid var(--line-2)' }}><span className="t-h3">Total ₹{r.spent}</span><span className="t-h3 c-green">₹{r.left} left over</span></div>
+          <div className="row-b" style={{ paddingTop: 12, borderTop: '1px solid var(--line-2)' }}><span className="t-h3">Total ₹{r.spent}</span><span className="t-h3 c-ok">₹{r.left} left over</span></div>
         </div>
       )}
       <button className="btn soft block" onClick={() => onAsk()}>Need a proper meal? Ask home</button>
@@ -177,7 +177,7 @@ function AskHome({ preset }) {
           {['Link sent', 'Paid', 'Khana khaya'].map((x, i) => <div key={x} className={i <= ['sent', 'paid', 'eaten'].indexOf(khana.status) ? 'done' : ''}>{x}</div>)}
         </div>
         <div className="t-h1" style={{ marginTop: 16 }}>{text}</div>
-        {khana.status === 'paid' && <button className="btn green block lg" style={{ marginTop: 14 }} data-wt="khana-eaten" onClick={() => dispatch({ type: 'ADDA_KHANA', patch: { status: 'eaten' } })}>Tell them: khana kha liya</button>}
+        {khana.status === 'paid' && <button className="btn ok block lg" style={{ marginTop: 14 }} data-wt="khana-eaten" onClick={() => dispatch({ type: 'ADDA_KHANA', patch: { status: 'eaten' } })}>Tell them: khana kha liya</button>}
         {khana.status === 'eaten' && <button className="btn soft block" style={{ marginTop: 14 }} onClick={() => dispatch({ type: 'ADDA_KHANA', patch: { foodId: null, status: 'none' } })}>Ask for another meal</button>}
       </div>
       {khana.status === 'sent' && (

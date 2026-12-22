@@ -2,9 +2,8 @@ import React, { createContext, useContext, useEffect, useMemo, useReducer, useRe
 import { seedBatches, MEMBER_HINTS, SAMPLE_CARTS } from '../data/batches.js';
 import { BULK_UNLOCKS, FLASH_SURPLUS } from '../data/surplus.js';
 import { DROP_POINTS, dropPointById } from '../data/campus.js';
-import { EMPTY_TIMETABLE } from '../data/ahead.js';
 import { feeForCount, creditBack, buildBill } from '../lib/pricing.js';
-import { shouldLock, lockReason, nextTierNudge, TAG_ALONG_WINDOW_S } from '../lib/batchEngine.js';
+import { shouldLock, lockReason, nextTierNudge } from '../lib/batchEngine.js';
 import { makeOtp, makeOrderId } from '../lib/otp.js';
 import { fmtClock } from '../lib/time.js';
 import { walkMins } from '../lib/geofence.js';
@@ -28,17 +27,16 @@ const initial = () => ({
   running: true,
 
   // ---- identity & place ----
-  locationGranted: false,
-  insideCampus: false,
+  insideCampus: true,
   verified: false,
   email: null,
   name: 'Aarav',
-  hostelId: 'bh-a',
-  dropPointId: 'dp-main-gate',
+  hostelId: 'h-a',
+  dropPointId: 'dp-cyberpark',
   studentRewards: false,
   swiggyMoney: 86,
   batchCredits: 14, // Earned credits from earlier Batch fee drops
-  brCredits: 18, // Earned Below Retail credits from earlier completed Bulk Unlock pools
+  brCredits: 18, // from group deals that filled earlier
   bulkFallbackRule: 'shift', // 'shift' | 'cancel' | 'normal'
   noShows: 0,
   streak: 14,
@@ -51,21 +49,13 @@ const initial = () => ({
   myBatchId: null,
   myBatchFeePaid: null,
   decision: null,
-  tagAlong: null, // { partner, secondsLeft, cartValue }
-  waitMins: null,
 
   // ---- orders ----
   orders: [],
   activeOrderId: null,
 
-  // ---- ahead ----
-  aheadPlan: [],
-  aheadConfirmed: false,
-  timetable: EMPTY_TIMETABLE,
-  semesterTimetable: EMPTY_TIMETABLE,
-  dayOverrides: {},
-  customAheadTimes: {},
-  semesterAppliedAt: 'Not set yet',
+  // ---- plan: classes from the calendar, and the week's meals ----
+  plan: { source: null, timetable: null, meals: ['lunch'], skip: {}, swap: {}, paid: null },
 
   // ---- surplus ----
   unlocks: BULK_UNLOCKS.map((u) => ({ ...u })),
@@ -80,13 +70,6 @@ const initial = () => ({
   // ---- ui ----
   toasts: [],
   notifications: [],
-  mcpOpen: false,
-  demoOpen: false,
-  hubSeen: false,
-  hubPulse: false,
-  hubJustAdded: false,
-  hubSpotlight: false,
-  ghost: null,
 });
 
 function push(s, screen, params = {}) {
@@ -121,11 +104,9 @@ function reducer(state, action) {
         ...state,
         stack: state.stack.slice(0, -1),
         sheet: null,
-        // Backing out of setup cancels the Adda switch.
-        adda: state.stack.length === 2 ? { ...state.adda, pending: false } : state.adda,
       };
     case 'TAB': {
-      // With Adda on, "Food" means the Adda home. Asking for a sub-tab still opens regular Food.
+      // With student mode on, "Food" means the student home. Asking for a sub-tab still opens regular Food.
       const tab = action.tab === 'food' && !action.sub && !action.screen && state.adda.on ? 'adda' : action.tab;
       return {
         ...state,
@@ -133,10 +114,6 @@ function reducer(state, action) {
         foodNav: action.tab === 'food' ? (action.sub || 'food') : state.foodNav,
         stack: [{ screen: action.screen || tab, params: {} }],
         sheet: null,
-        hubSeen: action.tab === 'hub' ? true : state.hubSeen,
-        hubJustAdded: action.tab === 'hub' ? false : state.hubJustAdded,
-        hubPulse: action.tab === 'hub' ? false : state.hubPulse,
-        hubSpotlight: action.tab === 'hub' ? false : state.hubSpotlight,
       };
     }
     case 'FOOD_SUB':
@@ -169,37 +146,8 @@ function reducer(state, action) {
     }
 
     // ---------------- identity ----------------
-    case 'GRANT_LOCATION':
-      return { ...state, locationGranted: true, insideCampus: true, dropPointId: 'dp-main-gate' };
-    case 'SET_INSIDE':
-      return addToast(
-        { ...state, insideCampus: action.inside },
-        action.inside
-          ? { kind: 'ok', title: 'Inside campus zone', body: 'Student Hub features are active.' }
-          : { kind: 'warn', title: 'Outside campus zone', body: 'Batch delivery is for Main Gate only.' },
-      );
-    case 'VERIFY': {
-      const s = {
-        ...state,
-        verified: true,
-        studentRewards: true,
-        email: action.email,
-        hubPulse: true,
-        hubJustAdded: true,
-        hubSpotlight: true,
-      };
-      return addToast(s, {
-        kind: 'campus',
-        title: 'Student Rewards active',
-        body: 'Student Hub is now unlocked in the top bar.',
-      });
-    }
-    case 'TRIGGER_HUB_SPOTLIGHT':
-      return { ...state, hubSpotlight: true, hubJustAdded: true, hubSeen: false };
-    case 'CLEAR_HUB_SPOTLIGHT':
-      return { ...state, hubSpotlight: false };
-    case 'SET_GHOST':
-      return { ...state, ghost: action.ghost };
+    case 'VERIFY':
+      return { ...state, verified: true, studentRewards: true, email: action.email };
     case 'SET_DROP':
       return { ...state, dropPointId: action.dropPointId };
     case 'SET_HOSTEL':
@@ -224,7 +172,7 @@ function reducer(state, action) {
       return { ...state, cart: items.length ? { ...state.cart, items } : null };
     }
     case 'CLEAR_CART':
-      return { ...state, cart: null, decision: null, waitMins: null, tagAlong: null, appliedCoupon: null };
+      return { ...state, cart: null, decision: null, appliedCoupon: null };
     case 'TOGGLE_FAV': {
       const exists = state.favorites.includes(action.id);
       const favorites = exists ? state.favorites.filter((x) => x !== action.id) : [...state.favorites, action.id];
@@ -240,14 +188,8 @@ function reducer(state, action) {
       return { ...state, appliedCoupon: null };
 
     // ---------------- batch ----------------
-    case 'SET_WAIT':
-      return { ...state, waitMins: action.waitMins };
     case 'SET_DECISION':
       return { ...state, decision: action.decision };
-    case 'OFFER_TAG_ALONG':
-      return { ...state, tagAlong: { ...action.offer, secondsLeft: TAG_ALONG_WINDOW_S } };
-    case 'CLEAR_TAG_ALONG':
-      return { ...state, tagAlong: null };
 
     case 'START_BATCH': {
       const spec = action.spec;
@@ -260,7 +202,7 @@ function reducer(state, action) {
         sourceId: spec.sourceId,
         sourceName: spec.sourceName,
         dropPointId: spec.dropPointId,
-        dropPointName: dp?.name || 'Main Gate',
+        dropPointName: dp?.name || 'Cyberpark Gate',
         cap: spec.cap,
         value: spec.seedValue ?? 0,
         orderCount: spec.seedCount ?? 0,
@@ -345,8 +287,6 @@ function reducer(state, action) {
         activeOrderId: o.id,
         cart: null,
         decision: null,
-        waitMins: null,
-        tagAlong: null,
         unlocks,
         swiggyMoney: Math.max(0, state.swiggyMoney - (o.bill?.swiggyMoneyApplied || 0)),
         batchCredits: Math.max(0, state.batchCredits - (o.bill?.batchCreditsApplied || 0)),
@@ -355,8 +295,8 @@ function reducer(state, action) {
       if (brEarned > 0) {
         nextState = addToast(nextState, {
           kind: 'money',
-          title: `Pool unlocked: +₹${brEarned} BR Credits`,
-          body: 'Extra wholesale tier unlocked! Added to your Below Retail Credits.',
+          title: `₹${brEarned} back in credits`,
+          body: 'Enough people joined. Use it on your next group deal.',
         });
       }
       return nextState;
@@ -415,75 +355,13 @@ function reducer(state, action) {
       );
     }
 
-    // ---------------- ahead ----------------
-    case 'AHEAD_SET':
-      return { ...state, aheadPlan: action.plan };
-    case 'SET_TIMETABLE':
-      return addToast({ ...state, timetable: action.timetable, semesterTimetable: action.timetable }, {
-        kind: 'ok',
-        title: 'Timetable updated',
-        body: 'Meal windows refreshed for the week.',
-      });
-    case 'APPLY_SEMESTER_TIMETABLE': {
-      const nextOverrides = action.resetOverrides ? {} : state.dayOverrides;
-      return addToast(
-        {
-          ...state,
-          semesterTimetable: action.timetable,
-          timetable: action.timetable,
-          dayOverrides: nextOverrides,
-          semesterAppliedAt: 'Applied to every week',
-        },
-        {
-          kind: 'ok',
-          title: 'Semester timetable applied',
-          body: action.resetOverrides
-            ? 'Weekly schedule updated and one-off tweaks cleared.'
-            : 'Saved as your recurring schedule for every week.',
-        },
-      );
-    }
-    case 'SET_DAY_OVERRIDE':
-      return addToast(
-        {
-          ...state,
-          dayOverrides: { ...state.dayOverrides, [action.day]: action.classes },
-        },
-        {
-          kind: 'info',
-          title: `Updated upcoming ${action.day}`,
-          body: 'One-off change saved. Your semester timetable stays the same.',
-        },
-      );
-    case 'CLEAR_DAY_OVERRIDE': {
-      const nextOverrides = { ...state.dayOverrides };
-      delete nextOverrides[action.day];
-      return addToast(
-        { ...state, dayOverrides: nextOverrides },
-        {
-          kind: 'ok',
-          title: `${action.day} reset`,
-          body: 'Restored to your semester timetable.',
-        },
-      );
-    }
-    case 'ADD_CUSTOM_AHEAD_TIME': {
-      const cur = state.customAheadTimes?.[action.windowId] || [];
-      if (cur.includes(action.time)) return state;
-      return {
-        ...state,
-        customAheadTimes: {
-          ...state.customAheadTimes,
-          [action.windowId]: [...cur, action.time],
-        },
-      };
-    }
-    case 'AHEAD_CONFIRM':
-      return addToast({ ...state, aheadConfirmed: true, aheadPlan: action.plan }, {
-        kind: 'campus',
-        title: 'Weekly meals booked',
-        body: `${action.plan.length} meals scheduled at Main Gate.`,
-      });
+    // ---------------- plan ----------------
+    case 'PLAN_CLASSES':
+      return { ...state, plan: { ...state.plan, source: action.source, timetable: action.timetable, paid: action.keepPaid ? state.plan.paid : null } };
+    case 'PLAN_SET':
+      return { ...state, plan: { ...state.plan, ...action.patch } };
+    case 'PLAN_PAY':
+      return { ...state, plan: { ...state.plan, paid: action.amount } };
 
     // ---------------- surplus ----------------
     case 'SET_BULK_FALLBACK':
@@ -516,44 +394,6 @@ function reducer(state, action) {
       return addToast(state, action.toast);
     case 'DISMISS_TOAST':
       return { ...state, toasts: state.toasts.filter((t) => t.id !== action.id) };
-    case 'MCP_OPEN':
-      return { ...state, mcpOpen: action.open };
-    case 'DEMO_OPEN':
-      return { ...state, demoOpen: action.open };
-
-    // ---------------- demo controls ----------------
-    case 'DEMO_FILL': {
-      const n = action.count || 3;
-      const batches = state.batches.map((b) => {
-        if (b.id !== (action.batchId || state.myBatchId)) return b;
-        let value = b.value;
-        let members = [...b.members];
-        for (let i = 0; i < n; i++) {
-          const c = SAMPLE_CARTS[(b.orderCount + i) % SAMPLE_CARTS.length];
-          value += c.value;
-          members.push({ hint: MEMBER_HINTS[(b.orderCount + i) % MEMBER_HINTS.length], value: c.value });
-        }
-        return { ...b, value, orderCount: b.orderCount + n, members };
-      });
-      return { ...state, batches };
-    }
-    case 'DEMO_FORCE_LOCK': {
-      const batches = state.batches.map((b) =>
-        b.id === (action.batchId || state.myBatchId) && b.state === 'open'
-          ? { ...b, secondsLeft: Math.min(b.secondsLeft, 30) }
-          : b,
-      );
-      return { ...state, batches };
-    }
-    case 'DEMO_RIDER_ARRIVE': {
-      const id = action.orderId || state.activeOrderId;
-      return {
-        ...state,
-        orders: state.orders.map((o) =>
-          o.id === id ? { ...o, status: 'at_gate', riderProgress: 1, gateSecondsLeft: 8 * 60 } : o,
-        ),
-      };
-    }
     case 'RESET':
       return initial();
     case 'HYDRATE':
@@ -576,11 +416,6 @@ function tick(state, dt) {
   s.simMins = state.simMins + dt / 60;
   s.adda = addaTick(state.adda, dt);
 
-  // --- Tag-Along offer window ---------------------------------
-  if (s.tagAlong) {
-    const left = s.tagAlong.secondsLeft - dt;
-    s.tagAlong = left <= 0 ? null : { ...s.tagAlong, secondsLeft: left };
-  }
 
   // --- Batches ------------------------------------------------
   const events = [];

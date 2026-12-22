@@ -71,7 +71,7 @@ export const TOOLS = {
   'surplus.join_unlock': { server: 'im', status: 'PROPOSED', group: 'Surplus', desc: 'Add yourself to a group unlock' },
   'spaces.search': { server: 'dineout', status: 'PROPOSED', group: 'Spaces', desc: 'Off-peak café work tables' },
   'spaces.hold_table': { server: 'dineout', status: 'PROPOSED', group: 'Spaces', desc: 'Hold a work table, charge redeemed on food' },
-  'campus.verify_student': { server: 'food', status: 'PROPOSED', group: 'Campus', desc: 'Student Rewards + .ac.in domain check' },
+  'campus.verify_student': { server: 'food', status: 'PROPOSED', group: 'Campus', desc: 'Student Rewards + college email check' },
   'campus.geofence': { server: 'food', status: 'PROPOSED', group: 'Campus', desc: 'Campus fence + approved Batch Points' },
 };
 

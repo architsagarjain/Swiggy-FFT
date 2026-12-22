@@ -5,7 +5,6 @@ import { mcp } from '../data/mcp/client.js';
 import { inr } from '../lib/pricing.js';
 import { fmtClock } from '../lib/time.js';
 import FoodTile from '../components/FoodTile.jsx';
-import McpChip from '../components/McpChip.jsx';
 import { AppBar, Rating, Callout, SecTitle, CheckItem, BillRow, Sheet } from '../components/UI.jsx';
 import {
   IcCoffee, IcWifi, IcPlug, IcUsers, IcClock, IcCheck, IcQr, IcChevron, IcFlame,
@@ -17,13 +16,13 @@ export function SpacesList() {
   const [data, setData] = useState(null);
 
   useEffect(() => {
-    mcp('dineout', 'spaces.search', { offPeak: true, lat: 28.3639, lng: 75.5874 }).then(setData);
+    mcp('dineout', 'spaces.search', { offPeak: true, lat: 28.5005, lng: 77.0890 }).then(setData);
   }, []);
 
   return (
     <div style={{ position: 'absolute', inset: 0, background: 'var(--surface-2)' }}>
       <div className="body pad-status has-nav">
-        <AppBar title="Swiggy Spaces" sub="3 PM to 7 PM · 100% bill credit via Swiggy" />
+        <AppBar title="Study spots" sub="3 PM to 7 PM. What you pay comes off your bill" />
 
         <div style={{ background: '#fff', padding: 16 }}>
           <SecTitle>
@@ -99,7 +98,6 @@ export function SpaceDetail({ id }) {
   return (
     <div style={{ position: 'absolute', inset: 0, background: 'var(--surface-2)' }}>
       <div className="body pad-status" style={{ paddingBottom: 150 }}>
-        <AppBar title={v.name} sub="Book a work table" right={<McpChip tools={['get_available_slots', 'spaces.hold_table']} />} />
 
         <div style={{ background: '#fff', padding: '0 16px 16px' }}>
           <FoodTile seed={v.id} hue={v.hue} size={320} radius={14} style={{ width: '100%', height: 128 }} />
@@ -168,7 +166,7 @@ export function SpaceDetail({ id }) {
           {hours > 1 && <BillRow label={`Extra ${hours - 1} hr${hours > 2 ? 's' : ''} (50% each)`} value={total - perPerson * people} />}
           <div className="dashed" style={{ margin: '8px 0' }} />
           <BillRow label="Table charge" value={total} bold />
-          <div className="t-caps c-green" style={{ marginTop: 10, fontWeight: 700 }}>
+          <div className="t-caps c-ok" style={{ marginTop: 10, fontWeight: 700 }}>
             100% ({inr(total)}) adjusts off your café bill via Swiggy
           </div>
         </div>
@@ -201,7 +199,7 @@ export function SpaceCheckout({ venueId, people, hours, start, total, tableLabel
   const v = state.spaceBooking?.venue;
 
   const cafeName =
-    ['Café Delta', 'Pilani Bake House', 'The Brew Bench', 'Courtyard Kitchen'][
+    ['Café Delta', 'Cyber Bake House', 'The Brew Bench', 'Courtyard Kitchen'][
       ['v-cafedelta', 'v-bakehouse', 'v-brewbench', 'v-courtyard'].indexOf(venueId)
     ] || v?.name || 'Café';
 
@@ -213,7 +211,7 @@ export function SpaceCheckout({ venueId, people, hours, start, total, tableLabel
     const bk = {
       id: res.bookingId,
       venueId,
-      venueName: ['Café Delta', 'Pilani Bake House', 'The Brew Bench', 'Courtyard Kitchen'][
+      venueName: ['Café Delta', 'Cyber Bake House', 'The Brew Bench', 'Courtyard Kitchen'][
         ['v-cafedelta', 'v-bakehouse', 'v-brewbench', 'v-courtyard'].indexOf(venueId)
       ] || 'Café',
       people, hours, start, total, tableLabel,
@@ -247,7 +245,7 @@ export function SpaceCheckout({ venueId, people, hours, start, total, tableLabel
               animate={{ scale: 1, opacity: 1 }}
               transition={{ type: 'spring', stiffness: 240, damping: 14 }}
               className="center"
-              style={{ width: 66, height: 66, borderRadius: '50%', background: 'var(--green)' }}
+              style={{ width: 66, height: 66, borderRadius: '50%', background: 'var(--ok)' }}
             >
               <IcCheck size={34} stroke="#fff" sw={2.8} />
             </motion.div>
@@ -281,12 +279,12 @@ export function SpaceCheckout({ venueId, people, hours, start, total, tableLabel
                     Pay café bill via Swiggy to adjust in bill
                   </div>
                 </div>
-                <span className="pill green" style={{ fontWeight: 800 }}>{inr(booking.total)}</span>
+                <span className="pill ok" style={{ fontWeight: 800 }}>{inr(booking.total)}</span>
               </div>
               <div className="divider" style={{ margin: '10px 0' }} />
               <div className="row-b">
                 <span className="t-caps c4">Sample {inr(booking.total + 150)} café bill via Swiggy</span>
-                <span className="t-cap c-green" style={{ fontWeight: 800 }}>
+                <span className="t-cap c-ok" style={{ fontWeight: 800 }}>
                   ₹150 net paid
                 </span>
               </div>
@@ -301,8 +299,8 @@ export function SpaceCheckout({ venueId, people, hours, start, total, tableLabel
             </div>
 
             <div className="sp4" />
-            <button className="btn block lg" data-wt="space-back-hub" onClick={() => dispatch({ type: 'TAB', tab: 'hub' })}>
-              Back to Student Hub
+            <button className="btn block lg" data-wt="space-home" onClick={() => dispatch({ type: 'TAB', tab: 'food' })}>
+              Back to home
             </button>
             <div className="sp8" />
           </div>
@@ -318,19 +316,19 @@ export function SpaceCheckout({ venueId, people, hours, start, total, tableLabel
         <div className="sec" data-wt="space-bill-summary">
           <SecTitle>Booking summary</SecTitle>
           <BillRow label={`${cafeName} (${people} people, ${hours} hr${hours > 1 ? 's' : ''})`} value={total} bold />
-          <BillRow label="Swiggy café credit" value={`${inr(total)} credit`} tone="green" note="Pay bill via Swiggy at table to deduct automatically" />
+          <BillRow label="Swiggy café credit" value={`${inr(total)} credit`} tone="ok" note="Pay bill via Swiggy at table to deduct automatically" />
         </div>
         <div className="sec">
           <SecTitle>Pay with</SecTitle>
           <div className="row-b" style={{ padding: '10px 0' }}>
             <div className="row gap3">
-              <div className="center" style={{ width: 34, height: 34, borderRadius: 10, background: 'hsl(140 60% 94%)', color: 'hsl(140 55% 32%)', font: '800 14px/1 var(--font)' }}>G</div>
+              <div className="center" style={{ width: 34, height: 34, borderRadius: 10, background: 'hsl(24 90% 94%)', color: 'hsl(140 55% 32%)', font: '800 14px/1 var(--font)' }}>G</div>
               <div style={{ textAlign: 'left' }}>
                 <div className="t-h3">Google Pay</div>
                 <div className="t-caps c5">UPI · linked to your bank</div>
               </div>
             </div>
-            <span className="pill green">Selected</span>
+            <span className="pill ok">Selected</span>
           </div>
         </div>
         <div className="sp8" />

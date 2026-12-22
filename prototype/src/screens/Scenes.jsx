@@ -18,7 +18,7 @@ const EVENTS = [
   {
     id: 'sc-2',
     title: 'Live Acoustic & Coffee',
-    sub: 'Café Delta · NH-709 Strip',
+    sub: 'Café Delta · Cyber City',
     badge: 'STUDENT PASS',
     date: '24 DEC',
     price: 'Free entry',
@@ -38,7 +38,7 @@ const EVENTS = [
 ];
 
 const MOODS = [
-  { id: 'm1', label: 'Campus Fests', bg: 'linear-gradient(155deg,#0f4d36,#072318)', emoji: '🎄' },
+  { id: 'm1', label: 'Campus Fests', bg: 'linear-gradient(155deg,#7a2e08,#2b0f06)', emoji: '🎄' },
   { id: 'm2', label: 'NYE Plans', bg: 'linear-gradient(155deg,#4d2b16,#1b0f08)', emoji: '✨' },
   { id: 'm3', label: 'Live Music', bg: 'linear-gradient(155deg,#1d2e6b,#0a1026)', emoji: '💿' },
 ];
@@ -181,7 +181,7 @@ export default function Scenes() {
                     width: 72,
                     height: 72,
                     borderRadius: '50%',
-                    background: idx === 0 ? '#fff' : idx === 1 ? '#1e1b2e' : '#17261f',
+                    background: idx === 0 ? '#fff' : idx === 1 ? '#1e1b2e' : '#2a1a12',
                     color: idx === 0 ? '#111' : '#fff',
                     border: '2px solid rgba(255,255,255,0.16)',
                     font: '800 11px/1.1 var(--font)',

@@ -58,7 +58,7 @@ function Outlet() {
           <thead><tr><th>Dish</th><th>You earn</th><th>Sold a week</th><th><span style={{ position: 'absolute', opacity: 0 }}>Add</span></th></tr></thead>
           <tbody>{HIDDEN_EARNERS.map((h) => {
             const on = ops.featured.includes(h.id);
-            return <tr key={h.id}><td>{h.name}</td><td>₹{h.earns}</td><td>{h.sold}</td><td><button className={`btn sm ${on ? 'green' : 'soft'}`} aria-pressed={on} aria-label={`${on ? 'Remove' : 'Add'} ${h.name}`} style={{ padding: '0 11px' }} onClick={() => dispatch({ type: 'ADDA_FEATURE', id: h.id })}>{on ? '✓ In' : 'Add'}</button></td></tr>;
+            return <tr key={h.id}><td>{h.name}</td><td>₹{h.earns}</td><td>{h.sold}</td><td><button className={`btn sm ${on ? 'ok' : 'soft'}`} aria-pressed={on} aria-label={`${on ? 'Remove' : 'Add'} ${h.name}`} style={{ padding: '0 11px' }} onClick={() => dispatch({ type: 'ADDA_FEATURE', id: h.id })}>{on ? '✓ In' : 'Add'}</button></td></tr>;
           })}</tbody>
         </table>
       </div>
@@ -86,14 +86,14 @@ function Rider() {
         <div className="t-h1">One route, one gate</div>
         <div className="t-bodys c4" style={{ margin: '2px 0 16px' }}>{total} bags, at the gate by {fmtClock(t.pickup)}</div>
         <div className="timeline">
-          {[...stops.map((r) => ({ name: r.name, sub: `Collect ${r.bags} bag${r.bags > 1 ? 's' : ''}`, done: true })), { name: 'Main Gate', sub: ops.atGate ? 'You’re here' : '9 min away', done: ops.atGate }].map((s, i, a) => (
+          {[...stops.map((r) => ({ name: r.name, sub: `Collect ${r.bags} bag${r.bags > 1 ? 's' : ''}`, done: true })), { name: 'Cyberpark Gate', sub: ops.atGate ? 'You’re here' : '9 min away', done: ops.atGate }].map((s, i, a) => (
             <div key={s.name} className="tl-row">
               <div className="tl-rail"><div className={`tl-dot ${s.done ? 'done' : 'now'}`} />{i < a.length - 1 && <div className="tl-line done" />}</div>
               <div className="tl-body"><div className="t-h3">{s.name}</div><div className="t-bodys c4">{s.sub}</div></div>
             </div>
           ))}
         </div>
-        {!ops.atGate && <button className="btn block lg" data-wt="rider-arrive" onClick={() => dispatch({ type: 'ADDA_AT_GATE' })}>I’m at Main Gate</button>}
+        {!ops.atGate && <button className="btn block lg" data-wt="rider-arrive" onClick={() => dispatch({ type: 'ADDA_AT_GATE' })}>I’m at Cyberpark Gate</button>}
       </div>
       {ops.atGate && (
         <div className="adda-card" data-wt="rider-scan">
@@ -102,7 +102,7 @@ function Rider() {
           {codes.map((c) => (
             <div key={c.code} className="row-b" style={{ padding: '10px 0', borderTop: '1px solid var(--line-2)' }}>
               <span className="t-h3 tnum">{c.code}{c.who ? `, ${c.who}` : ''}</span>
-              <span className={`t-bodys ${isDone(c) ? 'c-green' : 'c4'}`} style={{ fontWeight: 700 }}>{isDone(c) ? '✓ Handed over' : 'In the bag'}</span>
+              <span className={`t-bodys ${isDone(c) ? 'c-ok' : 'c4'}`} style={{ fontWeight: 700 }}>{isDone(c) ? '✓ Handed over' : 'In the bag'}</span>
             </div>
           ))}
           {next && <motion.button whileTap={{ scale: 0.97 }} className="btn block lg" data-wt="rider-scan-btn" style={{ marginTop: 8 }} onClick={scan}>Scan {next.code}</motion.button>}
@@ -146,7 +146,7 @@ function Dashboard() {
 
       <div className="adda-card" data-wt="dash-breakeven">
         <div className="t-h2">What if we sold {bags}?</div>
-        <div className={`adda-num ${what.net < 0 ? 'c-red' : 'c-green'}`} style={{ marginTop: 10 }}>{rupee(what.net)}</div>
+        <div className={`adda-num ${what.net < 0 ? 'c-red' : 'c-ok'}`} style={{ marginTop: 10 }}>{rupee(what.net)}</div>
         <input className="range" type="range" min="0" max="40" value={bags} aria-label="Bags sold" onChange={(e) => setBags(Number(e.target.value))} />
         <div className="t-bodys c4">Each ₹{DABBA_ECON.price} bag leaves ₹{r.perBag} after ₹{DABBA_ECON.outlet} to the outlet and ₹{DABBA_ECON.packPay} for packing and payment. The evening route costs ₹{DABBA_ECON.route}, so {r.breakEven} bags cover it.</div>
       </div>

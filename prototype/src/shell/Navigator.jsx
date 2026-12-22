@@ -2,26 +2,20 @@ import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useStore } from '../store/store.jsx';
 
-import { Splash, Permission } from '../screens/Onboarding.jsx';
-import { HubIntro, SignIn, HubAdded } from '../screens/StudentOnboarding.jsx';
-import SwiggyHome from '../screens/SwiggyHome.jsx';
 import Search from '../screens/Search.jsx';
 import { FoodHome, Restaurant } from '../screens/Food.jsx';
 import { ImHome, ImCategory } from '../screens/Instamart.jsx';
 import { DineoutHome, Venue } from '../screens/Dineout.jsx';
 import Scenes from '../screens/Scenes.jsx';
 import Cart from '../screens/Cart.jsx';
-import StudentHub from '../screens/Hub.jsx';
-import { BatchHub, BatchDetail, BatchBrowse } from '../screens/Batch.jsx';
-import { AheadPlanner, AheadCheckout } from '../screens/Ahead.jsx';
+import { BatchDetail } from '../screens/Batch.jsx';
+import Plan from '../screens/Plan.jsx';
 import Surplus from '../screens/Surplus.jsx';
 import { SpacesList, SpaceDetail, SpaceCheckout } from '../screens/Spaces.jsx';
-import { Checkout, Payment, UpiPin, Processing, Success } from '../screens/Checkout.jsx';
+import { Payment, UpiPin, Processing, Success } from '../screens/Checkout.jsx';
 import Tracking from '../screens/Tracking.jsx';
 import { Orders, OrderDetail } from '../screens/Orders.jsx';
 import Account from '../screens/Account.jsx';
-import Economics from '../screens/Economics.jsx';
-import PartnerView from '../screens/PartnerView.jsx';
 import AddaHome, { AddaPrefs } from '../screens/adda/Home.jsx';
 import { DabbaDetail, DabbaPass, DabbaScan, DabbaReveal } from '../screens/adda/Dabba.jsx';
 import Gang, { GangJoin } from '../screens/adda/Gang.jsx';
@@ -30,14 +24,6 @@ import Picks from '../screens/adda/Picks.jsx';
 import Backstage from '../screens/adda/Backstage.jsx';
 
 const REGISTRY = {
-  splash: Splash,
-  permission: Permission,
-
-  hubIntro: HubIntro,
-  signin: SignIn,
-  hubAdded: HubAdded,
-
-  swiggy: SwiggyHome,
   search: Search,
   food: FoodHome,
   restaurant: Restaurant,
@@ -50,18 +36,13 @@ const REGISTRY = {
   venue: Venue,
   scenes: Scenes,
 
-  hub: StudentHub,
-  batchHub: BatchHub,
   batchDetail: BatchDetail,
-  batchBrowse: BatchBrowse,
-  ahead: AheadPlanner,
-  aheadCheckout: AheadCheckout,
+  plan: Plan,
   surplus: Surplus,
   spaces: SpacesList,
   spaceDetail: SpaceDetail,
   spaceCheckout: SpaceCheckout,
 
-  checkout: Checkout,
   payment: Payment,
   upiPin: UpiPin,
   processing: Processing,
@@ -71,8 +52,6 @@ const REGISTRY = {
   orders: Orders,
   orderDetail: OrderDetail,
   account: Account,
-  economics: Economics,
-  partnerView: PartnerView,
 
   adda: AddaHome,
   addaPrefs: AddaPrefs,
@@ -89,9 +68,9 @@ const REGISTRY = {
 };
 
 /** Screens that slide up like a modal rather than pushing from the right. */
-const MODAL = new Set(['checkout', 'payment', 'upiPin', 'cart', 'aheadCheckout', 'spaceCheckout']);
+const MODAL = new Set(['payment', 'upiPin', 'cart', 'spaceCheckout']);
 /** Screens that cross-fade (tab switches and full-bleed moments). */
-const FADE = new Set(['splash', 'permission', 'signin', 'hubAdded', 'processing', 'success', 'swiggy', 'food', 'instamart', 'dineout', 'scenes', 'hub', 'orders', 'account', 'adda', 'dabbaReveal', 'khanaParent']);
+const FADE = new Set(['processing', 'success', 'food', 'instamart', 'dineout', 'scenes', 'orders', 'account', 'adda', 'plan', 'gang', 'money', 'dabbaReveal', 'khanaParent']);
 
 export default function Navigator() {
   const { state } = useStore();

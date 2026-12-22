@@ -1,10 +1,9 @@
-import { BAGS, GANG_DUES, GANG_MENU, GANG_SCRIPT, GULLAK_PER_ORDER, GULLAK_DAY, DABBA_PRICE, PEOPLE, foodById } from '../data/adda.js';
+import { BAGS, DEMO_EMAIL, GANG_DUES, GANG_MENU, GANG_SCRIPT, GULLAK_PER_ORDER, GULLAK_DAY, DABBA_PRICE, PEOPLE, foodById } from '../data/adda.js';
 import { addDebt, matchBag, nextPayer, orderShares, payOrder } from '../lib/adda.js';
 import { feeForCount } from '../lib/pricing.js';
 
 export const initialAdda = () => ({
   on: false,
-  pending: false, // switch was flipped, waiting on verification and preferences
   prefsSet: false,
   prefs: { diet: 'veg', allergies: [], home: '' },
   dabba: {
@@ -44,6 +43,7 @@ export function bootFromUrl(state, search) {
     ...state,
     verified: true,
     studentRewards: true,
+    email: DEMO_EMAIL,
     tab: 'adda',
     adda: { ...state.adda, on: true, prefsSet: true },
     stack: [{ screen: 'adda', params: {} }, ...(gang ? [{ screen: 'gangJoin', params: { code: q.get('gang').slice(0, 6) } }] : [])],
@@ -100,11 +100,13 @@ export function addaReducer(state, action, { toast, push }) {
   switch (action.type) {
     case 'ADDA_TOGGLE':
       if (a.on) return { ...set({ on: false }), tab: 'food', foodNav: 'food', stack: [{ screen: 'food', params: {} }] };
-      if (!state.verified) return push(set({ pending: true }), 'hubIntro');
       if (!a.prefsSet) return push(state, 'addaPrefs');
       return home(set({ on: true }));
+    // Straight to the student home, set up. Used by the tour's chapters.
+    case 'ADDA_DEMO':
+      return home({ ...set({ prefsSet: true, on: true }), verified: true, studentRewards: true, email: DEMO_EMAIL });
     case 'ADDA_SAVE_PREFS':
-      return home({ ...set({ prefs: action.prefs, prefsSet: true, pending: false, on: true }), hostelId: action.hostelId, hubSpotlight: false });
+      return home({ ...set({ prefs: action.prefs, prefsSet: true, on: true }), hostelId: action.hostelId });
 
     // ---------------- Dabba ----------------
     case 'ADDA_CLAIM': {

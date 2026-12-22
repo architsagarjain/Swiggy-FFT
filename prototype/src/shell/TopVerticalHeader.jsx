@@ -1,35 +1,20 @@
-import React, { useEffect, useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import React, { useState } from 'react';
 import { useStore } from '../store/store.jsx';
-import { CAMPUS, DROP_POINTS, dropPointById } from '../data/campus.js';
+import { CAMPUS, DROP_POINTS } from '../data/campus.js';
 import { Sheet } from '../components/UI.jsx';
-import { IcPin, IcChevronDown, IcMenu, HubMark } from '../components/Icons.jsx';
+import { IcPin, IcChevronDown, IcMenu } from '../components/Icons.jsx';
 
-/**
- * Swiggy top header + vertical tabs:
- * Unverified: Food | Instamart | Dineout | Scenes
- * Verified:   Food | Instamart | Dineout | Scenes | Student
- */
-export default function TopVerticalHeader({ theme = 'green', active = 'food', children }) {
+/** Swiggy's top header: where you are, student mode, and the four services. */
+export default function TopVerticalHeader({ theme = 'food', active = 'food', children }) {
   const { state, dispatch } = useStore();
   const [locSheet, setLocSheet] = useState(false);
-  const drop = dropPointById(state.dropPointId);
 
-  // Auto-dismiss the surprise red circle highlight after a brief reveal
-  useEffect(() => {
-    if (!state.hubSpotlight) return;
-    const t = setTimeout(() => {
-      dispatch({ type: 'CLEAR_HUB_SPOTLIGHT' });
-    }, 2800);
-    return () => clearTimeout(t);
-  }, [state.hubSpotlight, dispatch]);
-
-  const isDark = theme === 'green' || theme === 'dark' || theme === 'adda';
+  const isDark = theme === 'food' || theme === 'dark' || theme === 'adda';
   const bgStyle =
     theme === 'adda'
       ? 'linear-gradient(180deg, #2b0f06 0%, #4a1a08 100%)'
-      : theme === 'green'
-      ? 'linear-gradient(180deg, #072919 0%, #0b3a24 100%)'
+      : theme === 'food'
+      ? 'linear-gradient(180deg, #d13f00 0%, #f45a0a 100%)'
       : theme === 'dark'
         ? '#0b0d10'
         : theme === 'lavender'
@@ -41,20 +26,17 @@ export default function TopVerticalHeader({ theme = 'green', active = 'food', ch
     { id: 'instamart', label: 'Instamart', icon: '🛍️', tag: '11m', tagBg: '#2e6ff2' },
     { id: 'dineout', label: 'Dineout', icon: '🍽️' },
     { id: 'scenes', label: 'Scenes', icon: '🪩' },
-    ...(state.verified
-      ? [{ id: 'hub', label: 'Student', hub: true }]
-      : []),
   ];
 
   const activeBg =
-    theme === 'green' || theme === 'adda'
+    theme === 'food' || theme === 'adda'
       ? 'rgba(255,255,255,0.13)'
       : theme === 'dark'
         ? '#1d2229'
         : '#ffffff';
 
   const inactiveBg =
-    theme === 'green' || theme === 'adda'
+    theme === 'food' || theme === 'adda'
       ? 'rgba(0,0,0,0.22)'
       : theme === 'dark'
         ? '#14171c'
@@ -72,7 +54,7 @@ export default function TopVerticalHeader({ theme = 'green', active = 'food', ch
             <div style={{ minWidth: 0 }}>
               <div className="row gap1">
                 <span style={{ font: '800 17px/1.1 var(--font)', color: isDark ? '#fff' : 'var(--ink-1)' }}>
-                  {active === 'instamart' ? '11 mins' : state.insideCampus ? drop.name : 'Pilani'}
+                  {active === 'instamart' ? '11 mins' : CAMPUS.name}
                 </span>
                 <IcChevronDown size={15} stroke={isDark ? '#fff' : 'var(--ink-2)'} />
               </div>
@@ -80,13 +62,11 @@ export default function TopVerticalHeader({ theme = 'green', active = 'food', ch
                 className="ell"
                 style={{
                   font: '500 11.5px/1.3 var(--font)',
-                  color: isDark ? 'rgba(255,255,255,0.7)' : 'var(--ink-4)',
+                  color: isDark ? 'rgba(255,255,255,0.92)' : 'var(--ink-4)',
                   marginTop: 2,
                 }}
               >
-                {state.locationGranted && state.insideCampus
-                  ? `${CAMPUS.name}, Main Gate delivery`
-                  : CAMPUS.city}
+                {CAMPUS.city}
               </div>
             </div>
           </button>
@@ -95,7 +75,7 @@ export default function TopVerticalHeader({ theme = 'green', active = 'food', ch
             data-wt="adda-switch"
             role="switch"
             aria-checked={state.adda.on}
-            aria-label="Adda, student mode"
+            aria-label="Student mode"
             className={`adda-switch${state.adda.on ? ' on' : ''}${isDark ? '' : ' light'}`}
             onClick={() => dispatch({ type: 'ADDA_TOGGLE' })}
           >
@@ -131,13 +111,9 @@ export default function TopVerticalHeader({ theme = 'green', active = 'food', ch
           {verticals.map((v) => {
             const on = active === v.id;
             return (
-              <motion.button
+              <button
                 key={v.id}
                 data-wt={`tab-${v.id}`}
-                layout
-                initial={v.hub && state.hubJustAdded ? { scale: 0.55, opacity: 0 } : false}
-                animate={{ scale: 1, opacity: 1 }}
-                transition={{ type: 'spring', stiffness: 420, damping: 24 }}
                 onClick={() => dispatch({ type: 'TAB', tab: v.id })}
                 style={{
                   flex: 1,
@@ -160,21 +136,7 @@ export default function TopVerticalHeader({ theme = 'green', active = 'food', ch
                 }}
               >
                 <div style={{ position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                  {v.hub ? (
-                    <div
-                      className="center"
-                      style={{
-                        width: 24,
-                        height: 24,
-                        borderRadius: 8,
-                        background: on ? 'var(--brand)' : 'rgba(252,128,25,0.9)',
-                      }}
-                    >
-                      <HubMark size={14} color="#fff" />
-                    </div>
-                  ) : (
-                    <span style={{ fontSize: 18, lineHeight: 1 }}>{v.icon}</span>
-                  )}
+                  <span style={{ fontSize: 18, lineHeight: 1 }}>{v.icon}</span>
                   {v.tag && (
                     <span
                       style={{
@@ -210,95 +172,7 @@ export default function TopVerticalHeader({ theme = 'green', active = 'food', ch
                   {v.label}
                 </span>
 
-                {v.hub && !state.hubSeen && !state.hubSpotlight && (
-                  <span
-                    style={{
-                      position: 'absolute',
-                      top: 6,
-                      right: 10,
-                      width: 7,
-                      height: 7,
-                      borderRadius: '50%',
-                      background: '#fc8019',
-                      border: '1.5px solid #fff',
-                    }}
-                  />
-                )}
-
-                {/* Surprise red circling reveal on the newly unlocked 5th tab */}
-                <AnimatePresence>
-                  {v.hub && state.hubSpotlight && (
-                    <motion.div
-                      initial={{ opacity: 0, scale: 0.86 }}
-                      animate={{ opacity: 1, scale: [1, 1.07, 1] }}
-                      exit={{ opacity: 0, scale: 1.08 }}
-                      transition={{ duration: 0.45, scale: { repeat: 2, duration: 0.85, ease: 'easeInOut' } }}
-                      style={{
-                        position: 'absolute',
-                        inset: -6,
-                        pointerEvents: 'none',
-                        zIndex: 30,
-                      }}
-                    >
-                      <svg
-                        viewBox="0 0 88 74"
-                        width="100%"
-                        height="100%"
-                        style={{ overflow: 'visible' }}
-                      >
-                        <motion.ellipse
-                          cx="44"
-                          cy="37"
-                          rx="41"
-                          ry="34"
-                          fill="none"
-                          stroke="#ef4444"
-                          strokeWidth="3.2"
-                          strokeLinecap="round"
-                          initial={{ pathLength: 0 }}
-                          animate={{ pathLength: 1 }}
-                          transition={{ duration: 0.65, ease: 'easeOut' }}
-                          style={{ filter: 'drop-shadow(0 0 6px rgba(239, 68, 68, 0.7))' }}
-                        />
-                        <motion.ellipse
-                          cx="45"
-                          cy="36"
-                          rx="43"
-                          ry="36"
-                          fill="none"
-                          stroke="rgba(239, 68, 68, 0.55)"
-                          strokeWidth="1.6"
-                          strokeLinecap="round"
-                          initial={{ pathLength: 0, opacity: 0 }}
-                          animate={{ pathLength: 1, opacity: 1 }}
-                          transition={{ duration: 0.75, delay: 0.18, ease: 'easeOut' }}
-                        />
-                      </svg>
-                      <motion.span
-                        initial={{ y: 4, opacity: 0, scale: 0.7 }}
-                        animate={{ y: 0, opacity: 1, scale: 1 }}
-                        exit={{ opacity: 0, y: -4 }}
-                        style={{
-                          position: 'absolute',
-                          top: -14,
-                          left: '50%',
-                          transform: 'translateX(-50%)',
-                          background: '#ef4444',
-                          color: '#fff',
-                          font: '800 8.5px/1 var(--font)',
-                          letterSpacing: '0.06em',
-                          padding: '3px 6px',
-                          borderRadius: 999,
-                          boxShadow: '0 4px 10px rgba(239, 68, 68, 0.45)',
-                          whiteSpace: 'nowrap',
-                        }}
-                      >
-                        NEW
-                      </motion.span>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </motion.button>
+              </button>
             );
           })}
         </div>
@@ -309,7 +183,7 @@ export default function TopVerticalHeader({ theme = 'green', active = 'food', ch
       <Sheet
         open={locSheet}
         onClose={() => setLocSheet(false)}
-        title="Drop point"
+        title="Pick up from"
         sub={CAMPUS.name}
       >
         <div className="col gap2">

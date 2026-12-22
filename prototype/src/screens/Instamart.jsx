@@ -142,7 +142,6 @@ export function ImCategory({ id }) {
   return (
     <div style={{ position: 'absolute', inset: 0, background: 'var(--surface-2)' }}>
       <div className="body pad-status has-nav">
-        <AppBar title={cat?.name} sub={`${IM_STORE.name} · ${IM_STORE.etaMins} min`} right={<McpChip tools={['search_products']} />} />
         <div style={{ background: '#fff', padding: 16 }}>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: 12 }}>
             {(data?.results || []).map((p) => (

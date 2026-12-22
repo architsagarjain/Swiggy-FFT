@@ -161,7 +161,7 @@ function Paid() {
             <div className="t-h3 grow"><span className="strike c4">₹{c.amt}</span> cleared. {nm(c.from)} and {obj(c.to)} are square.</div>
           </motion.div>
         ))}
-        <div className="t-body c4" style={{ marginTop: 12 }}>One rider is bringing all four orders to Main Gate.</div>
+        <div className="t-body c4" style={{ marginTop: 12 }}>One rider is bringing all four orders to Cyberpark Gate.</div>
       </div>
       <Tally />
       <button className="btn soft block" onClick={() => dispatch({ type: 'ADDA_GANG_START' })}>Start another order</button>

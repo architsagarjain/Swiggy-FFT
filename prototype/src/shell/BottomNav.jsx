@@ -2,17 +2,13 @@ import React from 'react';
 import { useStore, cartCount } from '../store/store.jsx';
 import {
   IcFork, IcBolt, IcChef, IcHeart, IcRefresh, IcGrid, IcFlame,
-  IcTable, IcCoffee, IcTicket, IcClock, HubMark, BatchMark, IcReceipt,
-  IcHome, IcUsers, IcWallet, IcPin,
+  IcTable, IcCoffee, IcTicket, IcClock, IcReceipt, IcCalendar,
+  IcHome, IcUsers, IcWallet,
 } from '../components/Icons.jsx';
 
 /**
- * Per-vertical bottom bar matching the real 2026 Swiggy app:
- * - Food: Food · Bolt · Gourmet · EatRight · Reorder
- * - Instamart: Instamart · Categories · Reorder · Flash Surplus
- * - Dineout: Dineout · Cafés · Spaces · Bookings
- * - Scenes: Scenes · Events · Venues · Passes
- * - Student Hub: Hub · Batch · Ahead · Surplus · Spaces
+ * One bar per service. In student mode there is a single bar for everything a
+ * student needs: Home, Plan, Gang and Money. Nothing appears in two places.
  */
 export default function BottomNav() {
   const { state, dispatch } = useStore();
@@ -20,12 +16,9 @@ export default function BottomNav() {
   const n = cartCount(state.cart);
 
   if (state.tab === 'adda') {
-    const items = [
-      { id: 'adda', label: 'Tonight', Icon: IcHome, on: top === 'adda', action: () => dispatch({ type: 'TAB', tab: 'adda' }) },
-      ...[['gang', 'Gang', IcUsers], ['money', 'Money', IcWallet], ['picks', 'Explore', IcPin]].map(([screen, label, Icon]) => ({
-        id: screen, label, Icon, on: top === screen, action: () => dispatch({ type: 'TAB', tab: 'adda', screen }),
-      })),
-    ];
+    const items = [['adda', 'Home', IcHome], ['plan', 'Plan', IcCalendar], ['gang', 'Gang', IcUsers], ['money', 'Money', IcWallet]].map(([screen, label, Icon]) => ({
+      id: screen, label, Icon, on: top === screen, action: () => dispatch({ type: 'TAB', tab: 'adda', screen }),
+    }));
     return <BarRow items={items} />;
   }
 
@@ -35,7 +28,7 @@ export default function BottomNav() {
       { id: 'im-cat', label: 'Categories', Icon: IcGrid, on: top === 'imCategory', action: () => dispatch({ type: 'NAV', screen: 'imCategory', params: { id: 'ic-daily' } }) },
       { id: 'im-re', label: 'Reorder', Icon: IcRefresh, on: top === 'orders', action: () => dispatch({ type: 'NAV', screen: 'orders' }) },
       ...(state.verified
-        ? [{ id: 'im-flash', label: 'Surplus', Icon: IcFlame, on: top === 'surplus', action: () => dispatch({ type: 'NAV', screen: 'surplus', params: { tab: 'flash' } }) }]
+        ? [{ id: 'im-flash', label: 'Deals', Icon: IcFlame, on: top === 'surplus', action: () => dispatch({ type: 'NAV', screen: 'surplus', params: { tab: 'flash' } }) }]
         : [{ id: 'im-cart', label: 'Cart', Icon: IcReceipt, on: top === 'cart', action: () => dispatch({ type: 'NAV', screen: 'cart' }) }]),
     ];
     return <BarRow items={items} cartBadge={n} />;
@@ -47,7 +40,7 @@ export default function BottomNav() {
       { id: 'do-home', label: 'Dineout', Icon: IcTable, on: top === 'dineout', action: () => dispatch({ type: 'TAB', tab: 'dineout' }) },
       { id: 'do-cafes', label: 'Cafés', Icon: IcCoffee, on: top === 'venue', action: () => dispatch({ type: 'NAV', screen: 'venue', params: { id: 'v-cafedelta' } }) },
       ...(state.verified
-        ? [{ id: 'do-spaces', label: 'Spaces', Icon: IcClock, on: top === 'spaces' || top === 'spaceDetail', action: () => dispatch({ type: 'NAV', screen: 'spaces' }) }]
+        ? [{ id: 'do-spaces', label: 'Study spots', Icon: IcClock, on: top === 'spaces' || top === 'spaceDetail', action: () => dispatch({ type: 'NAV', screen: 'spaces' }) }]
         : []),
       { id: 'do-bk', label: 'My Corner', Icon: IcHeart, on: top === 'orders', action: () => dispatch({ type: 'NAV', screen: 'orders' }) },
     ];
@@ -60,17 +53,6 @@ export default function BottomNav() {
       { id: 'sc-book', label: 'My Passes', Icon: IcReceipt, on: top === 'orders', action: () => dispatch({ type: 'NAV', screen: 'orders' }) },
     ];
     return <BarRow items={items} dark />;
-  }
-
-  if (state.tab === 'hub') {
-    const items = [
-      { id: 'h-home', label: 'Hub', Icon: HubMark, mark: true, on: top === 'hub', action: () => dispatch({ type: 'TAB', tab: 'hub' }) },
-      { id: 'h-batch', label: 'Batch', Icon: BatchMark, mark: true, on: top === 'batchHub' || top === 'batchDetail', action: () => dispatch({ type: 'NAV', screen: 'batchHub' }) },
-      { id: 'h-ahead', label: 'Ahead', Icon: IcClock, on: top === 'ahead', action: () => dispatch({ type: 'NAV', screen: 'ahead' }) },
-      { id: 'h-surplus', label: 'Surplus', Icon: IcFlame, on: top === 'surplus', action: () => dispatch({ type: 'NAV', screen: 'surplus' }) },
-      { id: 'h-spaces', label: 'Spaces', Icon: IcCoffee, on: top === 'spaces' || top === 'spaceDetail', action: () => dispatch({ type: 'NAV', screen: 'spaces' }) },
-    ];
-    return <BarRow items={items} />;
   }
 
   // Default: Food bottom bar (matches frame_001: Food · Bolt · Gourmet · EatRight · Reorder)
@@ -113,11 +95,7 @@ function BarRow({ items, dark = false, cartBadge = 0 }) {
             onClick={t.action}
             style={{ color }}
           >
-            {t.mark ? (
-              <Icon size={19} color={color} />
-            ) : (
-              <Icon size={19} sw={on ? 2.1 : 1.7} stroke={color} />
-            )}
+            <Icon size={19} sw={on ? 2.1 : 1.7} stroke={color} />
             <span style={{ fontWeight: on ? 700 : 600 }}>{t.label}</span>
             {t.id === 'food' && cartBadge > 0 && <span className="nav-dot" />}
           </button>

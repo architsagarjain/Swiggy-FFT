@@ -3,7 +3,6 @@ import { useStore } from '../store/store.jsx';
 import { inr } from '../lib/pricing.js';
 import { fmtClock } from '../lib/time.js';
 import FoodTile from '../components/FoodTile.jsx';
-import McpChip from '../components/McpChip.jsx';
 import { AppBar, Empty, BillRow, SecTitle, Callout, CheckItem } from '../components/UI.jsx';
 import { IcReceipt, IcChevron, BatchMark, IcWallet, IcBolt } from '../components/Icons.jsx';
 
@@ -75,18 +74,17 @@ export function Orders() {
                       {o.id} · {fmtClock(o.placedAt)} · {inr(o.bill.payable)}
                     </div>
                     <div className="row gap2" style={{ marginTop: 6 }}>
-                      <span className={`pill ${o.status === 'delivered' ? 'green' : o.status === 'returned' ? 'red' : 'amber'}`}>
+                      <span className={`pill ${o.status === 'delivered' ? 'ok' : o.status === 'returned' ? 'red' : 'amber'}`}>
                         {LABEL[o.status] || o.status}
                       </span>
                       {o.mode === 'batch' && <span className="pill campus">Batch</span>}
-                      {o.mode === 'tag_along' && <span className="pill campus">Tag-Along</span>}
                     </div>
                   </div>
                 </div>
                 {o.creditedBack > 0 && (
                   <div className="row gap2" style={{ marginTop: 10, paddingTop: 9, borderTop: '1px solid var(--line-2)' }}>
-                    <IcWallet size={13} stroke="var(--green)" />
-                    <span className="t-caps c-green">{inr(o.creditedBack)} {o.cod ? 'saved on Cash on Delivery' : 'added to Batch Credits'}</span>
+                    <IcWallet size={13} stroke="var(--ok)" />
+                    <span className="t-caps c-ok">{inr(o.creditedBack)} {o.cod ? 'saved on Cash on Delivery' : 'added to Batch Credits'}</span>
                   </div>
                 )}
               </button>
@@ -108,11 +106,10 @@ export function OrderDetail({ id }) {
   return (
     <div style={{ position: 'absolute', inset: 0, background: 'var(--surface-2)' }}>
       <div className="body pad-status has-nav">
-        <AppBar title={o.title} sub={`${o.id} · ${fmtClock(o.placedAt)}`} right={<McpChip tools={['get_food_order_details']} />} />
 
         <div className="sec">
           <div className="row-b">
-            <span className={`pill ${o.status === 'delivered' ? 'green' : 'amber'}`}>{LABEL[o.status]}</span>
+            <span className={`pill ${o.status === 'delivered' ? 'ok' : 'amber'}`}>{LABEL[o.status]}</span>
             {o.status !== 'delivered' && (
               <button className="t-cap c-brand" onClick={() => dispatch({ type: 'NAV', screen: 'tracking', params: { orderId: o.id } })}>
                 Track live
@@ -141,25 +138,25 @@ export function OrderDetail({ id }) {
         <div className="sec">
           <SecTitle>Bill</SecTitle>
           <BillRow label="Item total" value={o.bill.itemTotal} />
-          {o.bill.surplusSaving > 0 && <BillRow label="Below-retail saving" value={`− ${inr(o.bill.surplusSaving)}`} tone="green" />}
+          {o.bill.surplusSaving > 0 && <BillRow label="Deal saving" value={`− ${inr(o.bill.surplusSaving)}`} tone="ok" />}
           <BillRow label="GST and charges" value={o.bill.gst + o.bill.platformFee} />
           <BillRow
             label="Delivery fee"
             value={o.bill.fee}
             strike={o.mode !== 'solo' ? o.bill.soloFee : null}
-            tone={o.mode !== 'solo' ? 'green' : undefined}
+            tone={o.mode !== 'solo' ? 'ok' : undefined}
           />
           {o.bill.tip > 0 && <BillRow label="Rider tip" value={o.bill.tip} />}
-          {o.bill.batchCreditsApplied > 0 && <BillRow label="Batch Credits" value={`− ${inr(o.bill.batchCreditsApplied)}`} tone="green" />}
-          {o.bill.swiggyMoneyApplied > 0 && <BillRow label="Swiggy Money" value={`− ${inr(o.bill.swiggyMoneyApplied)}`} tone="green" />}
+          {o.bill.batchCreditsApplied > 0 && <BillRow label="Batch Credits" value={`− ${inr(o.bill.batchCreditsApplied)}`} tone="ok" />}
+          {o.bill.swiggyMoneyApplied > 0 && <BillRow label="Swiggy Money" value={`− ${inr(o.bill.swiggyMoneyApplied)}`} tone="ok" />}
           <div className="dashed" style={{ margin: '8px 0' }} />
           <BillRow label="Paid" value={o.bill.payable} bold sub={o.paymentLabel} />
           {o.creditedBack > 0 && (
             <>
               <div className="sp2" />
-              <div className="callout green">
-                <div className="ci"><IcWallet size={15} stroke="var(--green)" /></div>
-                <div className="t-cap c-green grow">
+              <div className="callout ok">
+                <div className="ci"><IcWallet size={15} stroke="var(--ok)" /></div>
+                <div className="t-cap c-ok grow">
                   <b>{inr(o.creditedBack)} {o.cod ? 'saved on Cash on Delivery.' : 'added to Batch Credits.'}</b> You joined at{' '}
                   {o.batchCountAtJoin} order{o.batchCountAtJoin > 1 ? 's' : ''} and the Batch reached{' '}
                   {batch?.orderCount ?? o.batchCountAtJoin}, so your fee fell from ₹{o.bill.fee} to ₹{o.feeNow}.

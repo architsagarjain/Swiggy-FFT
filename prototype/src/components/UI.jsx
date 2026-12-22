@@ -170,8 +170,8 @@ export function BillRow({ label, value, strike, tone, bold, note, sub }) {
   return (
     <div style={{ padding: '7px 0' }}>
       <div className="row-b">
-        <div className={`${bold ? 't-h3' : 't-bodys'} ${tone === 'green' ? 'c-green' : 'c3'}`}>{label}</div>
-        <div className={`${bold ? 't-h3' : 't-bodys'} tnum ${tone === 'green' ? 'c-green' : 'c2'}`}>
+        <div className={`${bold ? 't-h3' : 't-bodys'} ${tone === 'ok' ? 'c-ok' : 'c3'}`}>{label}</div>
+        <div className={`${bold ? 't-h3' : 't-bodys'} tnum ${tone === 'ok' ? 'c-ok' : 'c2'}`}>
           {strike != null && <span className="strike c5" style={{ marginRight: 6 }}>{inr(strike)}</span>}
           {typeof value === 'number' ? inr(value) : value}
         </div>
@@ -236,15 +236,15 @@ export function Empty({ icon, title, body, cta }) {
 }
 
 /* ---------------- Check list item ---------------- */
-export function CheckItem({ children, tone = 'green' }) {
+export function CheckItem({ children, tone = 'ok' }) {
   return (
     <div className="row gap2" style={{ alignItems: 'flex-start', padding: '5px 0' }}>
       <span
         className="center"
         style={{
           width: 16, height: 16, borderRadius: 5, flex: 'none', marginTop: 1,
-          background: tone === 'green' ? 'var(--green-tint)' : 'var(--campus-tint)',
-          color: tone === 'green' ? 'var(--green)' : 'var(--campus)',
+          background: tone === 'ok' ? 'var(--ok-tint)' : 'var(--campus-tint)',
+          color: tone === 'ok' ? 'var(--ok)' : 'var(--campus)',
         }}
       >
         <IcCheck size={11} sw={2.6} />

@@ -29,11 +29,11 @@ export default function MapCanvas({
       <svg viewBox={showClusters ? '0 2 100 110' : '4 6 92 92'} preserveAspectRatio="xMidYMid meet">
         <defs>
           <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="#f2f5ef" />
-            <stop offset="1" stopColor="#e7ece3" />
+            <stop offset="0" stopColor="#f8f4ee" />
+            <stop offset="1" stopColor="#ece6de" />
           </linearGradient>
           <pattern id="grid" width="8" height="8" patternUnits="userSpaceOnUse">
-            <path d="M8 0H0v8" fill="none" stroke="#dde3d8" strokeWidth="0.35" />
+            <path d="M8 0H0v8" fill="none" stroke="#e6dfd6" strokeWidth="0.35" />
           </pattern>
         </defs>
 
@@ -41,26 +41,26 @@ export default function MapCanvas({
         <rect width="100" height="115" fill="url(#grid)" opacity="0.7" />
 
         {/* roads */}
-        <path d="M0 96h100" stroke="#d8dcd4" strokeWidth="5" />
-        <path d="M50 10v88" stroke="#e4e8e0" strokeWidth="3.4" />
-        <path d="M12 48h76" stroke="#e4e8e0" strokeWidth="3" />
-        <path d="M26 18v72" stroke="#e8ece4" strokeWidth="2.2" />
-        <path d="M74 18v72" stroke="#e8ece4" strokeWidth="2.2" />
+        <path d="M0 96h100" stroke="#e5ddd4" strokeWidth="5" />
+        <path d="M50 10v88" stroke="#e9e3db" strokeWidth="3.4" />
+        <path d="M12 48h76" stroke="#e9e3db" strokeWidth="3" />
+        <path d="M26 18v72" stroke="#ede7df" strokeWidth="2.2" />
+        <path d="M74 18v72" stroke="#ede7df" strokeWidth="2.2" />
 
         {/* fence */}
         {showFence && (
           <path
             d={fencePath(CAMPUS.fence)}
-            fill="rgba(109,59,245,.07)"
+            fill="rgba(252,128,25,.07)"
             stroke="var(--campus)"
             strokeWidth="0.8"
             strokeDasharray="2.4 1.8"
           />
         )}
 
-        {/* greens */}
-        {LANDMARKS.filter((l) => l.kind === 'green').map((l) => (
-          <ellipse key={l.id} cx={l.x} cy={l.y} rx="11" ry="7" fill="#dbe8d2" />
+        {/* open spaces */}
+        {LANDMARKS.filter((l) => l.kind === 'open').map((l) => (
+          <ellipse key={l.id} cx={l.x} cy={l.y} rx="11" ry="7" fill="#f3e6d6" />
         ))}
 
         {/* blocks */}

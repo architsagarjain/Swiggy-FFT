@@ -13,7 +13,7 @@ export function DineoutHome() {
   const [data, setData] = useState(null);
 
   useEffect(() => {
-    mcp('dineout', 'search_restaurants_dineout', { lat: 28.3639, lng: 75.5874 }).then(setData);
+    mcp('dineout', 'search_restaurants_dineout', { lat: 28.5005, lng: 77.0890 }).then(setData);
   }, []);
 
   const hour = Math.floor(state.simMins / 60);
@@ -50,9 +50,9 @@ export function DineoutHome() {
                 width: 46,
                 height: 44,
                 borderRadius: 12,
-                background: '#112a1d',
-                border: '1px solid #1f5c3d',
-                color: '#4fd0a0',
+                background: '#2b1609',
+                border: '1px solid #7a3a12',
+                color: '#ffb27a',
                 font: '800 10px/1 var(--font)',
               }}
             >
@@ -139,12 +139,12 @@ export function DineoutHome() {
                 <div className="grow" style={{ minWidth: 0 }}>
                   <div className="row-b">
                     <div style={{ font: '800 15px/1.2 var(--font)', color: '#fff' }} className="ell">{v.name}</div>
-                    <span className="pill green" style={{ fontSize: 10 }}>★ {v.rating}</span>
+                    <span className="pill ok" style={{ fontSize: 10 }}>★ {v.rating}</span>
                   </div>
                   <div style={{ font: '500 11.5px/1.3 var(--font)', color: 'rgba(255,255,255,0.62)', marginTop: 3 }}>
                     {v.cuisines.join(', ')} · {v.distanceKm} km
                   </div>
-                  <div style={{ font: '700 11.5px/1.3 var(--font)', color: '#4fd0a0', marginTop: 4 }}>
+                  <div style={{ font: '700 11.5px/1.3 var(--font)', color: '#ffb27a', marginTop: 4 }}>
                     {v.spaces ? `Work tables ${inr(v.spaces.perPerson)} · Flat 25% off` : 'Flat 25% off'}
                   </div>
                   <button
@@ -154,7 +154,7 @@ export function DineoutHome() {
                       width: '100%',
                       height: 32,
                       borderRadius: 9,
-                      background: '#1ba672',
+                      background: '#e65000',
                       color: '#fff',
                       font: '800 12px/1 var(--font)',
                     }}

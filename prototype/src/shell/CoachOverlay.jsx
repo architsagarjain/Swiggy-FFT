@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useStore } from '../store/store.jsx';
-import { buildCoachSteps } from './CoachSteps.js';
+import { CHAPTERS, buildCoachSteps } from './CoachSteps.js';
 
 function getScreenRoot() {
   return document.querySelector('.screen-root');
@@ -152,18 +152,20 @@ export default function CoachOverlay({ mode, onModeChange, stageRef, phoneRef })
   const currentStepKey = `${stepIdx}-${step?.id || ''}`;
   const isSettled = isActive && settledKey === currentStepKey;
 
-  const startTour = useCallback(() => {
+  /** Start from the top, or from one chapter with everything before it already set up. */
+  const startTour = useCallback((chapter = 0) => {
     setClickedTarget(false);
     setSettledKey('');
     enteredStepRef.current = '';
     advancingRef.current = false;
     dispatch({ type: 'RESET' });
-    dispatch({ type: 'TAB', tab: 'food', sub: 'food' });
-    dispatch({ type: 'RESET_TO', screen: 'food', params: { initialSub: 'all' } });
-    setStepIdx(0);
-    stepIdxRef.current = 0;
+    if (chapter) dispatch({ type: 'ADDA_DEMO' });
+    else dispatch({ type: 'TAB', tab: 'food', sub: 'food' });
+    const at = steps.findIndex((s) => s.act === CHAPTERS[chapter]);
+    setStepIdx(at);
+    stepIdxRef.current = at;
     onModeChange('active');
-  }, [dispatch, onModeChange]);
+  }, [dispatch, onModeChange, steps]);
 
   const exitTour = useCallback(() => {
     onModeChange('idle');
@@ -420,8 +422,8 @@ export default function CoachOverlay({ mode, onModeChange, stageRef, phoneRef })
           <span>LIVE</span>
         </div>
 
-        <div className={`coach-launcher${state.adda.on || state.adda.pending || state.stack.at(-1).screen === 'khanaParent' ? ' tucked' : ''}`} aria-label="Interactive product tour">
-          <button className="coach-start-btn" onClick={startTour}>
+        <div className={`coach-launcher${!['food', 'instamart', 'dineout', 'scenes'].includes(state.stack.at(-1).screen) ? ' tucked' : ''}`} aria-label="Interactive product tour">
+          <button className="coach-start-btn" onClick={() => startTour(0)}>
             <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" style={{ marginLeft: 3 }} aria-hidden="true">
               <path d="M8 5.2v13.6c0 .7.8 1.1 1.4.8l10.8-6.8c.5-.3.5-1.1 0-1.5L9.4 4.4c-.6-.3-1.4.1-1.4.8z" />
             </svg>
@@ -430,12 +432,15 @@ export default function CoachOverlay({ mode, onModeChange, stageRef, phoneRef })
           <p className="coach-launcher-copy">
             {mode === 'done'
               ? 'Tour complete. Explore freely or replay.'
-              : 'Explore freely, or tap to start.'}
+              : 'Two minutes, or jump to one part:'}
           </p>
+          <div className="coach-chapters">
+            {CHAPTERS.map((c, i) => <button key={c} onClick={() => startTour(i)}>{c}</button>)}
+          </div>
         </div>
 
-        <div className="stage-features-text" aria-label="Student Hub features">
-          Batch<span className="stage-feat-dot">·</span>Ahead<span className="stage-feat-dot">·</span>Below Retail<span className="stage-feat-dot">·</span>Spaces<span className="stage-feat-dot">·</span>Adda
+        <div className="stage-features-text">
+          {['Classes', 'Surprise Dabba', 'Gang', 'Money'].map((f, i) => <React.Fragment key={f}>{i > 0 && <span className="stage-feat-dot">·</span>}{f}</React.Fragment>)}
         </div>
       </>
     );
@@ -470,7 +475,7 @@ export default function CoachOverlay({ mode, onModeChange, stageRef, phoneRef })
         : Math.min(stageW - cardW - 20, phone.right + 44);
 
     const estCardH = step.infoOnly ? 204 : 168;
-    const minTop = cardSide === 'left' ? 114 : 28;
+    const minTop = cardSide === 'left' ? 132 : 28;
     cardTop = Math.max(minTop, Math.min(stageH - estCardH - 22, target.cy - estCardH / 2));
 
     const anchorX = cardSide === 'left' ? cardLeft + cardW : cardLeft;
@@ -512,7 +517,7 @@ export default function CoachOverlay({ mode, onModeChange, stageRef, phoneRef })
           <button className="coach-hud-btn" onClick={advanceStep} title="Next step">
             Skip
           </button>
-          <button className="coach-hud-btn" onClick={startTour} title="Restart tour">
+          <button className="coach-hud-btn" onClick={() => startTour(0)} title="Restart tour">
             Restart
           </button>
           <button className="coach-hud-btn exit" onClick={exitTour} title="Exit tour">

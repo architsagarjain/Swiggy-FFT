@@ -43,7 +43,7 @@
 .steps > div { flex: 1; font: 700 11px/1.3 var(--font); color: var(--ink-5); }
 .steps > div::before { content: ''; display: block; height: 5px; border-radius: 9px; background: var(--surface-3); margin-bottom: 7px; }
 .steps > .done { color: var(--ink-2); }
-.steps > .done::before { background: var(--green); }
+.steps > .done::before { background: var(--ok); }
 .night { position: absolute; inset: 0; background: radial-gradient(circle at 50% 38%, #6d2a0c 0%, #2b0f06 58%, #1a0803 100%); color: #fff; overflow: hidden; }
 .viewfinder { position: relative; width: 250px; height: 250px; border-radius: 28px; display: grid; place-items: center; background: #3a3f49; overflow: hidden; }
 .viewfinder::after { content: ''; position: absolute; inset: 14px; border-radius: 20px; pointer-events: none;
@@ -67,7 +67,7 @@
 
 /* parent page: deliberately not the Swiggy app */
 .parent { position: absolute; inset: 0; background: #fbf7ef; color: #2b2118; }
-.parent .btn { background: #1f6b45; }
+.parent .btn { background: #fc8019; }
 
 /* chart */
 .nights { display: flex; align-items: flex-end; gap: 8px; height: 150px; position: relative; }
@@ -88,5 +88,40 @@
 .range { appearance: none; -webkit-appearance: none; background: linear-gradient(var(--surface-3), var(--surface-3)) center / 100% 6px no-repeat; border-radius: 6px; }
 .range::-webkit-slider-thumb { -webkit-appearance: none; width: 26px; height: 26px; border-radius: 50%; background: var(--brand); border: 3px solid #fff; box-shadow: 0 1px 5px rgba(0, 0, 0, 0.3); }
 .range::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; background: var(--brand); border: 3px solid #fff; }
-/* On a phone the floating tour button would sit on top of Adda's own buttons. */
+/* On a phone the floating tour button would sit on top of other buttons, so only the four home pages show it. */
 @media (max-width: 460px) { .coach-launcher.tucked { display: none; } }
+
+/* student home */
+.textbtn { display: block; width: 100%; min-height: 44px; font: 600 13px/1.4 var(--font); color: var(--ink-4); text-align: center; }
+.home-h { margin: 6px 2px 10px; }
+.again { display: flex; gap: 10px; overflow-x: auto; margin: 0 -14px; padding: 0 14px 2px; scrollbar-width: none; }
+.again::-webkit-scrollbar { display: none; }
+.again > div { flex: none; width: 132px; background: #fff; border-radius: 18px; padding: 12px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 10px; }
+.again > div > button:first-child { display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; width: 100%; }
+.again .t-h3 { margin-top: 6px; min-height: 40px; }
+.more3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.more3 button { background: #fff; border-radius: 18px; min-height: 86px; padding: 12px 6px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 9px; font: 700 13px/1.2 var(--font); color: var(--ink-2); }
+.cartbar { position: absolute; left: 14px; right: 14px; bottom: calc(var(--cta-bottom, 0px) + 12px); z-index: 30; height: 54px; border-radius: 16px; padding: 0 16px; background: #d14400; color: #fff; display: flex; align-items: center; justify-content: space-between; font: 600 14px/1 var(--font); box-shadow: 0 8px 22px rgba(120, 40, 0, 0.32); }
+.cartbar b { display: inline-flex; align-items: center; gap: 4px; font-weight: 800; }
+
+/* a day of classes with lunch in the gap */
+.daystrip { display: flex; gap: 5px; height: 36px; }
+.daystrip i { background: var(--surface-3); border-radius: 9px; }
+.daystrip b { flex: none; padding: 0 16px; border-radius: 9px; background: #ffb52e; color: #2b0f06; font: 800 14px/36px var(--font); }
+
+/* plan */
+.plan-row { display: flex; align-items: center; gap: 12px; padding: 12px 0; min-height: 70px; border-bottom: 1px solid var(--line-2); }
+.plan-row:last-child { border-bottom: 0; }
+.plan-row .btn { padding: 0 12px; flex: none; }
+.plan-date { width: 32px; flex: none; text-align: center; font: 600 11px/1.2 var(--font); color: var(--ink-4); }
+.plan-date b { display: block; font: 800 19px/1.1 var(--font); color: var(--ink-1); }
+.plan-done { background: #ffe9d6; }
+.chips.days { flex-wrap: nowrap; gap: 6px; }
+.chips.days button { flex: 1; padding: 0; min-height: 44px; }
+
+/* cart: how it gets to you */
+.way { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; padding: 14px; border-radius: 14px; border: 1.5px solid var(--line); background: #fff; }
+.way + .way { margin-top: 10px; }
+.way .dot { width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--ink-6); flex: none; }
+.way[aria-checked='true'] { border-color: var(--brand); background: var(--brand-tint); }
+.way[aria-checked='true'] .dot { border: 6px solid var(--brand); }

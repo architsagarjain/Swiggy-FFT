@@ -1,6 +1,9 @@
 // Sample data for Adda (student mode). Outlets, dishes, ratings, allergens and
 // money figures are all made up for the prototype.
 
+/** A made-up address on the college's domain. */
+export const DEMO_EMAIL = 'aarav.demo@mastersunion.org';
+
 export const ALLERGENS = ['Gluten', 'Dairy', 'Nuts', 'Egg', 'Soy'];
 
 export const DIETS = [
@@ -14,7 +17,7 @@ export const HOME_STATES = [
   'Madhya Pradesh', 'Maharashtra', 'Odisha', 'Punjab', 'Rajasthan', 'Tamil Nadu', 'Telangana',
   'Uttar Pradesh', 'West Bengal', 'Other',
 ];
-export const LOCAL_STATE = 'Rajasthan';
+export const LOCAL_STATE = 'Haryana';
 
 export const DABBA_PRICE = 99;
 
@@ -66,7 +69,7 @@ export const FOODS = [
   f('d-s4', 'Rava Upma', 69, 'r-southbowl', 'South Bowl Tiffins', 'lemonrice', 'veg', ['Gluten', 'Nuts']),
   f('d-c4', 'Bun Omelette', 59, 'r-chaipoint', 'Midnight Chai Co.', 'egg', 'nonveg', ['Egg', 'Gluten', 'Dairy']),
   f('d-s7', 'Filter Coffee', 39, 'r-southbowl', 'South Bowl Tiffins', 'chai', 'jain', ['Dairy']),
-  f('d-b2', 'Veg Puff', 35, 'r-bakehouse', 'Pilani Bake House', 'puff', 'veg', ['Gluten', 'Dairy']),
+  f('d-b2', 'Veg Puff', 35, 'r-bakehouse', 'Cyber Bake House', 'puff', 'veg', ['Gluten', 'Dairy']),
   f('d-c5', 'Kulhad Chai', 29, 'r-chaipoint', 'Midnight Chai Co.', 'chai', 'jain', ['Dairy']),
   f('d-th3', 'Rajma Chawal', 119, 'r-thalighar', 'Thali Ghar', 'rajma', 'veg', ['Dairy']),
   f('d-t1', 'Paneer Butter Masala + 2 Butter Roti', 169, 'r-tandoor', 'Tandoor Junction', 'curry', 'veg', ['Gluten', 'Dairy', 'Nuts']),
@@ -80,7 +83,7 @@ export const PEOPLE = {
   you: { name: 'You', hue: 24 },
   riya: { name: 'Riya', hue: 340 },
   aman: { name: 'Aman', hue: 210 },
-  zoya: { name: 'Zoya', hue: 160 },
+  zoya: { name: 'Zoya', hue: 275 },
 };
 export const GANG_OUTLET = { id: 'r-wokbox', name: 'Wok & Box' };
 export const GANG_MENU = [
@@ -114,12 +117,12 @@ const p = (id, name, place, art, diet, allergens, local, all, locals, by, tip, f
   id, name, place, art, diet, allergens, local, all, locals, by, tip, foodId,
 });
 export const PICKS = [
-  p('lp1', 'Pyaaz Kachori', 'Bazaar Kachori Corner', 'kachori', 'veg', ['Gluten'], 4.8, 4.1, 64, 'Meera, from Jhunjhunu', 'Go before 9 AM. They sell out.', null),
-  p('lp2', 'Kulhad Chai', 'Midnight Chai Co.', 'chai', 'jain', ['Dairy'], 4.7, 4.6, 112, 'Dev, from Jaipur', 'Ask for extra adrak.', 'd-c5'),
-  p('lp3', 'Dal Baati Churma', 'Haveli Rasoi', 'baati', 'veg', ['Gluten', 'Dairy'], 4.7, 4.0, 48, 'Kavya, from Sikar', 'One plate feeds two.', null),
-  p('lp4', 'Rajma Chawal', 'Thali Ghar', 'rajma', 'veg', ['Dairy'], 4.6, 4.5, 91, 'Ishaan, 4th year', 'Best on a Sunday.', 'd-th3'),
-  p('lp5', 'Masala Maggi', 'Midnight Chai Co.', 'maggi', 'veg', ['Gluten'], 4.5, 4.5, 133, 'Tara, 3rd year', 'Only after 1 AM.', 'd-c1'),
-  p('lp6', 'Hyderabadi Chicken Biryani', 'Tandoor Junction', 'biryani', 'nonveg', ['Dairy'], 4.2, 4.6, 57, 'Rehan, from Ajmer', 'Good, but it is not Hyderabad.', 'd-t4'),
+  p('lp1', 'Raj Kachori', 'Sadar Chaat Corner', 'kachori', 'veg', ['Gluten'], 4.8, 4.1, 64, 'Meera, from Gurugram', 'Go before 7 PM. They sell out.', null),
+  p('lp2', 'Kulhad Chai', 'Midnight Chai Co.', 'chai', 'jain', ['Dairy'], 4.7, 4.6, 112, 'Dev, from Delhi', 'Ask for extra adrak.', 'd-c5'),
+  p('lp3', 'Litti Chokha', 'Udyog Vihar Litti Stall', 'baati', 'veg', ['Gluten', 'Dairy'], 4.7, 4.0, 48, 'Kavya, from Faridabad', 'One plate feeds two.', null),
+  p('lp4', 'Rajma Chawal', 'Thali Ghar', 'rajma', 'veg', ['Dairy'], 4.6, 4.5, 91, 'Ishaan, 2nd year', 'Best on a Sunday.', 'd-th3'),
+  p('lp5', 'Masala Maggi', 'Midnight Chai Co.', 'maggi', 'veg', ['Gluten'], 4.5, 4.5, 133, 'Tara, 2nd year', 'Only after 1 AM.', 'd-c1'),
+  p('lp6', 'Hyderabadi Chicken Biryani', 'Tandoor Junction', 'biryani', 'nonveg', ['Dairy'], 4.2, 4.6, 57, 'Rehan, from Noida', 'Good, but it is not Hyderabad.', 'd-t4'),
 ];
 export const STARTER = ['lp2', 'lp5', 'lp4', 'lp1', 'lp3'];
 export const HOME_TASTE = {

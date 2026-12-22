@@ -25,7 +25,7 @@ export const IM_CATEGORIES = [
   { id: 'ic-fruit', name: 'Fruits & Fresh', hue: 96 },
   { id: 'ic-sweet', name: 'Chocolates', hue: 18 },
   { id: 'ic-hostel', name: 'Hostel Essentials', hue: 260 },
-  { id: 'ic-health', name: 'Energy & Protein', hue: 140 },
+  { id: 'ic-health', name: 'Energy & Protein', hue: 30 },
 ];
 
 export const PRODUCTS = [
@@ -40,7 +40,7 @@ export const PRODUCTS = [
   p('im-curd', 'Fresh Curd Cup', '400 g', 45, 42, 'ic-daily', { hue: 50, shelfLifeHrs: 38 }),
   p('im-cola', 'Cola PET Bottle', '750 ml', 45, 42, 'ic-drinks', { hue: 16 }),
   p('im-biscuit', 'Choco Cream Biscuits', '120 g', 35, 32, 'ic-snacks', { hue: 22 }),
-  p('im-bar', 'Protein Bar · Choco Almond', '60 g', 60, 56, 'ic-health', { hue: 140, brand: 'Yogabar-style', tag: 'bulk' }),
+  p('im-bar', 'Protein Bar · Choco Almond', '60 g', 60, 56, 'ic-health', { hue: 30, brand: 'Yogabar-style', tag: 'bulk' }),
   p('im-butter', 'Table Butter Carton', '100 g', 62, 58, 'ic-daily', { hue: 44 }),
   p('im-eggs', 'Farm Eggs Carton', '6 pcs', 60, 54, 'ic-daily', { veg: false, hue: 40, shelfLifeHrs: 120 }),
   p('im-namkeen', 'Mixture Namkeen Pouch', '200 g', 55, 49, 'ic-snacks', { hue: 30 }),
@@ -62,16 +62,16 @@ export const PRODUCTS = [
   p('im-tissue', 'Tissue Roll (4 pack)', '4 x 200', 160, 145, 'ic-hostel', { hue: 250 }),
   p('im-bulb', 'LED Study Bulb 9W', '1 pc', 150, 139, 'ic-hostel', { hue: 52 }),
   p('im-sanitizer', 'Hand Wash Refill', '750 ml', 120, 109, 'ic-hostel', { hue: 270 }),
-  p('im-whey', 'Whey Protein Sachet', '30 g', 149, 139, 'ic-health', { hue: 150 }),
+  p('im-whey', 'Whey Protein Sachet', '30 g', 149, 139, 'ic-health', { hue: 20 }),
   p('im-peanut', 'Peanut Butter Crunchy', '340 g', 299, 265, 'ic-health', { hue: 36 }),
-  p('im-electro', 'Electrolyte Sachet', '5 x 8 g', 100, 92, 'ic-health', { hue: 170 }),
+  p('im-electro', 'Electrolyte Sachet', '5 x 8 g', 100, 92, 'ic-health', { hue: 205 }),
 ];
 
 export const GO_TO_ITEMS = ['im-maggi', 'im-milk', 'im-chips', 'im-energy', 'im-bread', 'im-choco'];
 
 export const IM_STORE = {
-  id: 'ds-pilani-1',
-  name: 'Instamart · Pilani 1',
+  id: 'ds-cyberpark-1',
+  name: 'Instamart · Cyber City',
   etaMins: 11,
   distanceKm: 2.4,
   deliveryMinimum: 199,

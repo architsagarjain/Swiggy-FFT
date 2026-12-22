@@ -293,7 +293,7 @@ export default function Search({ initialQuery = '' }) {
             </button>
           </div>
           <button
-            className="btn green"
+            className="btn ok"
             style={{ height: 44, borderRadius: 12, padding: '0 14px', flexDirection: 'column', gap: 1, alignItems: 'flex-start' }}
             onClick={() => dispatch({ type: 'NAV', screen: 'cart' })}
           >
