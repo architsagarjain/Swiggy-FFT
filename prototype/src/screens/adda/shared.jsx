@@ -4,7 +4,7 @@ import { AppBar } from '../../components/UI.jsx';
 
 export function Page({ title, sub, children, nav = true, foot }) {
   return (
-    <div style={{ position: 'absolute', inset: 0, background: 'var(--surface-2)' }}>
+    <div style={{ position: 'absolute', inset: 0, background: 'var(--salt)' }}>
       <div className={`body pad-status${nav ? ' has-nav' : ''}`} style={foot ? { paddingBottom: 110 } : undefined}>
         <AppBar title={title} sub={sub} />
         <div className="adda-pad adda-stack">{children}</div>
@@ -14,6 +14,8 @@ export function Page({ title, sub, children, nav = true, foot }) {
     </div>
   );
 }
+
+export const Concept = () => <div className="concept">Student concept, not an official Swiggy product</div>;
 
 export const Avatar = ({ who, size = 36 }) => (
   <div className="ava" style={{ width: size, height: size, background: `hsl(${PEOPLE[who].hue} 55% 42%)`, fontSize: size * 0.4 }}>

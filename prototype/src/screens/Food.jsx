@@ -142,7 +142,7 @@ export function FoodHome({ initialSub = null }) {
                 height: 42,
                 padding: '0 10px',
                 borderRadius: 12,
-                background: veg ? '#e65000' : isDarkSub ? '#1c2126' : '#fff',
+                background: veg ? '#e04300' : isDarkSub ? '#1c2126' : '#fff',
                 border: subTab === 'all' || isDarkSub ? '1px solid rgba(255,255,255,0.14)' : '1px solid var(--line)',
                 color: veg ? '#fff' : isDarkSub ? '#ffb27a' : 'var(--ok-dark)',
                 display: 'flex',
@@ -171,7 +171,7 @@ export function FoodHome({ initialSub = null }) {
                     width: 8,
                     height: 8,
                     borderRadius: '50%',
-                    background: '#e65000',
+                    background: '#e04300',
                     transition: 'left 0.15s',
                   }}
                 />
@@ -287,14 +287,14 @@ export function FoodHome({ initialSub = null }) {
               <div className="seg" style={{ marginTop: 14, borderRadius: 999, padding: 4 }}>
                 <button
                   className={dealTab === 'min100' ? 'on' : ''}
-                  style={{ borderRadius: 999, fontWeight: 800, fontSize: 11.5, color: dealTab === 'min100' ? '#e65000' : undefined }}
+                  style={{ borderRadius: 999, fontWeight: 800, fontSize: 11.5, color: dealTab === 'min100' ? '#e04300' : undefined }}
                   onClick={() => setDealTab('min100')}
                 >
                   MIN Rs. 100 OFF
                 </button>
                 <button
                   className={dealTab === 'fast' ? 'on' : ''}
-                  style={{ borderRadius: 999, fontWeight: 800, fontSize: 11.5, color: dealTab === 'fast' ? '#e65000' : undefined }}
+                  style={{ borderRadius: 999, fontWeight: 800, fontSize: 11.5, color: dealTab === 'fast' ? '#e04300' : undefined }}
                   onClick={() => setDealTab('fast')}
                 >
                   FAST DELIVERY
@@ -1090,7 +1090,7 @@ export function CartBar() {
         position: 'absolute', left: 10, right: 10, bottom: 'calc(var(--nav-h) + 8px)',
         background: 'var(--ok)', borderRadius: 14, padding: '11px 14px',
         display: 'flex', alignItems: 'center', gap: 10, zIndex: 45,
-        boxShadow: '0 8px 22px rgba(252, 128, 25,.32)',
+        boxShadow: '0 8px 22px rgba(255, 82, 0,.32)',
       }}
     >
       <IcCart size={19} stroke="#fff" />

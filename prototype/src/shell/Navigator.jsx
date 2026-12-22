@@ -16,10 +16,13 @@ import { Payment, UpiPin, Processing, Success } from '../screens/Checkout.jsx';
 import Tracking from '../screens/Tracking.jsx';
 import { Orders, OrderDetail } from '../screens/Orders.jsx';
 import Account from '../screens/Account.jsx';
-import AddaHome, { AddaPrefs } from '../screens/adda/Home.jsx';
-import { DabbaDetail, DabbaPass, DabbaScan, DabbaReveal } from '../screens/adda/Dabba.jsx';
+import MahinaHome, { AddaPrefs } from '../screens/adda/Home.jsx';
+import { Buy, PotliPass, PotliScan, PotliReveal } from '../screens/adda/Potli.jsx';
+import Save from '../screens/adda/Save.jsx';
+import Settle from '../screens/adda/Settle.jsx';
+import Send, { Parent } from '../screens/adda/Send.jsx';
+import Nearby, { Outlet } from '../screens/adda/Nearby.jsx';
 import Gang, { GangJoin } from '../screens/adda/Gang.jsx';
-import Money, { KhanaParent } from '../screens/adda/Money.jsx';
 import Picks from '../screens/adda/Picks.jsx';
 import Backstage from '../screens/adda/Backstage.jsx';
 
@@ -53,16 +56,20 @@ const REGISTRY = {
   orderDetail: OrderDetail,
   account: Account,
 
-  adda: AddaHome,
+  adda: MahinaHome,
   addaPrefs: AddaPrefs,
-  dabba: DabbaDetail,
-  dabbaPass: DabbaPass,
-  dabbaScan: DabbaScan,
-  dabbaReveal: DabbaReveal,
+  buy: Buy,
+  save: Save,
+  settle: Settle,
+  send: Send,
+  parent: Parent,
+  potliPass: PotliPass,
+  potliScan: PotliScan,
+  potliReveal: PotliReveal,
+  nearby: Nearby,
+  outlet: Outlet,
   gang: Gang,
   gangJoin: GangJoin,
-  money: Money,
-  khanaParent: KhanaParent,
   picks: Picks,
   backstage: Backstage,
 };
@@ -70,7 +77,7 @@ const REGISTRY = {
 /** Screens that slide up like a modal rather than pushing from the right. */
 const MODAL = new Set(['payment', 'upiPin', 'cart', 'spaceCheckout']);
 /** Screens that cross-fade (tab switches and full-bleed moments). */
-const FADE = new Set(['processing', 'success', 'food', 'instamart', 'dineout', 'scenes', 'orders', 'account', 'adda', 'plan', 'gang', 'money', 'dabbaReveal', 'khanaParent']);
+const FADE = new Set(['processing', 'success', 'food', 'instamart', 'dineout', 'scenes', 'orders', 'account', 'adda', 'plan', 'nearby', 'potliReveal', 'parent']);
 
 export default function Navigator() {
   const { state } = useStore();

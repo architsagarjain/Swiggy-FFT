@@ -52,17 +52,31 @@ const KINDS = {
   idli: ['plate', <>{[[36, 40], [60, 34], [40, 64]].map(([x, y], i) => <g key={i}><circle cx={x} cy={y} r="12.5" fill="#e9e0cd" /><circle cx={x} cy={y - 1.4} r="11" fill="#fffdf7" /></g>)}<circle cx="66" cy="60" r="12" fill="#b9bec6" /><circle cx="66" cy="60" r="9.6" fill="#d17a1f" /><circle cx="66" cy="60" r="3" fill="#4b9a43" /></>],
   dosa: ['plate', <><path d="M17 58 74 24q9 3 7 13L27 71q-10-2-10-13Z" fill="#c67a24" /><path d="M20 58 74 27q4 2 4 7L27 66q-6-2-7-8Z" fill="#e9a94a" /><path d="M34 52l5 6M48 44l5 6M61 36l5 6" stroke="#b56a1c" strokeWidth="2" /><circle cx="60" cy="68" r="9" fill="#fbfaf2" /><circle cx="40" cy="30" r="8" fill="#cf6c1b" /></>],
   roti: ['plate', <>{[[44, 44], [57, 56]].map(([x, y], i) => <g key={i}><circle cx={x} cy={y} r="24" fill="#c99250" /><circle cx={x} cy={y} r="22.5" fill="#ecc48a" />{scatter(9, 17, 7 + i).map(([a, b], j) => <ellipse key={j} cx={a - 50 + x} cy={b - 50 + y} rx="3.4" ry="2.4" fill="#a7672c" opacity=".7" />)}</g>)}</>],
-  puff: ['plate', <><rect x="26" y="34" width="48" height="33" rx="5" fill="#b56a1c" /><rect x="26" y="31" width="48" height="31" rx="5" fill="#e9a94a" /><path d="M31 39h38M31 46h38M31 53h38" stroke="#c98a34" strokeWidth="2.4" strokeLinecap="round" /></>],
+  puff: ['plate', <>{[[40, 40, -16], [59, 60, 7]].map(([x, y, r], i) => <g key={i} transform={`translate(${x} ${y}) rotate(${r})`}>
+    <path d="M-23 -9Q-25 -13-20 -13H20Q25 -13 23 -9V9Q24 14 19 14H-19Q-24 14-23 9Z" fill="#9c5514" />
+    {[9.5, 6, 2.500].map((k, n) => <rect key={k} x={-23.500 + n * 0.6} y={k - 1} width={47 - n * 1.2} height="3" rx="1.500" fill={['#e0a04a', '#f6cf86', '#dd9a40'][n]} />)}
+    <path d="M-21 2.500Q-24 2-22 -3L-19 -12Q-17 -17-12 -16.500H12Q17 -17 19 -12L22 -3Q24 2 21 2.500Q0 5.500-21 2.500Z" fill="#e39b3b" />
+    <path d="M-18 -1Q-20 -2-18 -5L-16 -11Q-15 -14.500-11 -14H9Q3 -8-18 -1Z" fill="#f7cd80" opacity=".85" />
+    <path d="M-9 -12.500L-14 -1M0 -13L-3 .5M9 -13L8 .5M16 -11.500L18 -1" stroke="#b56f20" strokeWidth="1.600" strokeLinecap="round" />
+  </g>)}</>],
   kachori: ['plate', <>{[[38, 42], [62, 46]].map(([x, y], i) => <g key={i}><circle cx={x} cy={y} r="16" fill="#b0641d" /><circle cx={x} cy={y - 1.5} r="14.5" fill="#dd9a3e" /><path d={`M${x - 8} ${y - 3}q8-8 16 0`} stroke="#f3c57c" strokeWidth="2.6" fill="none" strokeLinecap="round" /></g>)}<circle cx="48" cy="70" r="8" fill="#5b8f34" /></>],
   baati: ['plate', <>{[[33, 38], [55, 31], [37, 61]].map(([x, y], i) => <g key={i}><circle cx={x} cy={y} r="11.5" fill="#9b5a23" /><circle cx={x - 1} cy={y - 2} r="9.6" fill="#cf9148" /><path d={`M${x - 6} ${y - 2}h11`} stroke="#8a4d1c" strokeWidth="1.8" /></g>)}<circle cx="66" cy="57" r="14" fill="#b9bec6" /><circle cx="66" cy="57" r="11.4" fill="#e0a02e" /></>],
   thali: ['plate', <>{[[33, 34, '#dd9324'], [59, 29, '#4f8b36'], [73, 51, '#fbfaf5'], [28, 58, '#b83a16']].map(([x, y, c], i) => <g key={i}><circle cx={x} cy={y} r="11" fill="#b9bec6" /><circle cx={x} cy={y} r="8.8" fill={c} /></g>)}<circle cx="54" cy="66" r="14" fill="#ecc48a" /><ellipse cx="49" cy="63" rx="3" ry="2" fill="#a7672c" /><ellipse cx="59" cy="69" rx="3" ry="2" fill="#a7672c" /></>],
   egg: ['plate', <><path d="M24 48q-2-20 24-20t28 18-22 27-30-25Z" fill="#fffdf6" /><circle cx="50" cy="47" r="11" fill="#f5ae1e" /><circle cx="47" cy="44" r="3.4" fill="#ffd978" /><Herbs n={5} /></>],
+  cookie: ['plate', <>{[[36, 36], [62, 38], [46, 61], [70, 62]].map(([x, y], i) => <g key={i}><circle cx={x} cy={y + 1.5} r="12.5" fill="#b9803f" /><circle cx={x} cy={y} r="12" fill="#ecc27f" /><path d={`M${x - 6} ${y - 4}l12 8M${x + 5} ${y - 6}l-9 11`} stroke="#c9924d" strokeWidth="1.6" strokeLinecap="round" /><circle cx={x} cy={y} r="2.6" fill="#8f5a26" /></g>)}</>],
+  bread: ['plate', <>{[[44, 42], [58, 57]].map(([x, y], i) => <g key={i} transform={`translate(${x} ${y}) rotate(-14)`}><path d="M-19 14v-20q-4-13 8-13h22q12 0 8 13v20q0 3-3 3h-32q-3 0-3-3Z" fill="#8a4a1a" /><path d="M-15.500 12v-18q-3-9 6-9h19q9 0 6 9v18q0 2-2 2h-27q-2 0-2-2Z" fill="#eab968" />{scatter(9, 11, 4 + i).map(([a, b], j) => <circle key={j} cx={a - 50} cy={b - 50} r="1.7" fill="#a8641f" />)}</g>)}</>],
+  bun: ['plate', <>{[[38, 42], [62, 57]].map(([x, y], i) => <g key={i}><ellipse cx={x} cy={y + 5} rx="18" ry="13" fill="#fff6dc" /><ellipse cx={x} cy={y - 1} rx="18.500" ry="14" fill="#b86a22" /><ellipse cx={x} cy={y - 2.500} rx="17" ry="12" fill="#dc9440" /><path d={`M${x - 9} ${y - 8}q8-5 15-1`} stroke="#f6c98a" strokeWidth="2.600" fill="none" strokeLinecap="round" /></g>)}</>],
+  khari: ['plate', <>{[[34, 36, -12], [60, 40, 8], [44, 63, -4]].map(([x, y, r], i) => <g key={i} transform={`translate(${x} ${y}) rotate(${r})`}><rect x="-14" y="-8" width="28" height="18" rx="3" fill="#b9762c" />{[-7, -3, 1, 5].map((k) => <rect key={k} x="-14" y={k} width="28" height="2.600" rx="1.300" fill="#f3cd8a" />)}</g>)}</>],
+  mathri: ['plate', <>{[[35, 38], [62, 36], [40, 63], [66, 62]].map(([x, y], i) => <g key={i}><circle cx={x} cy={y} r="12" fill="#c58a3e" /><circle cx={x} cy={y - 1} r="11" fill="#eec987" />{scatter(6, 8, 20 + i).map(([a, b], j) => <circle key={j} cx={a - 50 + x} cy={b - 50 + y} r="1.300" fill={j % 2 ? '#4b8a3a' : '#7a4a1c'} />)}</g>)}</>],
+  murukku: ['plate', <>{[[38, 38], [63, 46], [42, 66]].map(([x, y], i) => <g key={i} fill="none" strokeLinecap="round"><path d={`M${x} ${y}m-2 0a4 4 0 1 1 6 3a8 8 0 1 1-11-6a11 11 0 1 1 1 16`} stroke="#a8641f" strokeWidth="5" /><path d={`M${x} ${y}m-2 0a4 4 0 1 1 6 3a8 8 0 1 1-11-6a11 11 0 1 1 1 16`} stroke="#e9a94a" strokeWidth="3" /></g>)}</>],
+  chips: ['plate', <>{scatter(13, 25, 17).map(([x, y, a], i) => <g key={i} transform={`translate(${x} ${y}) rotate(${a})`}><ellipse rx="10" ry="8" fill="#d99a1d" /><ellipse rx="8.600" ry="6.700" cy="-.6" fill="#f8cf4f" /><circle r="1.500" fill="#b97a14" /></g>)}</>],
+  chikki: ['plate', <>{[[36, 38, -8], [62, 40, 10], [47, 63, 3]].map(([x, y, r], i) => <g key={i} transform={`translate(${x} ${y}) rotate(${r})`}><rect x="-12" y="-9" width="24" height="20" rx="3" fill="#8a4a14" /><rect x="-12" y="-10" width="24" height="18" rx="3" fill="#c77a26" />{scatter(16, 9, 30 + i).map(([a, b], j) => <ellipse key={j} cx={a - 50} cy={b - 51} rx="1.800" ry="1.100" fill="#fbe9c4" />)}</g>)}</>],
   chai: ['#b9723a', <><circle cx="50" cy="50" r="30" fill="#c98549" /><path d="M32 44q9-9 20-7" stroke="#e8b889" strokeWidth="3" fill="none" strokeLinecap="round" />{scatter(5, 16, 11).map(([x, y], i) => <circle key={i} cx={x} cy={y} r="2" fill="#e8b889" />)}</>],
 };
 
 let uid = 0;
 /** A dish seen from above, in a steel bowl or on a steel plate. */
-export default function DishArt({ kind, size = 64, title }) {
+export default function DishArt({ kind, size = 64, title, bare = false }) {
   const id = React.useMemo(() => `da${++uid}`, []);
   const [bg, inner] = KINDS[kind] || KINDS.dal;
   const plate = bg === 'plate';
@@ -74,10 +88,14 @@ export default function DishArt({ kind, size = 64, title }) {
         </linearGradient>
         <clipPath id={`${id}c`}><circle cx="50" cy="50" r={plate ? 43 : 38} /></clipPath>
       </defs>
-      <circle cx="50" cy="50" r="48" fill={`url(#${id})`} />
-      <circle cx="50" cy="50" r={plate ? 40 : 39} fill={plate ? '#dfe3e8' : '#8d949f'} />
-      {plate ? <circle cx="50" cy="50" r="38.5" fill="#eef0f3" /> : <circle cx="50" cy="50" r="37.5" fill={bg} />}
-      <g clipPath={`url(#${id}c)`}>{inner}</g>
+      {!bare && (
+        <>
+          <circle cx="50" cy="50" r="48" fill={`url(#${id})`} />
+          <circle cx="50" cy="50" r={plate ? 40 : 39} fill={plate ? '#dfe3e8' : '#8d949f'} />
+          {plate ? <circle cx="50" cy="50" r="38.5" fill="#eef0f3" /> : <circle cx="50" cy="50" r="37.5" fill={bg} />}
+        </>
+      )}
+      <g clipPath={bare ? undefined : `url(#${id}c)`}>{inner}</g>
     </svg>
   );
 }

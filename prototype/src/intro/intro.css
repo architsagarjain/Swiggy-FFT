@@ -1,48 +1,35 @@
 .intro {
-  position: absolute; inset: 0; z-index: 90; overflow: hidden; cursor: pointer;
-  background: #fff4e9; color: var(--ink-1);
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(26px, 6vh, 56px);
-  animation: intro-lift 0.62s cubic-bezier(0.76, 0, 0.24, 1) 3.08s both;
+  position: absolute; inset: 0; z-index: 90; overflow: hidden; cursor: pointer; background: #ffede3; color: var(--ink-1); text-align: center;
+  animation: intro-lift 0.55s cubic-bezier(0.76, 0, 0.24, 1) 4.1s both;
 }
-.intro-day { display: flex; align-items: stretch; gap: clamp(8px, 1vw, 14px); height: clamp(96px, 19vh, 170px); }
-.intro-day i, .intro-day b {
-  display: flex; align-items: flex-end; border-radius: clamp(14px, 1.6vw, 24px); overflow: hidden;
-  font: 700 clamp(15px, 1.5vw, 22px)/1.1 var(--font); letter-spacing: -0.01em;
+.intro-a, .intro-b { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.intro-bits { display: flex; gap: clamp(10px, 1.6vw, 24px); }
+.intro-bits i {
+  --x: 0px; --y: 0px; width: clamp(150px, 19vw, 270px); padding: clamp(20px, 2.6vw, 38px) 12px; border-radius: 24px; background: #fff;
+  font: 600 clamp(14px, 1.3vw, 19px)/1.3 var(--font); color: var(--ink-3);
+  animation: intro-pop 0.5s cubic-bezier(0.2, 1.3, 0.4, 1) both, intro-gather 0.45s cubic-bezier(0.6, 0, 0.8, 0.4) 2.05s forwards;
 }
-.intro-day i {
-  width: clamp(120px, 14vw, 210px); padding: clamp(12px, 1.3vw, 20px); background: #fff; color: var(--ink-3);
-  box-shadow: inset 0 0 0 1.5px #f3dfcd; animation: intro-drop 0.62s cubic-bezier(0.2, 1.25, 0.4, 1) both;
-}
-.intro-day i:nth-of-type(2) { animation-delay: 0.09s; }
-.intro-day i:nth-of-type(3) { animation-delay: 0.18s; }
-.intro-day i:nth-of-type(4) { animation-delay: 0.27s; }
-.intro-day b {
-  --gap: clamp(120px, 14vw, 210px);
-  width: 0; margin-left: calc(-1 * clamp(8px, 1vw, 14px)); align-items: center; justify-content: center;
-  background: #ff5200; color: #fff; animation: intro-gap-w 0.55s cubic-bezier(0.3, 1.35, 0.5, 1) 0.95s both;
-}
-.intro-day b span { animation: intro-pin-in 0.6s cubic-bezier(0.2, 1.4, 0.4, 1) 1.2s both; }
-.intro-day b svg { width: clamp(46px, 5.4vw, 78px); }
-.intro h1 { font: 800 clamp(38px, 6.2vw, 88px)/1 var(--font); letter-spacing: -0.045em; text-align: center; }
-.intro h1 span { display: inline-block; animation: intro-word 0.55s cubic-bezier(0.2, 0.9, 0.3, 1) 1.5s both; }
-.intro h1 span:last-child { color: #e64a00; animation-delay: 1.64s; }
-.intro-fill { position: absolute; left: 50%; top: 50%; width: 220vmax; height: 220vmax; margin: -110vmax; border-radius: 50%; background: #ff5200; animation: intro-fill 0.55s cubic-bezier(0.7, 0, 0.3, 1) 2.5s both; }
-.intro-pin { position: absolute; left: 50%; top: 50%; width: 104px; margin: -52px; animation: intro-pin-in 0.42s cubic-bezier(0.2, 1.4, 0.4, 1) 2.72s both; }
-.intro-skip { position: absolute; right: 20px; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); min-width: 64px; min-height: 44px; font: 700 14px/1 var(--font); color: var(--ink-3); animation: intro-skip 2.5s linear both; }
+.intro-bits b { display: block; font: 800 clamp(34px, 4.2vw, 62px)/1.05 var(--font); letter-spacing: -0.045em; color: var(--brand); white-space: nowrap; }
+.intro-bits i:nth-child(1) { --x: 20vw; }
+.intro-bits i:nth-child(2) { animation-delay: 0.28s, 2.05s; }
+.intro-bits i:nth-child(3) { --x: -20vw; animation-delay: 0.56s, 2.05s; }
+.intro-a p { font: 800 clamp(22px, 3vw, 42px)/1.15 var(--font); letter-spacing: -0.035em; margin-top: clamp(28px, 5vh, 52px); padding: 0 24px; text-wrap: balance; animation: intro-up 0.45s ease-out 0.95s both, intro-out 0.25s ease-in 1.95s forwards; }
+.intro-potli { animation: intro-land 0.6s cubic-bezier(0.2, 1.35, 0.4, 1) 2.45s both; }
+.intro-b h1 { font: 800 clamp(58px, 8vw, 116px)/1 var(--font); letter-spacing: -0.055em; margin-top: 10px; animation: intro-up 0.45s ease-out 2.75s both; }
+.intro-b p { font: 700 clamp(18px, 1.9vw, 27px)/1.3 var(--font); color: var(--ink-3); margin-top: 6px; animation: intro-up 0.45s ease-out 2.95s both; }
+.intro small { position: absolute; left: 0; right: 0; bottom: calc(66px + env(safe-area-inset-bottom, 0px)); font: 600 13px/1.4 var(--font); color: var(--ink-4); }
+.intro-skip { position: absolute; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); width: 88px; margin-left: -44px; min-height: 44px; font: 700 14px/1 var(--font); color: var(--ink-3); }
 
-@keyframes intro-drop { from { opacity: 0; transform: translateY(-46vh) rotate(-7deg); } }
-@keyframes intro-gap-w { from { width: 0; margin-left: calc(-1 * clamp(8px, 1vw, 14px)); } to { width: var(--gap); margin-left: 0; } }
-@keyframes intro-gap-h { from { height: 0; margin-top: -8px; } to { height: 112px; margin-top: 0; } }
-@keyframes intro-pin-in { from { opacity: 0; transform: translateY(-70px) scale(0.6); } }
-@keyframes intro-word { from { opacity: 0; transform: translateY(0.5em); } }
-@keyframes intro-fill { from { transform: scale(0); } }
-@keyframes intro-skip { 0%, 92% { opacity: 1; visibility: visible; } to { opacity: 0; visibility: hidden; } }
+@keyframes intro-pop { from { opacity: 0; transform: translateY(30px) scale(0.8); } }
+@keyframes intro-gather { to { opacity: 0; transform: translate(var(--x), var(--y)) scale(0.12); } }
+@keyframes intro-up { from { opacity: 0; transform: translateY(16px); } }
+@keyframes intro-out { to { opacity: 0; } }
+@keyframes intro-land { from { opacity: 0; transform: scale(0.2); } }
 @keyframes intro-lift { from { clip-path: inset(0 0 0 0); } to { clip-path: inset(0 0 100% 0); } }
 
-/* On a phone the day stacks up like a calendar. */
 @media (max-aspect-ratio: 1/1) {
-  .intro-day { flex-direction: column; height: auto; gap: 8px; width: min(76vw, 330px); }
-  .intro-day i { width: 100%; height: 58px; align-items: center; font-size: 17px; padding: 0 18px; }
-  .intro-day b { width: 100%; height: 0; margin: -8px 0 0; animation-name: intro-gap-h; }
-  .intro-day b svg { width: 56px; }
+  .intro-bits { flex-direction: column; }
+  .intro-bits i { width: min(66vw, 280px); padding: 15px 12px; }
+  .intro-bits i:nth-child(1) { --x: 0px; --y: 120px; }
+  .intro-bits i:nth-child(3) { --x: 0px; --y: -120px; }
 }

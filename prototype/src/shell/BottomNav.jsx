@@ -3,12 +3,12 @@ import { useStore, cartCount } from '../store/store.jsx';
 import {
   IcFork, IcBolt, IcChef, IcHeart, IcRefresh, IcGrid, IcFlame,
   IcTable, IcCoffee, IcTicket, IcClock, IcReceipt, IcCalendar,
-  IcHome, IcUsers, IcWallet,
+  IcHome, IcPin,
 } from '../components/Icons.jsx';
 
 /**
  * One bar per service. In student mode there is a single bar for everything a
- * student needs: Home, Plan, Gang and Money. Nothing appears in two places.
+ * student needs. The four ways to get a Potli are on Home.
  */
 export default function BottomNav() {
   const { state, dispatch } = useStore();
@@ -16,7 +16,7 @@ export default function BottomNav() {
   const n = cartCount(state.cart);
 
   if (state.tab === 'adda') {
-    const items = [['adda', 'Home', IcHome], ['plan', 'Plan', IcCalendar], ['gang', 'Gang', IcUsers], ['money', 'Money', IcWallet]].map(([screen, label, Icon]) => ({
+    const items = [['adda', 'Home', IcHome], ['nearby', 'Near you', IcPin], ['plan', 'Plan', IcCalendar], ['orders', 'Orders', IcReceipt]].map(([screen, label, Icon]) => ({
       id: screen, label, Icon, on: top === screen, action: () => dispatch({ type: 'TAB', tab: 'adda', screen }),
     }));
     return <BarRow items={items} />;

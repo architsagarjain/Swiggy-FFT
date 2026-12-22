@@ -15,7 +15,7 @@ body,
 body {
   font-family: var(--font);
   color: var(--ink-2);
-  background: #fff4e9;
+  background: #ffede3;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   overscroll-behavior: none;
@@ -73,8 +73,8 @@ svg {
   justify-content: center;
   overflow: hidden;
   background:
-    radial-gradient(900px 620px at 14% 20%, rgba(252, 128, 25, 0.56) 0%, rgba(234, 106, 8, 0.2) 45%, transparent 72%),
-    radial-gradient(780px 560px at 88% 82%, rgba(255, 169, 77, 0.36) 0%, rgba(252, 128, 25, 0.14) 48%, transparent 74%),
+    radial-gradient(900px 620px at 14% 20%, rgba(255, 82, 0, 0.56) 0%, rgba(234, 106, 8, 0.2) 45%, transparent 72%),
+    radial-gradient(780px 560px at 88% 82%, rgba(255, 169, 77, 0.36) 0%, rgba(255, 82, 0, 0.14) 48%, transparent 74%),
     radial-gradient(640px 480px at 78% 12%, rgba(194, 65, 12, 0.28) 0%, transparent 65%),
     linear-gradient(135deg, #241208 0%, #3d1c0c 36%, #261209 68%, #160c08 100%);
 }
@@ -99,10 +99,10 @@ svg {
 /* ---------- Interactive Coach-Mark Overlay (Centered phone + arrows + orbiting cursor) ---------- */
 @keyframes coachPulse {
   0%, 100% {
-    box-shadow: 0 0 0 4px rgba(252, 128, 25, 0.2), 0 0 18px rgba(252, 128, 25, 0.35);
+    box-shadow: 0 0 0 4px rgba(255, 82, 0, 0.2), 0 0 18px rgba(255, 82, 0, 0.35);
   }
   50% {
-    box-shadow: 0 0 0 8px rgba(252, 128, 25, 0.08), 0 0 28px rgba(252, 128, 25, 0.55);
+    box-shadow: 0 0 0 8px rgba(255, 82, 0, 0.08), 0 0 28px rgba(255, 82, 0, 0.55);
   }
 }
 
@@ -164,7 +164,7 @@ svg {
   width: 138px;
   height: 138px;
   border-radius: 50%;
-  background: radial-gradient(circle at 32% 24%, #ffb266 0%, #fc8019 52%, #e06105 100%);
+  background: radial-gradient(circle at 32% 24%, #ffb266 0%, #ff5200 52%, #e06105 100%);
   color: #fff;
   display: inline-flex;
   flex-direction: column;
@@ -175,7 +175,7 @@ svg {
   box-shadow:
     0 10px 0 #a33f00,
     0 20px 40px rgba(0, 0, 0, 0.52),
-    0 0 42px rgba(252, 128, 25, 0.38),
+    0 0 42px rgba(255, 82, 0, 0.38),
     inset 0 3px 2px rgba(255, 255, 255, 0.42);
   transition: transform 0.1s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.1s cubic-bezier(0.22, 1, 0.36, 1), filter 0.12s ease;
   user-select: none;
@@ -193,7 +193,7 @@ svg {
   box-shadow:
     0 13px 0 #a33f00,
     0 26px 46px rgba(0, 0, 0, 0.55),
-    0 0 54px rgba(252, 128, 25, 0.52),
+    0 0 54px rgba(255, 82, 0, 0.52),
     inset 0 3px 2px rgba(255, 255, 255, 0.48);
 }
 
@@ -202,7 +202,7 @@ svg {
   box-shadow:
     0 2px 0 #a33f00,
     0 8px 18px rgba(0, 0, 0, 0.42),
-    0 0 24px rgba(252, 128, 25, 0.32),
+    0 0 24px rgba(255, 82, 0, 0.32),
     inset 0 3px 8px rgba(0, 0, 0, 0.22);
 }
 
@@ -255,8 +255,8 @@ svg {
   text-transform: uppercase;
   padding: 4px 8px;
   border-radius: 999px;
-  background: rgba(252, 128, 25, 0.16);
-  border: 1px solid rgba(252, 128, 25, 0.36);
+  background: rgba(255, 82, 0, 0.16);
+  border: 1px solid rgba(255, 82, 0, 0.36);
   color: #fdba74;
 }
 
@@ -278,7 +278,7 @@ svg {
 .coach-progress-fill {
   height: 100%;
   border-radius: 999px;
-  background: linear-gradient(90deg, #fc8019, #fb923c);
+  background: linear-gradient(90deg, #ff5200, #fb923c);
   transition: width 0.25s ease;
 }
 
@@ -330,8 +330,8 @@ svg {
 
 .coach-target-ring {
   position: absolute;
-  border: 2.5px solid #fc8019;
-  background: rgba(252, 128, 25, 0.08);
+  border: 2.5px solid #ff5200;
+  background: rgba(255, 82, 0, 0.08);
   animation: coachPulse 1.5s ease-in-out infinite;
   pointer-events: none;
 }
@@ -353,7 +353,7 @@ svg {
   background: rgba(16, 20, 29, 0.94);
   backdrop-filter: blur(20px);
   border: 1px solid rgba(255, 255, 255, 0.14);
-  border-left: 4px solid #fc8019;
+  border-left: 4px solid #ff5200;
   box-shadow: 0 24px 56px rgba(0, 0, 0, 0.54);
   color: #f8fafc;
 }
@@ -385,8 +385,8 @@ svg {
   gap: 8px;
   padding: 7px 11px;
   border-radius: 999px;
-  background: rgba(252, 128, 25, 0.14);
-  border: 1px solid rgba(252, 128, 25, 0.34);
+  background: rgba(255, 82, 0, 0.14);
+  border: 1px solid rgba(255, 82, 0, 0.34);
   font: 700 11px/1.2 var(--font);
   color: #fed7aa;
 }
@@ -395,7 +395,7 @@ svg {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #fc8019;
+  background: #ff5200;
   flex: none;
 }
 
@@ -421,10 +421,10 @@ svg {
   width: 100%;
   height: 38px;
   border-radius: 10px;
-  background: #fc8019;
+  background: #ff5200;
   color: #fff;
   font: 800 12.5px/1 var(--font);
-  box-shadow: 0 8px 20px rgba(252, 128, 25, 0.34);
+  box-shadow: 0 8px 20px rgba(255, 82, 0, 0.34);
   transition: background 0.14s ease;
 }
 
@@ -477,7 +477,7 @@ svg {
     box-shadow:
       0 6px 0 #a33f00,
       0 12px 24px rgba(0, 0, 0, 0.45),
-      0 0 22px rgba(252, 128, 25, 0.36),
+      0 0 22px rgba(255, 82, 0, 0.36),
       inset 0 2px 2px rgba(255, 255, 255, 0.42);
   }
   .coach-start-btn:active {
@@ -587,7 +587,7 @@ svg {
 
 @media (max-width: 460px) {
   :root {
-    --status-h: max(10px, env(safe-area-inset-top, 0px));
+    --status-h: calc(26px + env(safe-area-inset-top, 0px));
     --wm-h: 0px;
   }
   body {

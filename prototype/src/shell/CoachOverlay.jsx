@@ -417,9 +417,8 @@ export default function CoachOverlay({ mode, onModeChange, stageRef, phoneRef })
   if (!isActive) {
     return (
       <>
-        <div className="stage-live-badge" aria-label="Live prototype">
-          <span className="stage-live-dot" />
-          <span>LIVE</span>
+        <div className="stage-live-badge" aria-label="About this prototype">
+          <span>Student concept, not an official Swiggy product</span>
         </div>
 
         <div className={`coach-launcher${!['food', 'instamart', 'dineout', 'scenes'].includes(state.stack.at(-1).screen) ? ' tucked' : ''}`} aria-label="Interactive product tour">
@@ -440,7 +439,7 @@ export default function CoachOverlay({ mode, onModeChange, stageRef, phoneRef })
         </div>
 
         <div className="stage-features-text">
-          {['Classes', 'Surprise Dabba', 'Gang', 'Money'].map((f, i) => <React.Fragment key={f}>{i > 0 && <span className="stage-feat-dot">·</span>}{f}</React.Fragment>)}
+          {['Buy', 'Save', 'Settle', 'Send'].map((f, i) => <React.Fragment key={f}>{i > 0 && <span className="stage-feat-dot">·</span>}{f}</React.Fragment>)}
         </div>
       </>
     );
@@ -532,20 +531,20 @@ export default function CoachOverlay({ mode, onModeChange, stageRef, phoneRef })
           <svg className="coach-arrow-svg" width={stageW} height={stageH} viewBox={`0 0 ${stageW} ${stageH}`}>
             <defs>
               <marker id="coach-arrowhead" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
-                <path d="M 1 1.5 L 10.5 6 L 1 10.5 z" fill="#fc8019" />
+                <path d="M 1 1.5 L 10.5 6 L 1 10.5 z" fill="#ff5200" />
               </marker>
             </defs>
             <path
               d={arrowPath}
               fill="none"
-              stroke="rgba(252, 128, 25, 0.25)"
+              stroke="rgba(255, 82, 0, 0.25)"
               strokeWidth="8"
               strokeLinecap="round"
             />
             <path
               d={arrowPath}
               fill="none"
-              stroke="#fc8019"
+              stroke="#ff5200"
               strokeWidth="2.6"
               strokeDasharray="6 4"
               strokeLinecap="round"
@@ -576,7 +575,7 @@ export default function CoachOverlay({ mode, onModeChange, stageRef, phoneRef })
                   strokeWidth="2.1"
                   strokeLinejoin="round"
                 />
-                <circle cx="4.5" cy="3.5" r="2.2" fill="#fc8019" />
+                <circle cx="4.5" cy="3.5" r="2.2" fill="#ff5200" />
               </svg>
             </div>
           </>

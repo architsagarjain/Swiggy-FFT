@@ -38,7 +38,7 @@ const EVENTS = [
 ];
 
 const MOODS = [
-  { id: 'm1', label: 'Campus Fests', bg: 'linear-gradient(155deg,#7a2e08,#2b0f06)', emoji: '🎄' },
+  { id: 'm1', label: 'Campus Fests', bg: 'linear-gradient(155deg,#7a2e08,#1f1a17)', emoji: '🎄' },
   { id: 'm2', label: 'NYE Plans', bg: 'linear-gradient(155deg,#4d2b16,#1b0f08)', emoji: '✨' },
   { id: 'm3', label: 'Live Music', bg: 'linear-gradient(155deg,#1d2e6b,#0a1026)', emoji: '💿' },
 ];

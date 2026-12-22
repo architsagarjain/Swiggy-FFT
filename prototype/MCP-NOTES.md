@@ -6,57 +6,45 @@ and what is proposed.
 
 ---
 
-## 1. Was a Swiggy MCP server actually connected?
+## 1. What is connected
 
-**No.** No Swiggy MCP server was configured in the session that built this, and
-production access to `mcp.swiggy.com` is invite-based. So the prototype ships
-**MCP-ready in seed mode**: it calls the real tool names with the real request
-shapes, through a real client, and resolves them against local fixtures behind
-a realistic 220–560 ms latency.
+Outlet search and menus can run on live Swiggy data, on a laptop, through
+`scripts/live.mjs`. It signs in with OAuth 2.1 and PKCE and calls two read-only
+Food tools:
 
-That was a deliberate choice, not only a constraint. Two of the live tools —
-`place_food_order` and Instamart `checkout` — place **real, non-cancellable
-orders**, and none of the three servers exposes a cancel tool. A demo that can
-place a real biryani order at a judge's address is not a demo worth having.
-Both are flagged `guard: true` in the catalogue and hard-blocked unless
-`allowWriteTools` is switched on.
+| Tool | Used for |
+| --- | --- |
+| `search_restaurants` | The list on Near you |
+| `get_restaurant_menu` | The menu, and “Order again” |
 
----
+Results are always labelled. With no sign-in the app falls back to results saved
+from an earlier live run, and then to made-up outlets.
 
-## 2. Going live
+**Not called:** `place_food_order` and every cart tool. Orders are real and there
+is no cancel tool, so the server refuses any tool outside the two above.
+`get_addresses` isn’t needed either: searching by map point keeps a team member’s
+home address off the screen.
 
-One edit, in `src/data/mcp/client.js`:
-
-```js
-export const MCP_CONFIG = {
-  mode: 'live',              // was 'seed'
-  accessToken: '<bearer>',
-  allowWriteTools: false,    // leave false unless you mean to place real orders
-  latency: [220, 560],
-};
-```
-
-`mode: 'live'` posts Streamable-HTTP JSON-RPC to
-`https://mcp.swiggy.com/{food,im,dineout}` with `Authorization: Bearer …`.
-Anything not in the live catalogue keeps resolving from seed, so the campus
-layer carries on working while the Swiggy-side reads come from production.
-
-To get a token, Swiggy's Builders Club flow is OAuth 2.1 with PKCE and dynamic
-client registration — `POST /auth/register`, `GET /auth/authorize`,
-`POST /auth/token`, scopes `mcp:tools mcp:resources mcp:prompts`. Access tokens
-last 5 days, refresh tokens 30. The easy route is to let an MCP client do it:
-
-```
-npx mcp-remote https://mcp.swiggy.com/food
-npx mcp-remote https://mcp.swiggy.com/im
-npx mcp-remote https://mcp.swiggy.com/dineout
-```
-
-Note the Instamart server is `/im`, not `/instamart`.
+**Tested against a stand-in server, not Swiggy itself,** because signing in needs
+a person’s phone number.
 
 ---
 
-## 3. LIVE TODAY — 33 real Swiggy MCP tools, wired to screens
+## 2. Going live on the public link
+
+Swiggy checks the address people return to after signing in. `localhost` works
+for testing. A public site has to be approved by Swiggy first, and needs a small
+server to hold the sign-in.
+
+The rest of the app (carts, tracking, Instamart, Dineout) uses the real tool names
+against local sample data in `src/data/mcp/`.
+
+---
+
+## 3. Real Swiggy tools the sample screens are modelled on
+
+These tools exist, but apart from the two in section 1 the prototype answers them
+from local sample data.
 
 ### `food` (19)
 

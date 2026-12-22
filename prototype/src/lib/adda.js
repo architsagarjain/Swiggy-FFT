@@ -1,5 +1,5 @@
 // ============================================================
-// Adda rules: pure functions, no React. Tested in adda.test.mjs
+// Mahina rules: pure functions, no React. Tested in adda.test.mjs
 // ============================================================
 
 /** Is this food OK for these preferences? `diet` on food: 'jain' suits everyone. */
@@ -11,10 +11,25 @@ export function suits(food, prefs) {
   return diet && !(food.allergens || []).some((a) => prefs.allergies.includes(a));
 }
 
-/** Tonight's bag for this student, or null. Never relaxes diet or allergies. */
-export function matchBag(bags, prefs) {
+/** Tonight's Potli for this person, or null. Never relaxes diet or allergies; `had` outlets go last. */
+export function matchBag(bags, prefs, had = []) {
   const ok = bags.filter((b) => b.left > 0 && suits(b, prefs));
-  return ok.find((b) => b.diet === prefs.diet) || ok[0] || null;
+  const fresh = ok.filter((b) => !had.includes(b.id));
+  return fresh.find((b) => b.diet === prefs.diet) || fresh[0] || ok[0] || null;
+}
+
+/** Money left over the days it has to last, in whole rupees. */
+export const perDay = (amount, days) => (days > 0 ? Math.floor(amount / days) : 0);
+
+/** A Potli settles its own price; a leftover rupee is rounding, not a debt. */
+export function settleByPotli(ledger, from, to, price) {
+  return addDebt(ledger, to, from, price).filter((d) => !([from, to].includes(d.from) && [from, to].includes(d.to) && d.amt <= 1));
+}
+
+/** "From Ma. Eat well." reads as two lines on the tag. */
+export function tagLines(tag) {
+  const cut = tag.search(/[.,!?] /);
+  return cut < 0 ? [tag] : [tag.slice(0, cut + 1), tag.slice(cut + 2)];
 }
 
 // ---------------- Gang ledger: [{ from, to, amt }], whole rupees ----------------
@@ -62,37 +77,38 @@ export function nextPayer(ledger, members) {
 
 /**
  * One paid meal a day that never runs ahead of the daily allowance.
- * Every four days: two normal meals, one light one, then a ₹99 Dabba night
- * if the savings cover it.
+ * Below ₹99 a day, a light day pays for a Potli night every fourth day.
  */
 export function brokePlan(amount, days, foods, treat) {
-  const perDay = days > 0 ? Math.floor(amount / days) : 0;
+  const daily = perDay(amount, days);
   let spent = 0;
   let prev = null;
   const plan = [];
   for (let d = 0; d < days; d++) {
-    const avail = perDay * (d + 1) - spent;
+    const avail = daily * (d + 1) - spent;
     const pick = (cap) => {
       const ok = foods.filter((f) => f.price <= cap).sort((a, b) => b.price - a.price);
       const recent = new Set(plan.slice(-3).map((p) => p.food?.id));
       return ok.find((f) => !recent.has(f.id)) || ok.find((f) => f.id !== prev) || ok[0] || null;
     };
     let food = null;
-    if (d % 4 === 3 && treat && avail >= treat.price && perDay < treat.price) food = treat;
-    else if (d % 4 === 2 && treat && perDay < treat.price) food = pick(perDay * 0.6);
+    if (d % 4 === 3 && treat && avail >= treat.price && daily < treat.price) food = treat;
+    else if (d % 4 === 2 && treat && daily < treat.price) food = pick(daily * 0.6);
     food = food || pick(avail);
     if (food) spent += food.price;
     prev = food?.id;
     plan.push({ day: d + 1, food });
   }
-  return { perDay, plan, spent, left: amount - spent };
+  return { perDay: daily, plan, spent, left: amount - spent };
 }
 
-// ---------------- Dabba economics (illustrative) ----------------
+// ---------------- Potli economics: the team's estimates, as in the deck ----------------
 
-export const DABBA_ECON = { price: 99, outlet: 62, packPay: 7, route: 480 };
+export const POTLI_TARGETS = { price: 99, breakEven: 23, normalMargin: 40 };
 
-export function dabbaResult(bags, e = DABBA_ECON) {
-  const perBag = e.price - e.outlet - e.packPay;
-  return { perBag, net: perBag * bags - e.route, breakEven: Math.ceil(e.route / perBag) };
+export function potliStatus(bags, t = POTLI_TARGETS) {
+  if (bags >= t.normalMargin) return 'Matches Swiggy’s normal food margin';
+  if (bags > t.breakEven) return `Paid for. ${t.normalMargin - bags} more to match normal margin`;
+  if (bags === t.breakEven) return 'Pays for itself';
+  return `${t.breakEven - bags} more to pay for itself`;
 }

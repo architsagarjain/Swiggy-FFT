@@ -113,6 +113,9 @@ function hashIndex(seed, mod) {
 export const assetUrl = (p) =>
   typeof p === 'string' && p.startsWith('/') ? `${import.meta.env.BASE_URL}${p.slice(1)}` : p;
 
+/** Whether a dish has a picture of itself, not a stand-in. */
+export const hasPhoto = (seed) => Boolean(DISH_CDN[seed]);
+
 export function resolveImage(seed) {
   if (!seed) return { src: assetUrl('/images/food8.jpg'), fallback: assetUrl('/images/food8.jpg') };
   const mapEntry = (e) => ({ src: assetUrl(e.src), fallback: assetUrl(e.fallback) });

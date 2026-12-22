@@ -154,7 +154,7 @@ export function DineoutHome() {
                       width: '100%',
                       height: 32,
                       borderRadius: 9,
-                      background: '#e65000',
+                      background: '#e04300',
                       color: '#fff',
                       font: '800 12px/1 var(--font)',
                     }}

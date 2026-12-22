@@ -916,10 +916,10 @@
 }
 
 .hub-gradient {
-  background: linear-gradient(135deg, #6d3bf5 0%, #9b5cf6 55%, #fc8019 140%);
+  background: linear-gradient(135deg, #6d3bf5 0%, #9b5cf6 55%, #ff5200 140%);
 }
 .brand-gradient {
-  background: linear-gradient(135deg, #fc8019 0%, #ffa94d 100%);
+  background: linear-gradient(135deg, #ff5200 0%, #ffa94d 100%);
 }
 .dark-gradient {
   background: linear-gradient(160deg, #171b22 0%, #0d1016 100%);
@@ -1054,7 +1054,7 @@
 /* ---- Student Hub surfaces: brand orange on dark ink ---- */
 .hub-gradient {
   background:
-    radial-gradient(120% 90% at 85% 0%, rgba(252, 128, 25, 0.5) 0%, transparent 60%),
+    radial-gradient(120% 90% at 85% 0%, rgba(255, 82, 0, 0.5) 0%, transparent 60%),
     linear-gradient(160deg, #1b1f27 0%, #0d1117 100%);
 }
 .bottomnav button.hub.on { color: var(--brand); }

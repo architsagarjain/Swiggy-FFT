@@ -7,6 +7,7 @@
   "scripts": {
     "dev": "vite --host --port 5180",
     "build": "vite build",
+    "live": "node scripts/live.mjs",
     "preview": "vite preview --host --port 5180",
     "test": "node --test scripts/adda.test.mjs scripts/calendar.test.mjs"
   },

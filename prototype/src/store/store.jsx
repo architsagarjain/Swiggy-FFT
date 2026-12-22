@@ -7,7 +7,7 @@ import { shouldLock, lockReason, nextTierNudge } from '../lib/batchEngine.js';
 import { makeOtp, makeOrderId } from '../lib/otp.js';
 import { fmtClock } from '../lib/time.js';
 import { walkMins } from '../lib/geofence.js';
-import { initialAdda, addaReducer, addaTick, dropCoin, bootFromUrl } from './adda.js';
+import { initialAdda, addaReducer, addaTick, bootFromUrl } from './adda.js';
 
 const DEMO_START_MINS = 20 * 60 + 8; // 8:08 PM — prime dinner-Batch hour
 
@@ -30,7 +30,7 @@ const initial = () => ({
   insideCampus: true,
   verified: false,
   email: null,
-  name: 'Aarav',
+  name: 'Riya',
   hostelId: 'h-a',
   dropPointId: 'dp-cyberpark',
   studentRewards: false,
@@ -64,10 +64,11 @@ const initial = () => ({
   // ---- spaces ----
   spaceBooking: null,
 
-  // ---- Adda (student mode) ----
+  // ---- Mahina (student mode) ----
   adda: initialAdda(),
 
   // ---- ui ----
+  sources: {}, // where a screen's data came from: live, saved or sample
   toasts: [],
   notifications: [],
 });
@@ -116,6 +117,8 @@ function reducer(state, action) {
         sheet: null,
       };
     }
+    case 'SOURCE':
+      return { ...state, sources: { ...state.sources, [action.screen]: action.source } };
     case 'FOOD_SUB':
       return { ...state, foodNav: action.sub };
     case 'SHEET':
@@ -282,7 +285,6 @@ function reducer(state, action) {
 
       let nextState = {
         ...state,
-        adda: dropCoin(state.adda),
         orders: [o, ...state.orders],
         activeOrderId: o.id,
         cart: null,

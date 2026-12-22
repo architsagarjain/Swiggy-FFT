@@ -1,8 +1,8 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import Tiffin from './Tiffin.jsx';
+import Potli from './Potli.jsx';
 
-/** The one loading state: the dabba hops while you wait. */
+/** The one loading state: the Potli hops while you wait. */
 export default function Loader({ label, sub, dark, size = 62 }) {
   return (
     <div className="center col" role="status" style={{ gap: 18, color: dark ? '#fff' : 'var(--ink-1)', textAlign: 'center' }}>
@@ -12,7 +12,7 @@ export default function Loader({ label, sub, dark, size = 62 }) {
         transition={{ duration: 0.62, repeat: Infinity, ease: 'easeInOut' }}
         style={{ transformOrigin: '50% 100%' }}
       >
-        <Tiffin size={size} />
+        <Potli size={size} />
       </motion.div>
       <div>
         <div className="t-h2">{label}</div>

@@ -13,7 +13,7 @@ import {
 
 /**
  * My Account — modeled directly on IMG_4563.PNG, IMG_4564.PNG, IMG_4565.PNG.
- * "Student Rewards" is the second way into student mode, after the Adda switch.
+ * "Student Rewards" is the second way into student mode, after the Mahina switch.
  */
 export default function Account() {
   const { state, dispatch } = useStore();
@@ -80,7 +80,7 @@ export default function Account() {
               </div>
               <div className="t-bodys c3" style={{ marginTop: 4 }}>+91 - 9876543210</div>
               <div className="t-bodys c3" style={{ marginTop: 1 }}>
-                {state.verified ? state.email : 'aarav.sharma07@gmail.com'}
+                {state.verified ? state.email : 'riya.sharma07@example.com'}
               </div>
             </div>
             <div

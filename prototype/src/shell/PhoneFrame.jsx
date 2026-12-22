@@ -10,10 +10,16 @@ import Launch from '../intro/Launch.jsx';
 const NO_NAV = new Set([
   'payment', 'upiPin', 'processing', 'success',
   'tracking', 'spaceCheckout', 'search', 'account',
-  'addaPrefs', 'dabba', 'dabbaPass', 'dabbaScan', 'dabbaReveal', 'khanaParent',
+  'addaPrefs', 'buy', 'potliPass', 'potliScan', 'potliReveal', 'parent',
 ]);
 
-const LIGHT_STATUS = new Set(['processing', 'success', 'food', 'dineout', 'scenes', 'adda', 'dabbaScan', 'dabbaReveal']);
+const LIGHT_STATUS = new Set(['processing', 'success', 'food', 'dineout', 'scenes', 'potliScan']);
+
+/** Says on every screen whether what's shown is real. */
+function SourceTag({ source, light }) {
+  const text = { live: 'LIVE', saved: 'SAVED SWIGGY DATA' }[source] || 'SIMULATED';
+  return <div className={`source-tag${light ? ' light' : ''}${text === 'LIVE' ? ' live' : ''}`} data-wt="source-tag">{text}</div>;
+}
 
 export default function PhoneFrame() {
   const { state } = useStore();
@@ -24,7 +30,7 @@ export default function PhoneFrame() {
   const stageRef = useRef(null);
   const phoneRef = useRef(null);
   const [launching, setLaunching] = useState(
-    () => !matchMedia('(prefers-reduced-motion: reduce)').matches && !['skipIntro', 'adda', 'gang', 'khana'].some((k) => new URLSearchParams(location.search).has(k)),
+    () => !matchMedia('(prefers-reduced-motion: reduce)').matches && !['skipIntro', 'mahina', 'adda', 'gang', 'home', 'khana'].some((k) => new URLSearchParams(location.search).has(k)),
   );
 
   return (
@@ -35,6 +41,7 @@ export default function PhoneFrame() {
             <div className="notch" />
             <Navigator />
             <StatusBar light={LIGHT_STATUS.has(top.screen)} />
+            <SourceTag source={state.sources[top.screen]} light={LIGHT_STATUS.has(top.screen)} />
             <Toasts />
             {showNav && <BottomNav />}
             <div className={`home-ind${LIGHT_STATUS.has(top.screen) ? ' light' : ''}`} />

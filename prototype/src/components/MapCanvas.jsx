@@ -51,7 +51,7 @@ export default function MapCanvas({
         {showFence && (
           <path
             d={fencePath(CAMPUS.fence)}
-            fill="rgba(252,128,25,.07)"
+            fill="rgba(255,82,0,.07)"
             stroke="var(--campus)"
             strokeWidth="0.8"
             strokeDasharray="2.4 1.8"

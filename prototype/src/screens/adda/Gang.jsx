@@ -16,7 +16,7 @@ export default function Gang() {
   const { state } = useStore();
   const { phase } = state.adda.gang;
   return (
-    <Page title="Gang" sub={phase === 'live' ? `${GANG_OUTLET.name}, one shared cart` : undefined}>
+    <Page title="Order together" sub={phase === 'live' ? `${GANG_OUTLET.name}, one shared cart` : undefined}>
       {phase === 'none' && <Start />}
       {phase === 'live' && <Live />}
       {phase === 'paid' && <Paid />}
@@ -81,7 +81,7 @@ function Live() {
         <div className="grow">
           <div className="t-bodys c4">Scan to join, or use code</div>
           <div style={{ font: '800 27px/1.2 var(--font)', letterSpacing: '.1em' }}>{GANG_CODE}</div>
-          <button className="btn soft sm" style={{ marginTop: 8 }} onClick={() => shareLink(url, 'Join my Gang on Swiggy Adda', dispatch)}>Share link</button>
+          <button className="btn soft sm" style={{ marginTop: 8 }} onClick={() => shareLink(url, 'Join my Gang on Mahina', dispatch)}>Share link</button>
         </div>
       </div>
 
@@ -172,7 +172,7 @@ function Paid() {
 function Tally() {
   const { state, dispatch } = useStore();
   const { ledger, phase } = state.adda.gang;
-  const next = nextPayer(ledger, ['you', 'riya', 'aman', 'zoya']);
+  const next = nextPayer(ledger, Object.keys(PEOPLE));
   return (
     <div className="adda-card" data-wt="gang-tally">
       <div className="t-h2">Who owes whom</div>

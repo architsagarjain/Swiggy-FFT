@@ -9,12 +9,12 @@ export default function TopVerticalHeader({ theme = 'food', active = 'food', chi
   const { state, dispatch } = useStore();
   const [locSheet, setLocSheet] = useState(false);
 
-  const isDark = theme === 'food' || theme === 'dark' || theme === 'adda';
+  const isDark = theme === 'food' || theme === 'dark';
   const bgStyle =
-    theme === 'adda'
-      ? 'linear-gradient(180deg, #2b0f06 0%, #4a1a08 100%)'
+    theme === 'mahina'
+      ? 'var(--salt)'
       : theme === 'food'
-      ? 'linear-gradient(180deg, #d13f00 0%, #f45a0a 100%)'
+      ? 'linear-gradient(180deg, #e04300 0%, #ff5200 100%)'
       : theme === 'dark'
         ? '#0b0d10'
         : theme === 'lavender'
@@ -29,14 +29,14 @@ export default function TopVerticalHeader({ theme = 'food', active = 'food', chi
   ];
 
   const activeBg =
-    theme === 'food' || theme === 'adda'
+    theme === 'food'
       ? 'rgba(255,255,255,0.13)'
       : theme === 'dark'
         ? '#1d2229'
         : '#ffffff';
 
   const inactiveBg =
-    theme === 'food' || theme === 'adda'
+    theme === 'food'
       ? 'rgba(0,0,0,0.22)'
       : theme === 'dark'
         ? '#14171c'
@@ -79,7 +79,7 @@ export default function TopVerticalHeader({ theme = 'food', active = 'food', chi
             className={`adda-switch${state.adda.on ? ' on' : ''}${isDark ? '' : ' light'}`}
             onClick={() => dispatch({ type: 'ADDA_TOGGLE' })}
           >
-            Adda<i />
+            Mahina<i />
           </button>
 
           <button
