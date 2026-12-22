@@ -1,55 +1,67 @@
-// The guided tour follows the demo video: six short chapters, each playable on its own.
+// The guided tour follows the deck's story: one switch, four fixes, and the order that comes back.
 
-export const CHAPTERS = ['Near you', 'Split', 'Save', 'Buy', 'Send', 'Behind the scenes'];
+import { foodById } from '../data/adda.js';
 
-const on = (screen) => ({ activeScreen }) => activeScreen === screen;
+export const CHAPTERS = ['Student Mode', 'Gullak', 'Split', 'Potli', 'Khana Khaya?', 'She goes back', 'Behind the scenes'];
+
+const on = (...screens) => ({ activeScreen }) => screens.includes(activeScreen);
 const has = (wt, screen) => ({ findEl }) => Boolean(findEl(`[data-wt="${wt}"]`, screen));
-const home = (dispatch) => dispatch({ type: 'TAB', tab: 'adda' });
+const tab = (wt) => ({ findEl }) => Boolean(findEl(`[data-wt="${wt}"].on`, 'backstage'));
+const dinnerPaid = (state) => Boolean(state.adda.dinner);
+/** Ma has answered: she paid, or nothing suited. */
+const fromMa = (state) => !['none', 'asked'].includes(state.adda.home);
+const lastPotli = (state) => state.adda.potlis.at(-1);
 
 /** [id, screen, target, title, note, isDone | null for "Got it" steps, onEnter] */
 const STEPS = {
-  'Near you': [
-    ['switch', 'food', 'adda-switch', 'Turn on Student Mode', 'One switch on the normal Swiggy home.', on('addaPrefs')],
+  'Student Mode': [
+    ['switch', 'food', 'adda-switch', 'Turn on Student Mode', 'It’s the 15th. Riya has ₹1,500 left, and 15 days to eat.', on('addaPrefs', 'adda')],
     ['setup', 'addaPrefs', 'prefs-save', 'Set up once', 'Email, food and allergies. The rest is filled in.', on('adda')],
-    ['three', 'adda', 'home-four', 'One Potli. Three ways to get it.', 'And a split that settles itself.', null],
-    ['search', 'adda', 'home-search', 'Riya is new here', 'Search the outlets around campus.', on('nearby')],
-    ['rolls', 'nearby', 'try-rolls', 'Look for rolls', 'Students who know the city rate these places.', ({ findEl }) => findEl('[data-wt="try-rolls"]', 'nearby')?.getAttribute('aria-pressed') === 'true'],
+    ['four', 'adda', 'home-four', 'One switch, four fixes', 'Each one solves a small food problem in the same month.', null],
+  ],
+  Gullak: [
+    ['open', 'adda', 'way-gullak', 'Money runs short', 'Open Gullak to see what’s left, and what’s set aside.', on('gullak')],
+    ['day', 'gullak', 'per-day', '₹1,500 for 15 days is ₹100 a day', 'Change either number and it works out again.', null],
+    ['add', 'gullak', 'gullak-add', 'Set aside the last ₹25', 'It took ₹25 from each of four orders. Cancel any time.', ({ state }) => state.adda.saved >= 100 || dinnerPaid(state)],
+    ['use', 'gullak', 'gullak-use', '₹100, ready for a tight day', 'Use it for tonight’s dinner.', ({ activeScreen, state }) => activeScreen === 'gullakDinner' || dinnerPaid(state)],
+    ['dinner', 'gullakDinner', 'dinner-pay', 'Dinner, with nothing to pay', 'An order she would have skipped.', ({ state }) => dinnerPaid(state)],
   ],
   Split: [
-    ['open', 'adda', 'way-split', 'Riya owes Aman ₹100', 'Aman paid for four last week.', on('split'), home],
+    ['open', 'adda', 'way-split', 'Riya owes Aman ₹100', 'Aman paid for four last week.', on('split')],
     ['next', 'split', 'split-next', 'Nobody has to ask', 'UPI works too. Or the next order can settle it.', on('nextOrder')],
     ['shares', 'nextOrder', 'next-order', 'Riya pays ₹200, Aman pays ₹0', 'The four shares still add up to ₹400.', null],
     ['pay', 'nextOrder', 'next-pay', 'Place the order', 'Simulated, so nothing is ordered.', has('split-done', 'nextOrder')],
   ],
-  Save: [
-    ['open', 'adda', 'way-save', 'Mid-month is tight', 'See what’s left, and what’s saved.', on('save'), home],
-    ['day', 'save', 'per-day', '₹1,500 for 15 days is ₹100 a day', 'Change either number and it works out again.', null],
-    ['add', 'save', 'gullak-add', 'Add the last ₹25', 'Cancel any time for a refund.', ({ state }) => state.adda.saved >= 100],
-    ['full', 'save', 'gullak', 'Four small savings, one Potli', '₹100 covers the ₹99 Potli. ₹3.95 is left to pay for GST.', null],
-  ],
-  Buy: [
-    ['open', 'adda', 'way-buy', 'Get one tonight', 'A shop nearby made a little extra today.', on('buy'), home],
-    ['safe', 'buy', 'potli-safety', 'Safe, and still a surprise', 'Diet, allergens, times, rating and distance, all before paying.', null],
-    ['claim', 'buy', 'potli-claim', '₹99 + ₹4.95 GST', 'No delivery fee. Collect it at the campus gate.', on('potliPass')],
-    ['gate', 'potliPass', 'potli-scan', 'It’s at the gate', 'We’ve jumped ahead to pickup time.', on('potliScan'), (d) => d({ type: 'ADDA_AT_GATE' })],
+  Potli: [
+    ['open', 'adda', 'way-potli', 'Same mess food again', 'So tonight, a surprise meal from a shop near campus.', on('potli')],
+    ['pick', 'potli', 'potli-pick', 'AI picks the surprise', 'It learns from her ratings and skips shops she’s tried. Diet and allergies are fixed rules.', null],
+    ['safe', 'potli', 'potli-safety', 'She knows it’s safe', 'She doesn’t know what it is. All this shows before she pays.', null],
+    ['claim', 'potli', 'potli-claim', '₹119 + ₹5.95 GST', 'Worth ₹200 or more, and brought to her hostel gate.', on('potliPass')],
+    ['gate', 'potliPass', 'potli-scan', '9:30 pm, at the gate', 'We’ve jumped ahead to pickup time.', on('potliScan'), (d) => d({ type: 'ADDA_AT_GATE' })],
     ['scan', 'potliScan', 'potli-scan-btn', 'Scan the code', 'The camera is simulated here.', on('potliReveal')],
-    ['untie', 'potliReveal', 'reveal-tap', 'Tap to untie it', 'Then watch.', ({ state }) => state.adda.potlis.some((p) => p.phase === 'opened')],
-    ['again', 'potliReveal', 'reveal-again', 'Loved it? Order again', 'This opens that shop’s menu.', on('outlet')],
-    ['menu', 'outlet', 'outlet-menu', 'This time at full price', 'That’s the order Swiggy really wants.', null],
+    ['untie', 'potliReveal', 'reveal-tap', 'Tap to untie it', 'Then watch.', ({ state }) => lastPotli(state)?.phase === 'opened'],
+    ['rate', 'potliReveal', 'rate-5', 'Rate it', 'The next surprise learns from this.', ({ state }) => lastPotli(state)?.rating > 0],
   ],
-  Send: [
-    ['open', 'adda', 'way-send', 'On a bad day, ask home', 'A parent in any city can pay for one.', on('send'), home],
-    ['ask', 'send', 'ask-home-btn', 'Ask home', 'It makes a link to share.', ({ state }) => state.adda.home !== 'none'],
-    ['view', 'send', 'ask-home-view', 'See what Ma sees', 'Just one Potli, never Riya’s orders or spending.', on('parent')],
-    ['pay', 'parent', 'parent-pay', 'Ma sends it', 'No real payment is made.', has('parent-back', 'parent')],
-    ['back', 'parent', 'parent-back', 'Back to Riya', 'It needs a yes from Riya.', on('send')],
-    ['yes', 'send', 'home-accept', '“From Ma. Eat well.”', 'If Riya says no thanks, Ma gets a refund.', ({ state }) => !['none', 'asked', 'offered'].includes(state.adda.home)],
+  'Khana Khaya?': [
+    ['open', 'adda', 'way-khana', 'Ma worries from far away', 'It’s been a long day, and Ma has a question.', on('khana')],
+    ['notyet', 'khana', 'khana-notyet', '“Khana khaya?”', 'Riya can say she hasn’t.', ({ state }) => state.adda.home !== 'none'],
+    ['view', 'khana', 'ask-home-view', 'See Ma’s phone', 'Ma is at home in Kolkata.', ({ state, activeScreen }) => activeScreen === 'parent' || fromMa(state)],
+    ['pay', 'parent', 'parent-pay', 'Ma pays for dinner', 'She sees dinners that suit Riya, never her orders or spending.', ({ state }) => fromMa(state)],
+    ['back', 'parent', 'parent-back', 'Back to Riya', 'Dinner needs a yes from her.', ({ state, activeScreen }) => activeScreen === 'khana' || (fromMa(state) && state.adda.home !== 'offered')],
+    ['yes', 'khana', 'home-accept', 'Riya just eats', 'If she says no thanks, Ma gets a refund.', ({ state }) => fromMa(state) && state.adda.home !== 'offered'],
+    ['ate', 'khana', 'khana-ate', '“Haan Ma, kha liya.”', 'And this time, she has.', ({ state }) => ['ate', 'declined', 'later'].includes(state.adda.home)],
+  ],
+  'She goes back': [
+    ['again', 'potliReveal', 'reveal-again', 'She loved that shop', 'Order again opens its menu.', on('outlet'), (d, state) => { d({ type: 'ADDA_OPENED', id: lastPotli(state)?.id }); returnTo('potliReveal', state, d); }],
+    ['menu', 'outlet', 'outlet-first-add', 'This time at full price', 'This is the order Swiggy really wants.', ({ state }) => Boolean(state.cart?.items.length)],
   ],
   'Behind the scenes': [
-    ['outlet', 'backstage', 'outlet-list', 'The shop lists Potlis in a few taps', 'Below it: bakes that earn well but sell little.', null, (d) => { home(d); d({ type: 'NAV', screen: 'backstage' }); }],
-    ['rider', 'backstage', 'back-rider', 'See the rider’s screen', 'One route, one gate, scan to hand over.', has('rider-route', 'backstage')],
-    ['swiggy', 'backstage', 'back-swiggy', 'See Swiggy’s dashboard', 'Does this pay for itself?', has('dash-model', 'backstage')],
-    ['model', 'backstage', 'dash-model', '23 Potlis pay for the night', 'At 40 it’s near normal margin. Both are our estimates.', null],
+    ['shop', 'backstage', 'outlet-list', '8:00 pm. The shop lists its Potlis', 'A little extra made this evening, or a small batch.', null],
+    ['ai', 'backstage', 'back-ai', '8:15 pm. AI picks each Potli', 'Only after the diet and allergy checks.', tab('back-ai')],
+    ['rider', 'backstage', 'back-rider', '8:30 pm. The rider sets off', 'One planned trip, from all the shops to the gate.', tab('back-rider')],
+    ['swiggy', 'backstage', 'back-swiggy', 'Next day. Is it good for Swiggy?', 'See what a night earns.', tab('back-swiggy')],
+    ['model', 'backstage', 'dash-model', '20 Potlis pay for the night', 'At 40, the margin is 8.6%. These are our estimates.', null],
+    ['pilot', 'backstage', 'dash-pilot', 'Eight weeks, with clear rules', 'If the numbers don’t work, we stop.', null],
   ],
 };
 
@@ -61,16 +73,35 @@ export function buildCoachSteps() {
   );
 }
 
+/** What each chapter leaves behind, so one played on its own carries on the same month. */
+const AFTER = {
+  Gullak: [{ type: 'ADDA_SAVE_ADD' }, { type: 'ADDA_GULLAK_DINNER', food: foodById('d-s1') }],
+  Split: [{ type: 'ADDA_SETTLE', by: 'order' }],
+  Potli: [{ type: 'ADDA_POTLI_BUY' }, { type: 'ADDA_OPENED', id: 'p1' }, { type: 'ADDA_RATE', id: 'p1', rating: 5 }],
+  'Khana Khaya?': [{ type: 'ADDA_ASK_HOME' }, { type: 'ADDA_FROM_HOME', food: foodById('d-t1'), note: 'Eat well.' }, { type: 'ADDA_HOME_ACCEPT' }, { type: 'ADDA_KHANA_ATE' }],
+};
+
+/** Everything that happened before this chapter. */
+export function setUp(chapter, dispatch) {
+  const at = CHAPTERS.indexOf(chapter);
+  if (at < 1) return;
+  dispatch({ type: 'ADDA_DEMO' });
+  CHAPTERS.slice(0, at).flatMap((c) => AFTER[c] || []).forEach(dispatch);
+}
+
+/** So that Back from these goes somewhere sensible. */
+const UNDER = { parent: 'khana', gullakDinner: 'gullak' };
+
 /** Puts the phone back on a step's screen, wherever the person has wandered to. */
 export function returnTo(screen, { adda, name }, dispatch) {
   if (screen === 'food') { dispatch({ type: 'TAB', tab: 'food', sub: 'food' }); return; }
-  home(dispatch);
+  dispatch({ type: 'TAB', tab: 'adda' });
   if (screen === 'adda') return;
-  if (screen === 'parent') dispatch({ type: 'NAV', screen: 'send' }); // so "Back to Riya" has somewhere to go
+  if (UNDER[screen]) dispatch({ type: 'NAV', screen: UNDER[screen] });
   const last = adda.potlis.at(-1);
   const params = {
     parent: { name },
-    outlet: last && { id: last.bag.outletId, name: last.bag.outlet, sample: true },
+    outlet: last ? { id: last.bag.outletId, name: last.bag.outlet, sample: true } : { id: 'r-rollsmith', name: 'Roll Smith', sample: true },
   }[screen] || (last && { id: last.id }) || {};
   dispatch({ type: 'NAV', screen, params });
 }

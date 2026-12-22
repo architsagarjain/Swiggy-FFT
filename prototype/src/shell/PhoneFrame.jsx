@@ -12,7 +12,7 @@ import Launch from '../intro/Launch.jsx';
 const NO_NAV = new Set([
   'payment', 'upiPin', 'processing', 'success',
   'tracking', 'spaceCheckout', 'search', 'account',
-  'addaPrefs', 'buy', 'potliPass', 'potliScan', 'potliReveal', 'parent',
+  'addaPrefs', 'potli', 'potliPass', 'potliScan', 'potliReveal', 'parent',
 ]);
 
 const LIGHT_STATUS = new Set(['processing', 'success', 'food', 'dineout', 'scenes', 'potliScan']);

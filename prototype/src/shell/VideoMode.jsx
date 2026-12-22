@@ -1,46 +1,66 @@
 import React, { useEffect, useRef } from 'react';
 import { useStore } from '../store/store.jsx';
-import { potliById } from '../store/adda.js';
 import Potli from '../components/Potli.jsx';
 import FeatureCard, { FeatureName } from './FeatureCard.jsx';
-import { CHAPTERS } from './CoachSteps.js';
+import { returnTo } from './CoachSteps.js';
 import { findElement, smoothScrollIntoView } from './CoachOverlay.jsx';
 
-const nav = (screen, params) => ({ d }) => d({ type: 'NAV', screen, params });
-const home = ({ d }) => d({ type: 'TAB', tab: 'adda' });
-const tap = (wt) => ({ press }) => press(wt);
+const tap = (wt, inside) => ({ press }) => press(wt, inside);
 const look = (wt) => ({ show }) => show(wt);
-const last = (state) => potliById(state.adda)?.id;
-
-const card = (name, go) => (tools) => tools.card(name, () => go(tools));
+/** A title card (2.1 s) opens each feature, and the screen changes underneath it. */
+const card = (name, screen) => ({ card: up, d, state }) => up(name, () => returnTo(screen, state(), d));
 
 /**
- * The two-minute video, to the second: [time, what happens]. Matches the voice-over in DEMO-SCRIPT.md.
- * A title card (2.1 s) opens each feature, and the screen changes underneath it.
+ * The two-minute video, to the second: [time, what happens].
+ * This table is the only place with timings, so tune it here to match the voice-over.
  */
 export const SCRIPT = [
-  // 0:00 Swiggy home, turn on Student Mode. 0:10 the student home
-  [3, tap('adda-switch')], [5.5, tap('prefs-save')],
-  // 0:18 card, then Near you, rolls
-  [18, card('Near you', (x) => { home(x); nav('nearby')(x); })], [22, tap('try-rolls')], [26, tap('near-first')],
-  // 0:30 card, then Split, and 0:40 adjust in next order
-  [30.4, card('Split', (x) => { home(x); nav('split')(x); })], [40, tap('split-next')], [46.5, tap('next-pay')],
-  // 0:52 card, then money left, 1:02 savings, Potli booked
-  [52.4, card('Save', (x) => { home(x); nav('save')(x); })], [61.4, look('gullak')], [63.5, tap('gullak-add')], [67.8, tap('gullak-use')],
-  // 1:10 card, then the Potli's details. 1:20 scan and open, with nothing over the opening
-  [70.2, card('Buy', () => {})], [79, tap('potli-skip-time')], [80.4, tap('potli-scan')], [82, tap('potli-scan-btn')], [84.2, tap('reveal-tap')],
-  // 1:32 card, then one from Ma
-  [92.2, card('Send', (x) => { x.d({ type: 'ADDA_FROM_HOME', tag: 'From Ma. Eat well.' }); home(x); nav('send')(x); })],
-  [95.6, tap('home-accept')], [96.5, ({ d, state }) => nav('potliReveal', { id: last(state()) })({ d })], [97.5, tap('reveal-tap')],
-  // 1:44 order again from the first shop, at full price
-  [104.2, ({ d, state, clear }) => { const { bag } = state().adda.potlis[0]; clear(); nav('outlet', { id: bag.outletId, name: bag.outlet, sample: true })({ d }); }],
-  [106.6, tap('outlet-first-add')],
-  // 1:49 card, then behind the scenes, about two seconds each
-  [109.4, card('Behind the scenes', (x) => { home(x); nav('backstage')(x); })], [113.2, tap('back-rider')], [115.5, tap('back-swiggy')],
-  // 1:58 the end card
-  [118, ({ end }) => end()],
+  // 0:00 Riya, mid-month: the normal Swiggy home
+  // 0:10 Student Mode goes on, setup, then the four fixes
+  [11.9, tap('adda-switch')],
+  [15.7, tap('prefs-save')],
+  [17.6, look('home-four')],
+  // 0:21 Gullak: ₹75, today's ₹25 makes ₹100, and that pays for dinner
+  [21, card('Gullak', 'gullak')],
+  [23.4, look('gullak')],
+  [27.3, tap('gullak-add')],
+  [30, tap('gullak-use')],
+  [32.2, tap('dinner-pay')],
+  // 0:35 Split: owes Aman ₹100, the next order settles it
+  [35, card('Split', 'split')],
+  [42.2, tap('split-next')],
+  [47.6, tap('next-pay')],
+  // 0:51 Potli: the card, how it was picked, what she can check, pay
+  [51, card('Potli', 'potli')],
+  [57, look('potli-pick')],
+  [60.6, look('potli-safety')],
+  [68.6, tap('potli-claim')],
+  // 1:11 the gate and the scan. She opens it at about 1:16, then about 3 seconds stay silent and uncovered
+  [71, tap('potli-skip-time')],
+  [73.4, tap('potli-scan')],
+  [74.7, tap('potli-scan-btn')],
+  [76.2, tap('reveal-tap')],
+  // 1:22 Khana Khaya?: Ma asks, "Not yet, Ma", she picks and pays, Riya eats and writes back
+  [82, card('Khana Khaya?', 'khana')],
+  [85.7, tap('khana-notyet')],
+  [87, tap('ask-home-view')],
+  [88.8, tap('parent-dinners', ' button:nth-child(2)')],
+  [90.7, tap('parent-pay')],
+  [92.5, tap('parent-back')],
+  [93.7, tap('home-accept')],
+  [95.3, tap('khana-ate')],
+  // 1:38 She goes back, at full price
+  [98, card('She goes back', 'outlet')],
+  [101, tap('outlet-first-add')],
+  // 1:44 Behind the scenes: shops list, one rider trip, 20 a night
+  [104, card('Behind the scenes', 'backstage')],
+  [107.8, tap('back-rider')],
+  [110.6, tap('back-swiggy')],
+  [111.4, look('dash-model')],
+  // 1:55 the end card
+  [115, ({ end }) => end()],
 ];
-const LENGTH = 122;
+const LENGTH = 120;
 
 /** Plays the video's steps by itself, with nothing on screen but the app and a tap marker. */
 export default function VideoMode({ onDone }) {
@@ -60,17 +80,17 @@ export default function VideoMode({ onDone }) {
     dispatch({ type: 'RESET' });
     dispatch({ type: 'TAB', tab: 'food', sub: 'food' });
 
-    const find = async (wt) => {
+    const find = async (wt, inside = '') => {
       for (let n = 0; n < 40 && !off; n++) {
-        const el = findElement(`[data-wt="${wt}"]`, now.current.stack.at(-1).screen);
+        const el = findElement(`[data-wt="${wt}"]${inside}`, now.current.stack.at(-1).screen);
         if (el && !el.disabled) return el;
         await new Promise((r) => setTimeout(r, 60));
       }
       return null;
     };
-    const show = async (wt) => { const el = await find(wt); if (el) await smoothScrollIntoView(el); return el; };
-    const press = async (wt) => {
-      const el = await show(wt);
+    const show = async (wt, inside) => { const el = await find(wt, inside); if (el) await smoothScrollIntoView(el); return el; };
+    const press = async (wt, inside) => {
+      const el = await show(wt, inside);
       if (!el || off) return;
       const r = el.getBoundingClientRect();
       const m = dot.current;
@@ -81,7 +101,7 @@ export default function VideoMode({ onDone }) {
       await new Promise((r2) => setTimeout(r2, 300));
       if (!off) el.click();
     };
-    const tools = { d: dispatch, state: () => now.current, press, show, card: (name, go) => setFeature({ name, go }), clear: () => setFeature(null), end: () => { setFeature(null); setEnded(true); } };
+    const tools = { d: dispatch, state: () => now.current, press, show, card: (name, go) => setFeature({ name, go }), end: () => { setFeature(null); setEnded(true); } };
     const tick = (at) => {
       t += Math.min(0.25, (at - before) / 1000); // a hidden tab pauses it
       before = at;
@@ -96,13 +116,12 @@ export default function VideoMode({ onDone }) {
     return () => { off = true; cancelAnimationFrame(frame); clearTimeout(arm); window.removeEventListener('keydown', stop); window.removeEventListener('pointerdown', stop); };
   }, [dispatch, onDone]);
 
-  const place = feature && { name: feature.name, at: CHAPTERS.indexOf(feature.name) + 1, of: CHAPTERS.length };
   return (
     <>
-      {feature && <FeatureName {...place} />}
-      {feature?.go && <FeatureCard key={feature.name} {...place} skippable={false} onCovered={feature.go} onDone={() => setFeature({ name: feature.name })} />}
+      {feature && <FeatureName name={feature.name} />}
+      {feature?.go && <FeatureCard key={feature.name} name={feature.name} skippable={false} onCovered={feature.go} onDone={() => setFeature({ name: feature.name })} />}
       <div ref={dot} className="tap-dot" aria-hidden="true" />
-      {ended && <div className="end-card" data-wt="end-card"><Potli size={240} /><h2>Small money.<br />Full month.</h2><p>Swiggy Student Mode</p></div>}
+      {ended && <div className="end-card" data-wt="end-card"><Potli size={240} /><h2>Riya made it to the 30th.</h2><p>Swiggy Student Mode</p></div>}
     </>
   );
 }

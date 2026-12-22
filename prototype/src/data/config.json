@@ -1,12 +1,29 @@
 {
   "modeName": "Student Mode",
   "productName": "Potli",
-  "potli": { "price": 99, "gst": 4.95, "checkout": 103.95, "menuValueMin": 200, "outletReceives": 74, "label": "MODEL" },
-  "night": { "runCost": 400, "riders": 2, "leftPerPotliBeforeDelivery": 17.8, "paysForItself": 23, "nearNormalMargin": 40, "listBy": "20:00", "match": "20:15", "collect": "20:30", "gate": "21:30", "missedAfter": "22:15", "label": "MODEL" },
-  "nightlyResult": { "10": -222, "20": -44, "23": 9, "30": 134, "40": 312 },
-  "save": { "step": 25, "times": 4, "total": 100, "coversPrice": 99, "gstLeftToPay": 3.95 },
-  "split": { "firstOrder": 400, "people": 4, "paidBy": "Aman", "riyaOwes": 100, "options": ["Pay by UPI", "Adjust in next order"], "nextOrder": { "total": 400, "Riya": 200, "Aman": 0, "Zoya": 100, "Kabir": 100 } },
+  "potli": {
+    "price": 119,
+    "gst": 5.95,
+    "checkout": 124.95,
+    "menuValueMin": 200,
+    "split": { "shop": 90, "fees": 8, "delivery": 10, "swiggy": 11 },
+    "label": "MODEL"
+  },
+  "night": { "runCost": 400, "leftPerPotliBeforeDelivery": 20.75, "paysForItself": 20, "goodNight": 40, "margin": 8.6, "foodAverage": 7.7, "listBy": "20:00", "match": "20:15", "collect": "20:30", "gate": "21:30", "missedAfter": "22:15", "made": "19:45", "eatBy": "23:45", "label": "MODEL" },
+  "nightlyResult": { "10": -192, "20": 15, "30": 223, "40": 430 },
+  "gullak": { "step": 25, "times": 4, "total": 100 },
+  "split": {
+    "firstOrder": 400,
+    "people": 4,
+    "paidBy": "Aman",
+    "riyaOwes": 100,
+    "options": [
+      "Pay by UPI",
+      "Adjust in next order"
+    ],
+    "nextOrder": { "total": 400, "Riya": 200, "Aman": 0, "Zoya": 100, "Kabir": 100 }
+  },
   "budget": { "left": 1500, "days": 15, "perDay": 100 },
-  "tags": { "buy": "From your neighbourhood", "save": "From you", "send": "From Ma. Eat well." },
-  "pilotTargets": { "potlisPerNightByWeek8": 40, "extraOrders": 0.8, "buyersReturn": 0.4, "label": "TARGET" }
+  "tag": "Made fresh tonight",
+  "pilot": { "nights": 40, "potlis": 1000, "goBy": "week 8", "stopAfter": "week 6", "potlisPerNight": 40, "stopUnder": 20, "extraOrders": 80, "stopExtraUnder": 68, "buyersReturn": 40, "label": "TARGET" }
 }

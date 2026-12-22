@@ -1,24 +1,32 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { PEOPLE } from '../data/adda.js';
+import DishArt from '../components/DishArt.jsx';
 import Potli from '../components/Potli.jsx';
 import Jar from '../components/Jar.jsx';
-import { SWIGGY_PIN } from '../intro/Launch.jsx';
 import coin from '../assets/coin.webp';
 import './feature.css';
 
-const Pin = () => <svg className="fc-pin" viewBox="0 0 24 24" aria-hidden="true"><path d={SWIGGY_PIN} fill="currentColor" /></svg>;
 const Faces = () => <span className="fc-faces">{['you', 'aman', 'zoya', 'kabir'].map((k) => <b key={k} style={{ background: `hsl(${PEOPLE[k].hue} 55% 40%)` }}>{PEOPLE[k].name[0]}</b>)}<img src={coin} alt="" /></span>;
 
-/** One per tour chapter: its line, and its picture. The names match CHAPTERS. */
+/** Ma's question, and the dinner she sends. */
+export const MaAsks = ({ size = 220 }) => (
+  <span className="ma-asks" style={{ width: size, fontSize: size * 0.105 }}>
+    <b>Khana khaya?</b>
+    <DishArt kind="thali" size={size * 0.68} />
+  </span>
+);
+
+/** One per tour chapter, in the deck's words: when, which fix, what it does, its picture. */
 export const FEATURES = {
-  'Near you': ['Outlets rated by students who know the city', <Pin />],
-  Split: ['The next order settles what you owe', <Faces />],
-  Save: ['₹25 at a time becomes a Potli', <Jar rows={4} size={200} />],
-  Buy: ['A ₹99 surprise from a shop nearby', <Potli size={250} stage={3} />],
-  Send: ['A Potli from home, on a bad day', <Potli size={250} tag="From Ma. Eat well." />],
-  'Behind the scenes': ['What the shop, the rider and Swiggy see', <Potli size={250} />],
+  Gullak: { day: 'Day 16', fix: 1, line: 'Sets aside ₹25 an order, for when money is tight', art: <Jar rows={4} size={200} /> },
+  Split: { day: 'Day 18', fix: 2, line: 'The next order settles what she owes', art: <Faces /> },
+  Potli: { day: 'Day 21', fix: 3, line: 'A surprise meal for ₹119, at her hostel gate', art: <Potli size={250} /> },
+  'Khana Khaya?': { day: 'Day 24', fix: 4, line: 'Ma pays for dinner from Kolkata', art: <MaAsks size={270} /> },
+  'She goes back': { day: 'Day 30', line: 'The shop she loved, at full price', art: <Potli size={250} stage={3} /> },
+  'Behind the scenes': { line: 'One Potli evening: 90\u00a0minutes, one planned trip', art: <Potli size={250} /> },
 };
+const When = ({ day, fix }) => (day ? <>{day && <b>{day}</b>}{fix && <span>Fix {fix} of 4</span>}</> : null);
 
 export const CARD_MS = 2100;
 /** The cloth covers everything from here, so change the screen underneath now. */
@@ -30,7 +38,7 @@ const SWEEP_MS = 380;
  * Mount it with a new `key` each time. A tap or key moves on early and never reaches the
  * phone underneath, unless `skippable` is off (Video mode, where either one stops the video).
  */
-export default function FeatureCard({ name, at, of, onCovered, onDone, skippable = true }) {
+export default function FeatureCard({ name, onCovered, onDone, skippable = true }) {
   const calm = useReducedMotion();
   const calls = useRef({});
   calls.current = { onCovered, onDone };
@@ -59,7 +67,7 @@ export default function FeatureCard({ name, at, of, onCovered, onDone, skippable
     window.addEventListener('keydown', onKey, true);
     return () => window.removeEventListener('keydown', onKey, true);
   }, [skippable, hurry]);
-  const [line, art] = FEATURES[name];
+  const { line, art, ...when } = FEATURES[name];
   const inUp = (delay, y = 46) => (calm ? {} : { initial: { y, opacity: 0 }, animate: { y: 0, opacity: 1 }, transition: { type: 'spring', stiffness: 260, damping: 24, delay } });
   return (
     <div className="feature-shield" onClick={skippable ? hurry : undefined}>
@@ -71,7 +79,7 @@ export default function FeatureCard({ name, at, of, onCovered, onDone, skippable
     >
       <motion.div className="fc-art" {...inUp(0.24, 90)}>{art}</motion.div>
       <div className="fc-text">
-        <motion.div className="fc-count" {...inUp(0.28)}>{at} of {of}</motion.div>
+        {when.day && <motion.div className="fc-when" {...inUp(0.28)}><When {...when} /></motion.div>}
         <motion.h2 {...inUp(0.33)}>{name}</motion.h2>
         <motion.p {...inUp(0.4)}>{line}</motion.p>
       </div>
@@ -81,10 +89,11 @@ export default function FeatureCard({ name, at, of, onCovered, onDone, skippable
 }
 
 /** Beside the phone on wide screens, so the feature's name stays up while it plays. */
-export function FeatureName({ name, at, of }) {
+export function FeatureName({ name }) {
+  const { line, art: _, ...when } = FEATURES[name];
   return (
     <motion.div key={name} className="feature-name" initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.3 }}>
-      <span>{at} of {of}</span><b>{name}</b><i>{FEATURES[name][0]}</i>
+      {when.day && <div className="fc-when"><When {...when} /></div>}<strong>{name}</strong><i>{line}</i>
     </motion.div>
   );
 }

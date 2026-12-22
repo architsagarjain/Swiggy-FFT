@@ -21,11 +21,11 @@ export const CAMPUS = {
 export const DROP_POINTS = [
   {
     id: 'dp-cyberpark',
-    name: 'Cyberpark Gate',
-    short: 'Cyberpark Gate',
+    name: 'Hostel Gate',
+    short: 'Hostel Gate',
     x: 50,
     y: 88,
-    walkMins: { 'h-a': 6, 'h-b': 5, 'h-c': 8, 'h-d': 7 },
+    walkMins: { 'h-a': 2, 'h-b': 2, 'h-c': 4, 'h-d': 3 },
     note: 'DLF Cyberpark, Udyog Vihar Phase 2, Gurugram',
     active: true,
   },

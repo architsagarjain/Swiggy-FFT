@@ -9,7 +9,7 @@ import { fmtClock } from '../lib/time.js';
 import { walkMins } from '../lib/geofence.js';
 import { initialAdda, addaReducer, addaTick, bootFromUrl } from './adda.js';
 
-const DEMO_START_MINS = 19 * 60 + 8; // 7:08 PM: claims stay open until 8:15 PM
+const DEMO_START_MINS = 20 * 60 + 2; // 8:02 PM: tonight's Potlis are just up, and the AI picks at 8:15
 
 const initial = () => ({
   // ---- navigation ----
@@ -202,7 +202,7 @@ function reducer(state, action) {
         sourceId: spec.sourceId,
         sourceName: spec.sourceName,
         dropPointId: spec.dropPointId,
-        dropPointName: dp?.name || 'Cyberpark Gate',
+        dropPointName: dp?.name || 'Hostel Gate',
         cap: spec.cap,
         value: spec.seedValue ?? 0,
         orderCount: spec.seedCount ?? 0,

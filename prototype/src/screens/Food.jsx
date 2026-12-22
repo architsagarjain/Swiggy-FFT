@@ -363,7 +363,7 @@ export function FoodHome({ initialSub = null }) {
             </div>
 
             <div style={{ background: '#fff', marginTop: 8, padding: '14px 16px 0' }}>
-              <SecTitle sub={`${allFiltered.length} restaurants, ${drop?.short || 'Cyberpark Gate'}`}>
+              <SecTitle sub={`${allFiltered.length} restaurants, ${drop?.short || 'Hostel Gate'}`}>
                 Restaurants to explore
               </SecTitle>
               <div className="hscroll" style={{ paddingBottom: 10 }}>

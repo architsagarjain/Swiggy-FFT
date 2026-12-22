@@ -1,6 +1,6 @@
 # Swiggy Student Mode, for Food for Thought 2.0
 
-**Small money. Full month.** One name-tagged food bundle, the Potli, that a student can buy, save for or be sent, and a split that settles itself. A clickable prototype inside a Swiggy-style app, set at Masters’ Union, DLF Cyberpark, Gurugram.
+**One switch in Swiggy, four fixes.** Student Mode helps a hostel student eat well till the 30th, and every fix ends in an order. A clickable prototype inside a Swiggy-style app, set at Masters’ Union, DLF Cyberpark, Gurugram.
 
 Student concept, not an official Swiggy product.
 
@@ -8,25 +8,28 @@ Student concept, not an official Swiggy product.
 
 <img src="docs/screenshots/01-desktop.jpg" alt="Student Mode home in a phone frame, with the guided tour beside it" width="880" />
 
-## One Potli, three ways to get it
+## Four fixes
 
-A Potli is ₹99 of dry bakery food made today, worth ₹200 or more. You see the diet, allergens, made-at and eat-by times, and the shop’s rating and distance. You don’t see what it is until you untie it.
+Riya is 19, from Kolkata, and lives in a hostel. It’s the 15th, with ₹1,500 left and 15 days to eat.
 
-| | How it works | Its tag |
+| | What it does | In Riya’s month |
 | --- | --- | --- |
-| **Buy** | ₹99 + ₹4.95 GST = ₹103.95, collected at the campus gate | From your neighbourhood |
-| **Save** | Four savings of ₹25 cover the ₹99, and ₹3.95 is left for GST. Cancel any time for a refund | From you |
-| **Send** | Ask home for one. A parent in any city sees that Potli and nothing else, and you choose to accept it | From Ma. Eat well. |
+| **Gullak** | Sets aside ₹25 an order early in the month, for when money is tight | Day 16: ₹100 from four orders pays for tonight’s dinner |
+| **Split** | Shows who owes whom. Pay by UPI, or adjust in the next group order | Day 18: Riya pays ₹200, Aman pays ₹0, and they’re square |
+| **Potli** | A surprise meal from a shop near campus, brought to the hostel gate | Day 21: ₹119 + ₹5.95 GST = ₹124.95, worth ₹200 or more |
+| **Khana Khaya?** | A parent in any city picks and pays for one dinner, and sees nothing else | Day 24: Ma pays from Kolkata |
 
-**Split** is separate, and isn’t a Potli. Riya owes Aman ₹100, and pays by UPI or adjusts it in the next group order: ₹200 + ₹0 + ₹100 + ₹100 = ₹400.
+On day 30 she goes back to the Potli’s shop and orders at full price.
 
-| Home | Split | Save |
+**AI picks the surprise.** Diet and allergies are fixed rules and are never relaxed. After that come shops she hasn’t tried, then her ratings. In this prototype a simple, tested rule stands in for the AI (`pickPotli` in `prototype/src/lib/adda.js`). Before paying, she sees veg or non-veg, the allergens, when it was made and the shop’s rating. She doesn’t see what it is.
+
+| Home | Gullak | Split |
 | :---: | :---: | :---: |
-| <img src="docs/screenshots/02-home.jpg" width="240" alt="Student Mode home with Buy, Save, Send and Split" /> | <img src="docs/screenshots/03-split.jpg" width="240" alt="The next order: Riya pays ₹200, Aman pays ₹0" /> | <img src="docs/screenshots/04-save.jpg" width="240" alt="₹100 a day, and four savings of ₹25" /> |
-| **Buy** | **The opening** | **From home** |
-| <img src="docs/screenshots/05-buy.jpg" width="240" alt="Potli card with clue, diet, allergens and times" /> | <img src="docs/screenshots/06-open.jpg" width="240" alt="The opened Potli and its name tag" /> | <img src="docs/screenshots/07-home.jpg" width="240" alt="A Potli tagged From Ma, eat well" /> |
+| <img src="docs/screenshots/02-home.jpg" width="240" alt="Student Mode home: Potli, Gullak, Split and Khana Khaya?" /> | <img src="docs/screenshots/03-gullak.jpg" width="240" alt="The Gullak jar with ₹100 set aside" /> | <img src="docs/screenshots/04-split.jpg" width="240" alt="The next order: Riya pays ₹200, Aman pays ₹0" /> |
+| **Potli** | **The opening** | **Khana Khaya?** |
+| <img src="docs/screenshots/05-potli.jpg" width="240" alt="Potli card with how it was picked and the safety details" /> | <img src="docs/screenshots/06-open.jpg" width="240" alt="The opened Potli with a roll, fries and gulab jamun" /> | <img src="docs/screenshots/07-khana.jpg" width="240" alt="Riya’s chat with Ma, who paid for dinner" /> |
 
-The outlet, rider and Swiggy screens are under **Account → Behind the scenes**. Every price and estimate comes from [`config.json`](prototype/src/data/config.json).
+The shop, AI, rider and Swiggy screens are under **Account → Behind the scenes**. Every price and estimate comes from [`config.json`](prototype/src/data/config.json).
 
 ## What’s real and what isn’t
 
@@ -35,9 +38,9 @@ Every screen says **LIVE**, **SAVED** with its date, or **SIMULATED** at the top
 | | |
 | --- | --- |
 | **Can be live** | Outlet search and menus on Near you, on the team’s laptop only (below) |
-| **Always simulated** | Potlis, Save, Send, Split, the gate pickup, payments, student verification, the QR camera, and all prices and sales figures |
-| **Our estimates** | A night pays for itself at 23 Potlis, and is near Swiggy’s normal food margin at 40 |
-| **Not known yet** | Buyers and repeat rates. The Swiggy screen lists what a pilot would measure |
+| **Always simulated** | Gullak, Split, Potlis, the AI pick, Khana Khaya?, the gate pickup, payments, student verification, the QR camera, and all prices and sales figures |
+| **Our estimates** | A night pays for itself at 20 Potlis. At 40 the margin is 8.6%, against a Swiggy food average of 7.7% |
+| **Not known yet** | Buyers and repeat rates. The Swiggy screen shows the pilot’s go or stop targets, not results |
 
 ## Turn on live search, for the recording
 
@@ -82,7 +85,7 @@ To update the live site, run `npm run build`, copy `prototype/dist/` into `docs/
 | --- | --- |
 | `prototype/src/lib/` | Rules, with tests in `prototype/scripts/`: Potli matching, splitting a bill, Batch and pricing |
 | `prototype/src/screens/` | Screens, with Student Mode in `adda/` |
-| `prototype/src/shell/CoachSteps.js` | The guided tour, in six chapters |
+| `prototype/src/shell/CoachSteps.js` | The guided tour, in seven chapters |
 | `prototype/src/shell/VideoMode.jsx` | Video mode and its timings |
 | `prototype/src/intro/` | The intro, and `sound.js` with its sound cues |
 | `prototype/scripts/live.mjs` | Live Swiggy search for a laptop |

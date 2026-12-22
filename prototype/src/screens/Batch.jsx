@@ -27,7 +27,7 @@ export function BatchDetail({ id }) {
   return (
     <div style={{ position: 'absolute', inset: 0, background: 'var(--surface-2)' }}>
       <div className="body pad-status has-nav">
-        <AppBar title={`Batch ${b.id}`} sub={`${b.sourceName}, Cyberpark Gate`} />
+        <AppBar title={`Batch ${b.id}`} sub={`${b.sourceName}, Hostel Gate`} />
 
         <div className="sec">
           <div className="row-b" style={{ marginBottom: 12 }}>

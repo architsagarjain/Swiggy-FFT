@@ -14,23 +14,43 @@
 .adda-card { background: #fff; border-radius: 18px; padding: 16px; width: 100%; text-align: left; display: block; }
 .adda-num { font: 800 30px/1 var(--font); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; color: var(--ink-1); }
 
-/* the three ways to get a Potli, and the split */
-.four { background: #fff; border-radius: 24px; padding: 6px 14px 14px; }
-.four-top { display: flex; align-items: center; justify-content: space-between; padding: 10px 6px 14px 6px; }
-.four h1 { font: 800 22px/1.14 var(--font); letter-spacing: -0.035em; }
-.four h1 { text-wrap: balance; }
-.four-top .potli { flex: none; }
-.four-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-.four-grid button { background: var(--salt); border-radius: 18px; padding: 13px 12px; min-height: 118px; text-align: left; display: flex; flex-direction: column; align-items: flex-start; }
-.four-grid button:active { background: #ffdccb; }
-.four-grid b { font: 800 20px/1.1 var(--font); letter-spacing: -0.02em; color: var(--ink-1); margin-top: auto; padding-top: 12px; }
-.four-grid span { font: 600 12.5px/1.3 var(--font); color: var(--ink-3); margin-top: 3px; }
-
-.split-card { display: flex; align-items: center; gap: 12px; width: 100%; margin-top: 8px; padding: 13px 12px; border-radius: 18px; background: var(--salt); text-align: left; }
-.split-card:active { background: #ffdccb; }
-.split-card b { display: block; font: 800 20px/1.1 var(--font); letter-spacing: -0.02em; color: var(--ink-1); }
-.split-card .grow > span { display: block; font: 700 14px/1.3 var(--font); color: var(--ink-2); margin-top: 3px; }
+/* the Potli, and the three other fixes */
+.four { background: #fff; border-radius: 24px; padding: 6px 12px 12px; }
+.four h1 { font: 800 23px/1.14 var(--font); letter-spacing: -0.035em; text-wrap: balance; padding: 10px 6px 11px; }
+.hero { position: relative; display: flex; align-items: center; width: 100%; min-height: 156px; padding: 12px 0 12px 16px; border-radius: 22px; background: #ffe0d0; color: var(--ink-1); text-align: left; overflow: hidden; }
+.hero:active { background: #ffd2bb; }
+.hero .grow { position: relative; z-index: 1; min-width: 0; }
+.hero b { display: block; font: 800 34px/1 var(--font); letter-spacing: -0.045em; color: #c23a00; }
+.hero .grow > span { display: block; font: 700 16px/1.28 var(--font); letter-spacing: -0.01em; color: var(--ink-1); margin-top: 8px; text-wrap: balance; }
+.hero em { display: block; font: 700 13.5px/1.3 var(--font); color: #7a3a1c; margin-top: 10px; }
+.hero strong { display: block; font: 800 27px/1.05 var(--font); letter-spacing: -0.03em; color: var(--ink-1); }
+.hero .potli { margin: 0 2px 0 -10px; }
+.fix { display: flex; align-items: center; gap: 13px; width: 100%; min-height: 66px; margin-top: 7px; padding: 7px 12px; border-radius: 18px; background: var(--salt); text-align: left; }
+.fix:active { background: #ffdccb; }
+.fix-art { flex: none; width: 48px; height: 50px; display: grid; place-items: center; }
+.fix b { display: block; font: 800 18.5px/1.1 var(--font); letter-spacing: -0.02em; color: var(--ink-1); }
+.fix .grow > span { display: block; font: 600 14px/1.3 var(--font); color: var(--ink-2); margin-top: 3px; }
+.ma-ava { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 17px 17px 17px 4px; background: #c23a00; color: #fff; font: 800 18px/1 var(--font); }
 .pair > * + * { margin-left: -12px; box-shadow: 0 0 0 4px #fff; }
+
+/* choosing a dinner */
+.dinners { display: grid; gap: 8px; width: 100%; }
+.dinners button { display: flex; align-items: center; gap: 13px; width: 100%; padding: 11px 14px 11px 11px; border-radius: 18px; border: 2px solid transparent; background: #fff; text-align: left; }
+.dinners button[aria-checked='true'] { border-color: var(--brand); }
+.dinners b { display: block; font: 800 16.5px/1.2 var(--font); letter-spacing: -0.015em; color: var(--ink-1); }
+.dinners .grow > span { display: block; font: 600 13px/1.3 var(--font); color: var(--ink-3); margin-top: 3px; }
+.dinners em { font: 800 17px/1 var(--font); color: var(--ink-1); font-variant-numeric: tabular-nums; }
+
+/* Ma and Riya */
+.chat { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; padding: 8px 0 10px; }
+.chat-end { display: contents; }
+.msg { max-width: 84%; padding: 12px 16px; border-radius: 20px 20px 20px 5px; background: #fff; font: 600 16px/1.35 var(--font); color: var(--ink-1); }
+.msg.wide { width: 84%; }
+.msg.me { align-self: flex-end; border-radius: 20px 20px 5px 20px; background: #ffd2bb; }
+.msg b { display: block; font: 800 20px/1.2 var(--font); letter-spacing: -0.025em; }
+.msg > span { display: block; font: 600 13.5px/1.35 var(--font); color: #7a3a1c; margin-top: 3px; }
+.msg-dinner { display: flex; align-items: center; gap: 12px; margin: 10px -6px -2px; padding: 10px; border-radius: 15px; background: var(--salt); font: 600 13px/1.3 var(--font); color: var(--ink-3); }
+.msg-dinner b { font-size: 16.5px; color: var(--ink-1); }
 
 /* the pouch */
 .potli { position: relative; flex: none; transform-origin: 50% 95%; }
@@ -51,13 +71,19 @@
 .bill > div { display: flex; justify-content: space-between; font: 600 14px/1.3 var(--font); color: var(--ink-3); padding: 4px 0; font-variant-numeric: tabular-nums; }
 .bill > .total { margin-top: 7px; padding-top: 11px; border-top: 1px solid var(--line-2); font: 800 17px/1.3 var(--font); color: var(--ink-1); }
 .saves { display: flex; gap: 6px; margin-top: 12px; }
-.saves span { min-width: 54px; padding: 8px 0; border-radius: 10px; border: 1.5px dashed #e3c3b3; font: 800 14px/1 var(--font); color: var(--ink-5); }
+.saves span { min-width: 62px; padding: 8px 0; border-radius: 10px; border: 1.5px dashed #e3c3b3; font: 800 14px/1 var(--font); color: var(--ink-5); }
+.saves i { display: block; margin-top: 6px; font: 600 11px/1 var(--font); }
 .saves .on { border: 1.5px solid var(--brand); background: var(--brand); color: #fff; }
 
 /* one Potli, up close */
 .potli-card { background: #fff; border-radius: 22px; padding: 22px 16px 18px; display: flex; flex-direction: column; align-items: center; text-align: center; overflow: hidden; }
 .potli-card .k { font: 600 12px/1.3 var(--font); color: var(--ink-4); margin-top: 14px; }
 .clue { font: 800 22px/1.18 var(--font); letter-spacing: -0.025em; color: var(--ink-1); text-wrap: balance; }
+.hint { margin-top: 16px; padding: 11px 16px; border-radius: 14px; background: #fff3ed; font: 700 15px/1.35 var(--font); color: #a83200; text-wrap: balance; }
+.why { display: grid; gap: 11px; margin: 14px 0 4px; padding: 0; list-style: none; }
+.why li { display: flex; gap: 11px; font: 600 13px/1.35 var(--font); color: var(--ink-3); }
+.why svg { flex: none; box-sizing: content-box; padding: 4px; border-radius: 50%; background: var(--brand); }
+.why b { display: block; font: 700 15.5px/1.3 var(--font); color: var(--ink-1); }
 .linkbtn { display: block; min-height: 44px; font: 700 13.5px/1.3 var(--font); color: #b83600; text-decoration: underline; text-underline-offset: 3px; }
 .potli-card .linkbtn, .gullak .linkbtn, .parent .linkbtn { width: 100%; text-align: center; }
 .gullak { display: flex; flex-direction: column; align-items: center; text-align: center; }
@@ -135,10 +161,31 @@
 /* the page a parent sees */
 .parent { position: absolute; inset: 0; background: var(--salt); color: var(--ink-1); }
 .parent .body { display: flex; flex-direction: column; padding-left: 22px; padding-right: 22px; padding-bottom: 24px; }
-.parent h1 { font: 800 30px/1.1 var(--font); letter-spacing: -0.035em; padding-top: 26px; text-wrap: balance; }
+.parent h1 { font: 800 30px/1.1 var(--font); letter-spacing: -0.035em; padding-top: 16px; text-wrap: balance; }
+.on-phone { align-self: flex-start; margin-top: 14px; padding: 7px 12px; border-radius: 99px; background: #fff; font: 700 12.5px/1 var(--font); color: #a83200; }
 .parent label { font: 600 13px/1.4 var(--font); color: var(--ink-3); }
 .parent .field { margin-top: 5px; background: #fff; }
 .parent p { font: 500 13px/1.45 var(--font); color: var(--ink-3); text-align: center; margin-top: 14px; }
+
+/* behind the scenes */
+.when { font: 800 14px/1 var(--font); color: #c23a00; margin-bottom: 7px; }
+.earn { margin-top: 12px; padding: 12px 14px; border-radius: 14px; background: var(--brand-tint); font: 600 14px/1.35 var(--font); color: var(--ink-2); }
+.earn b { font: 800 18px/1 var(--font); color: var(--ink-1); }
+.ai-steps { margin: 16px 0 0; padding: 0; list-style: none; counter-reset: s; display: grid; gap: 13px; }
+.ai-steps li { counter-increment: s; position: relative; padding-left: 41px; min-height: 30px; }
+.ai-steps li::before { content: counter(s); position: absolute; left: 0; top: 3px; width: 29px; height: 29px; border-radius: 50%; background: var(--brand); color: #fff; font: 800 14px/29px var(--font); text-align: center; }
+.ai-steps b { display: block; font: 700 15.5px/1.3 var(--font); color: var(--ink-1); }
+.ai-steps span { font: 600 13px/1.35 var(--font); color: var(--ink-3); }
+.fate { flex: none; font: 700 13px/1 var(--font); color: var(--ink-4); }
+.fate.yes { padding: 8px 12px; border-radius: 99px; background: #c23a00; color: #fff; }
+.fate.no { color: #b3261e; }
+.each-bar { display: flex; gap: 3px; height: 30px; margin: 14px 0 8px; }
+.each-bar i:first-child { border-radius: 9px 0 0 9px; }
+.each-bar i:last-child { border-radius: 0 9px 9px 0; }
+.each-row { padding: 9px 0; font: 700 15px/1.3 var(--font); color: var(--ink-1); }
+.each-row > i { width: 13px; height: 13px; border-radius: 4px; }
+.each-row .grow span { display: block; font: 600 13px/1.3 var(--font); color: var(--ink-3); }
+.tbl.rules td, .tbl.rules th { text-align: left; }
 
 /* what a night earns: losses to the left of the middle, gains to the right */
 .nights td:nth-child(2) { width: 58%; padding-left: 14px; }

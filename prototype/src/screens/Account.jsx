@@ -178,7 +178,7 @@ export default function Account() {
               </button>
               <button className="set-row" data-wt="account-backstage" onClick={() => go('backstage')}>
                 <div className="ic"><IcStore size={18} /></div>
-                <div className="tx"><b>Behind the scenes</b><i>Demo: outlet, rider and Swiggy screens</i></div>
+                <div className="tx"><b>Behind the scenes</b><i>Shop, AI pick, rider and Swiggy</i></div>
                 <IcChevron size={17} stroke="var(--ink-6)" />
               </button>
             </div>

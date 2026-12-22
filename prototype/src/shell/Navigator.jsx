@@ -16,10 +16,10 @@ import Tracking from '../screens/Tracking.jsx';
 import { Orders, OrderDetail } from '../screens/Orders.jsx';
 import Account from '../screens/Account.jsx';
 import StudentHome, { AddaPrefs } from '../screens/adda/Home.jsx';
-import { Buy, PotliPass, PotliScan, PotliReveal } from '../screens/adda/Potli.jsx';
-import Save from '../screens/adda/Save.jsx';
+import { PotliOffer, PotliPass, PotliScan, PotliReveal } from '../screens/adda/Potli.jsx';
+import Gullak, { GullakDinner } from '../screens/adda/Gullak.jsx';
 import Split, { NextOrder } from '../screens/adda/Split.jsx';
-import Send, { Parent } from '../screens/adda/Send.jsx';
+import Khana, { Parent } from '../screens/adda/Khana.jsx';
 import Nearby, { Outlet } from '../screens/adda/Nearby.jsx';
 import Picks from '../screens/adda/Picks.jsx';
 import Backstage from '../screens/adda/Backstage.jsx';
@@ -55,11 +55,12 @@ const REGISTRY = {
 
   adda: StudentHome,
   addaPrefs: AddaPrefs,
-  buy: Buy,
-  save: Save,
+  potli: PotliOffer,
+  gullak: Gullak,
+  gullakDinner: GullakDinner,
   split: Split,
   nextOrder: NextOrder,
-  send: Send,
+  khana: Khana,
   parent: Parent,
   potliPass: PotliPass,
   potliScan: PotliScan,

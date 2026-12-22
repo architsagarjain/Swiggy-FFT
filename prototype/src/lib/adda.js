@@ -11,11 +11,38 @@ export function suits(food, prefs) {
   return diet && !(food.allergens || []).some((a) => prefs.allergies.includes(a));
 }
 
-/** Tonight's Potli for this person, or null. Never relaxes diet or allergies; `had` outlets go last. */
-export function matchBag(bags, prefs, had = []) {
-  const ok = bags.filter((b) => b.left > 0 && suits(b, prefs));
-  const fresh = ok.filter((b) => !had.includes(b.id));
-  return fresh.find((b) => b.diet === prefs.diet) || fresh[0] || ok[0] || null;
+/** What someone thinks of a kind of food, from their own stars. 3 when we don't know. */
+function taste(kind, history) {
+  const stars = history.filter((h) => h.kind === kind && h.stars).map((h) => h.stars);
+  return stars.length ? stars.reduce((a, b) => a + b, 0) / stars.length : 3;
+}
+
+/**
+ * The AI pick, as a plain rule for the prototype. In this order:
+ * 1. diet and allergies decide what is allowed, and are never relaxed;
+ * 2. shops this person hasn't tried go first;
+ * 3. their ratings, and food made for their diet, decide between what's left.
+ * `history` is [{ outletId, kind, dish, stars }]. Returns every bag with what happened to it.
+ */
+export function pickPotli(bags, prefs, history = []) {
+  const tried = new Set(history.map((h) => h.outletId));
+  const rows = bags.map((bag) => ({
+    bag,
+    allowed: suits(bag, prefs),
+    left: bag.left > 0,
+    tried: tried.has(bag.outletId),
+    score: taste(bag.kind, history) + (bag.diet === prefs.diet ? 1.5 : 0),
+  }));
+  const ok = rows.filter((r) => r.allowed && r.left).sort((a, b) => a.tried - b.tried || b.score - a.score);
+  const best = ok[0] || null;
+  const liked = best && history.filter((h) => h.kind === best.bag.kind && h.stars >= 4).sort((a, b) => b.stars - a.stars)[0];
+  return { bag: best?.bag || null, untried: Boolean(best && !best.tried), liked: liked || null, rows };
+}
+
+/** Up to three dinners that suit someone, each from a different shop, within a budget. */
+export function dinnersFor(foods, prefs, max = Infinity) {
+  const seen = new Set();
+  return foods.filter((x) => x.price <= max && suits(x, prefs) && !seen.has(x.rid) && seen.add(x.rid)).slice(0, 3);
 }
 
 /** Money left over the days it has to last, in whole rupees. */
@@ -46,7 +73,7 @@ export function adjustNextOrder(total, members, debt) {
 
 /**
  * One paid meal a day that never runs ahead of the daily allowance.
- * Below ₹99 a day, a light day pays for a Potli night every fourth day.
+ * When a day's money is less than a Potli, a light day pays for a Potli night every fourth day.
  */
 export function brokePlan(amount, days, foods, treat) {
   const daily = perDay(amount, days);
@@ -73,9 +100,9 @@ export function brokePlan(amount, days, foods, treat) {
 
 // ---------------- Potli economics: the team's estimates, from config.json ----------------
 
-export function potliStatus(n, { paysForItself, nearNormalMargin }) {
-  if (n >= nearNormalMargin) return 'Near Swiggy’s normal margin';
-  if (n > paysForItself) return `Paid for. ${nearNormalMargin - n} more to reach near-normal margin`;
+export function potliStatus(n, { paysForItself, goodNight, margin }) {
+  if (n >= goodNight) return `${margin}% margin`;
+  if (n > paysForItself) return `Paid for. ${goodNight - n} more to reach an ${margin}% margin`;
   if (n === paysForItself) return 'Pays for itself';
   return `${paysForItself - n} more to pay for itself`;
 }

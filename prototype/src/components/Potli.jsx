@@ -1,16 +1,28 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { tagLines } from '../lib/adda.js';
-import DishArt from './DishArt.jsx';
+import DishArt, { photoOf } from './DishArt.jsx';
 import closed from '../assets/potli-closed.webp';
 import back from '../assets/potli-back.webp';
-import food from '../assets/potli-food.webp';
 import front from '../assets/potli-front.webp';
-import bun from '../assets/food-bun.webp';
-import khari from '../assets/food-khari.webp';
-import jeera from '../assets/food-jeera.webp';
 
-const PICS = { bun, khari, jeera };
+/** The deck's Potli: shown whenever nobody says what is inside. */
+const MEAL = [{ name: 'Paneer Tikka Roll', pic: 'roll' }, { name: 'Masala Fries', pic: 'fries' }, { name: 'Gulab Jamun', pic: 'jamun' }];
+
+/* How the food sits, as parts of `size`: centre, bottom edge, tilt, scale. The first dish is at the back. */
+const WIDTH = { roll: 0.31, fries: 0.37, jamun: 0.38, thali: 0.6, biryani: 0.56, dosa: 0.6, chai: 0.3 };
+const ROLL = [[0.35, 0.38, -9, 1], [0.66, 0.38, 8, 1], [0.52, 0.3, 0, 1]];
+const SEATS = {
+  1: [[0.5, 0.36, 0, 1]],
+  2: [[0.4, 0.42, 2, 0.92], [0.69, 0.33, -5, 0.86]],
+  3: [[0.33, 0.46, -6, 0.86], [0.69, 0.45, 6, 0.86], [0.51, 0.31, 0, 0.9]],
+};
+function seat(dishes, i) {
+  const { art, pic } = dishes[i];
+  const seats = dishes[0].pic === 'roll' && dishes.length === 3 ? ROLL : SEATS[Math.min(dishes.length, 3)];
+  const [x, bottom, tilt, scale] = seats[Math.min(i, seats.length - 1)];
+  return { x, bottom, tilt, width: (WIDTH[pic || art] || 0.46) * scale };
+}
 
 const SOFT = { type: 'spring', stiffness: 110, damping: 14 };
 const POP = { type: 'spring', stiffness: 120, damping: 13 };
@@ -21,19 +33,20 @@ const Tag = ({ tag, size }) => (
 );
 
 /**
- * The Potli, from the deck's photos, with its name tag on the front.
+ * The Potli, from the deck's pictures, with its name tag on the front.
  * `stage` (only for one that opens): 0 tied, 1 the bow comes loose, 2 open, 3 the food has risen.
- * `dishes`: what is inside. Leave it out for the food in the photo.
+ * `dishes`: what is inside. Leave it out for the deck's roll, fries and gulab jamun.
  * `layer`: 'back' or 'front' draws half of it, so something else can come out of it.
  */
 export default function Potli({ size = 120, stage, wiggle = false, tag, layer, dishes }) {
   const open = stage >= 2;
   const opens = stage !== undefined;
+  const inside = dishes?.length ? dishes : MEAL;
   const sheet = { width: size * 1.12, left: size * (0.5 - 0.578), bottom: size * -0.09 };
   const paper = { initial: false, animate: open ? { opacity: 1, scaleX: 1, scaleY: 1 } : { opacity: 0, scaleX: 0.62, scaleY: 1.16 }, transition: open ? { ...SOFT, opacity: { duration: 0.09 } } : { duration: 0 } };
-  const rise = (i) => ({
+  const rise = (i, tilt) => ({
     initial: false,
-    animate: stage >= 3 ? { y: 0, scale: 1, opacity: 1, rotate: 0 } : { y: size * 0.34, scale: 0.5, opacity: 0, rotate: i % 2 ? 14 : -14 },
+    animate: stage >= 3 ? { y: 0, scale: 1, opacity: 1, rotate: tilt } : { y: size * 0.34, scale: 0.5, opacity: 0, rotate: i % 2 ? 14 : -14 },
     transition: stage >= 3 ? { ...POP, delay: i * 0.13, opacity: { duration: 0.12, delay: i * 0.13 } } : { duration: 0 },
   });
   return (
@@ -43,11 +56,16 @@ export default function Potli({ size = 120, stage, wiggle = false, tag, layer, d
       transition={wiggle ? { duration: 0.8, repeat: Infinity, repeatDelay: 1.4 } : { duration: 0.2 }}
     >
       {opens && layer !== 'front' && <motion.img src={back} alt="" style={sheet} {...paper} />}
-      {opens && !layer && (dishes
-        ? dishes.map((x, i) => (
-          <motion.div key={x.name} className="potli-dish" style={{ left: size * (0.5 + (i - (dishes.length - 1) / 2) * (x.pic ? 0.18 : 0.23) - 0.24), bottom: size * (i % 2 ? 0.46 : 0.34) }} {...rise(i)}>{x.pic ? <img src={PICS[x.pic]} alt="" className="potli-pic" style={{ width: size * 0.44, margin: size * 0.02 }} /> : <DishArt kind={x.art} size={size * 0.48} bare />}</motion.div>
-        ))
-        : <motion.img src={food} alt="" style={{ ...sheet, transformOrigin: '50% 50%' }} {...rise(0)} />)}
+      {opens && !layer && inside.map((x, i) => {
+        const at = seat(inside, i);
+        const w = size * at.width;
+        const photo = photoOf(x.art, x.pic);
+        return (
+          <motion.div key={x.name} className="potli-dish" style={{ left: size * at.x - w / 2, bottom: size * at.bottom }} {...rise(i, at.tilt)}>
+            {photo ? <img src={photo} alt="" className="potli-pic" style={{ display: 'block', width: w }} /> : <DishArt kind={x.art} size={w} bare />}
+          </motion.div>
+        );
+      })}
       {opens && layer !== 'back' && <motion.img src={front} alt="" style={sheet} {...paper} />}
       {layer !== 'back' && (
         <motion.div

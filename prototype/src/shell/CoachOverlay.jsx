@@ -1,12 +1,12 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useStore } from '../store/store.jsx';
-import { CHAPTERS, buildCoachSteps, returnTo } from './CoachSteps.js';
+import { CHAPTERS, buildCoachSteps, returnTo, setUp } from './CoachSteps.js';
 import Potli from '../components/Potli.jsx';
 import Jar from '../components/Jar.jsx';
 import { SWIGGY_PIN } from '../intro/Launch.jsx';
 import coin from '../assets/coin.webp';
-import FeatureCard from './FeatureCard.jsx';
+import FeatureCard, { FEATURES, MaAsks } from './FeatureCard.jsx';
 
 function getScreenRoot() {
   return document.querySelector('.screen-root');
@@ -136,10 +136,10 @@ function rectChanged(a, b) {
 
 /** Beside the phone: each way in, and the tour chapter it plays. */
 const WAYS = [
-  ['Buy', 'One tonight for ₹99', <Potli key="a" size={168} stage={3} />],
-  ['Save', '₹25, four times', <Jar key="b" rows={4} size={138} />],
-  ['Send', 'From Ma, any city', <Potli key="c" size={168} tag="From Ma. Eat well." />],
-  ['Split', 'Settles in the next order', <span key="d" className="way-coins"><img src={coin} alt="" /><img src={coin} alt="" /></span>],
+  ['Gullak', 'Sets money aside for tight days', <Jar key="a" rows={4} size={138} />],
+  ['Split', 'Clears what you owe friends', <span key="b" className="way-coins"><img src={coin} alt="" /><img src={coin} alt="" /></span>],
+  ['Potli', 'A surprise meal at your hostel gate', <Potli key="c" size={168} stage={3} />],
+  ['Khana Khaya?', 'Lets Ma pay for dinner', <MaAsks key="d" size={176} />],
 ];
 
 export default function CoachOverlay({ mode, onModeChange, stageRef, phoneRef }) {
@@ -174,15 +174,8 @@ export default function CoachOverlay({ mode, onModeChange, stageRef, phoneRef })
   const currentStepKey = `${stepIdx}-${step?.id || ''}`;
   const isSettled = isActive && settledKey === currentStepKey;
 
-  const showCard = useCallback((idx, before) => {
-    if (cardRef.current) return;
-    cardRef.current = { idx, before, key: `card-${performance.now()}` };
-    setCard(cardRef.current);
-  }, []);
-
-  /** The cloth hides the phone now, so change the step and the screen underneath. */
-  const cardCovered = useCallback(() => {
-    const { idx, before } = cardRef.current;
+  /** Change the step and the screen, usually while a title card's cloth hides the phone. */
+  const enterChapter = useCallback((idx, before) => {
     const s = steps[idx];
     before?.();
     if (s.onEnter) s.onEnter(dispatch, stateRef.current);
@@ -193,6 +186,20 @@ export default function CoachOverlay({ mode, onModeChange, stageRef, phoneRef })
     setClickedTarget(false);
     setStepIdx(idx);
   }, [dispatch, steps]);
+
+  const showCard = useCallback((idx, before) => {
+    if (cardRef.current) return;
+    if (!FEATURES[steps[idx].act]) { // the first chapter opens straight on the phone
+      enterChapter(idx, before);
+      advancingRef.current = true;
+      setTimeout(() => { advancingRef.current = false; }, 700);
+      return;
+    }
+    cardRef.current = { idx, before, key: `card-${performance.now()}` };
+    setCard(cardRef.current);
+  }, [enterChapter, steps]);
+
+  const cardCovered = useCallback(() => enterChapter(cardRef.current.idx, cardRef.current.before), [enterChapter]);
 
   const cardDone = useCallback(() => { cardRef.current = null; setCard(null); }, []);
 
@@ -207,7 +214,7 @@ export default function CoachOverlay({ mode, onModeChange, stageRef, phoneRef })
   const startTour = useCallback((chapter = 0) => {
     showCard(steps.findIndex((s) => s.act === CHAPTERS[chapter]), () => {
       dispatch({ type: 'RESET' });
-      if (chapter) dispatch({ type: 'ADDA_DEMO' });
+      setUp(CHAPTERS[chapter], dispatch);
       onModeChange('active');
     });
   }, [dispatch, onModeChange, showCard, steps]);
@@ -533,7 +540,7 @@ export default function CoachOverlay({ mode, onModeChange, stageRef, phoneRef })
   const pct = Math.round(((stepIdx + 1) / totalSteps) * 100);
 
   const cardEl = card && (
-    <FeatureCard key={card.key} name={steps[card.idx].act} at={CHAPTERS.indexOf(steps[card.idx].act) + 1} of={CHAPTERS.length} onCovered={cardCovered} onDone={cardDone} />
+    <FeatureCard key={card.key} name={steps[card.idx].act} onCovered={cardCovered} onDone={cardDone} />
   );
   if (card && mode === 'active') return <>{cardEl}</>;
 
@@ -555,13 +562,13 @@ export default function CoachOverlay({ mode, onModeChange, stageRef, phoneRef })
             <button className="land-video" data-wt="video-mode" title="Plays the two-minute video by itself. Press any key to stop." onClick={() => onModeChange('video')}>Video mode</button>
           </div>
           <div className="land-more">
-            {['Near you', 'Behind the scenes'].map((c) => <button key={c} onClick={() => startTour(CHAPTERS.indexOf(c))}>{c}</button>)}
+            {['She goes back', 'Behind the scenes'].map((c) => <button key={c} onClick={() => startTour(CHAPTERS.indexOf(c))}>{c}</button>)}
           </div>
         </div>
 
         <div className="stage-ways">
           {WAYS.map(([c, line, art]) => (
-            <button key={c} className={`way-${c.toLowerCase()}`} onClick={() => startTour(CHAPTERS.indexOf(c))}>
+            <button key={c} onClick={() => startTour(CHAPTERS.indexOf(c))}>
               <span className="way-art">{art}</span><b>{c}</b><i>{line}</i>
             </button>
           ))}

@@ -50,7 +50,7 @@ export function NextOrder() {
   const why = (r) => (r.change > 0 ? `${rs(r.share)} share + ${rs(r.change)} owed to ${PEOPLE[was.to].name}` : r.change < 0 ? `${rs(r.share)} share − ${rs(-r.change)} from ${PEOPLE[was.from].name}` : `${rs(r.share)} share`);
   const done = settledBy === 'order' || settledBy === 'both';
   return (
-    <Page title="Your next order" sub="With your Gang, from Wok & Box" nav={done} foot={done ? undefined : <button className="btn block lg" data-wt="next-pay" onClick={() => dispatch({ type: 'ADDA_SETTLE', by: 'order' })}>Place the order, you pay {rs(mine)}</button>}>
+    <Page title="Your next order" sub="With friends, from Wok & Box" nav={done} foot={done ? undefined : <button className="btn block lg" data-wt="next-pay" onClick={() => dispatch({ type: 'ADDA_SETTLE', by: 'order' })}>Place the order, you pay {rs(mine)}</button>}>
       {done && <Square to={SPLIT_TO}>Simulated. No order was placed.</Square>}
       <div className="adda-card" data-wt="next-order">
         <div className="row gap3">

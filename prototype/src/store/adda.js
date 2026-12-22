@@ -1,30 +1,41 @@
-import { BAGS, BUDGET, DEBT, DEMO_EMAIL, POTLI, SAVE, TAGS, rs } from '../data/adda.js';
-import { matchBag } from '../lib/adda.js';
+import { ALLERGENS, BAGS, BUDGET, DEBT, DEMO_EMAIL, DIETS, GULLAK, POTLI, RATED, TAG, rs } from '../data/adda.js';
+import { pickPotli } from '../lib/adda.js';
 
 export const initialAdda = () => ({
   on: false,
   prefsSet: false,
-  prefs: { diet: 'veg', allergies: [], home: '' },
-  tonight: { secondsLeft: 67 * 60 + 12, bags: BAGS.map((b) => ({ ...b })), auto: false, skipped: false },
-  /** Every Potli this student has: { id, code, tag, via, bag, phase: claimed | gate | opened, handed, late, rating } */
+  prefs: { diet: 'veg', allergies: [], home: 'West Bengal' },
+  /** 13 minutes to go until 8:15 PM. */
+  tonight: { secondsLeft: 13 * 60, bags: BAGS.map((b) => ({ ...b })), auto: false, skipped: false },
+  /** Every Potli this student has: { id, code, tag, bag, phase: claimed | gate | opened, handed, late, rating } */
   potlis: [],
-  saved: SAVE.step * (SAVE.times - 1),
+  /** The Gullak: ₹25 from each of three orders so far. */
+  saved: GULLAK.step * (GULLAK.times - 1),
+  dinner: null, // null | paid, once the Gullak has bought tonight's dinner
+  dinnerFood: null,
   budget: { amount: BUDGET.left, days: BUDGET.days },
-  home: 'none', // none | asked | offered | accepted | declined | later
-  homeTag: TAGS.send,
+  home: 'none', // none | asked | offered | accepted | declined | later | ate
+  homeFood: null, // the dinner Ma chose
+  homeNote: '',
   outlet: null, // a real outlet the team chose to show as the Potli's maker
   debt: { ...DEBT }, // what this student owes, or null once square
   settledBy: null, // upi | order | both
   picks: { tried: [], asked: [], rated: {} },
-  ops: { sold: 22, scanned: [], atGate: false, featured: [] },
+  ops: { sold: 19, scanned: [], atGate: false, featured: [] },
 });
 
-/** Links like ?student and ?home=Riya open that screen directly. Older links still work. */
+/** The food rules a link carries, so Ma is only shown dinners that are safe. */
+const rulesFrom = (q) => ({
+  diet: DIETS.some((d) => d.id === q.get('diet')) ? q.get('diet') : 'veg',
+  allergies: ALLERGENS.filter((a) => (q.get('no') || '').split(',').includes(a)),
+});
+
+/** Links like ?student and ?khana&from=Riya open that screen directly. Older links still work. */
 export function bootFromUrl(state, search) {
   const q = new URLSearchParams(search);
   if (q.has('home') || q.has('khana')) {
     const name = (q.get('home') || q.get('from') || '').replace(/[^\p{L} ]/gu, '').slice(0, 20) || state.name;
-    return { ...state, stack: [{ screen: 'parent', params: { name, solo: true } }] };
+    return { ...state, adda: { ...state.adda, prefs: { ...state.adda.prefs, ...rulesFrom(q) } }, stack: [{ screen: 'parent', params: { name, solo: true } }] };
   }
   if (!['student', 'mahina', 'adda', 'gang'].some((k) => q.has(k))) return state;
   return {
@@ -38,12 +49,13 @@ export function bootFromUrl(state, search) {
   };
 }
 
-/** The Potli this student would get right now, or null. */
-export function tonightsBag(a) {
-  return a.tonight.secondsLeft > 0 ? matchBag(a.tonight.bags, a.prefs, a.potlis.map((p) => p.bag.id)) : null;
-}
+/** Shops this student has had, and what they thought: before tonight, and in this session. */
+export const history = (a) => [...RATED, ...a.potlis.map(({ bag, rating }) => ({ outletId: bag.outletId, kind: bag.kind, dish: bag.dishes[0].name, stars: rating }))];
+/** How tonight's Potli was picked for this student. `bag` is null when none suits. */
+export const tonightsPick = (a) => pickPotli(a.tonight.bags, a.prefs, history(a));
+export const tonightsBag = (a) => tonightsPick(a).bag;
 /** Nothing left for anyone, as opposed to nothing that suits this student. */
-export const soldOut = (a) => a.tonight.secondsLeft <= 0 || a.tonight.bags.every((b) => b.left <= 0);
+export const soldOut = (a) => a.tonight.bags.every((b) => b.left <= 0);
 export const potliById = (a, id) => a.potlis.find((p) => p.id === id) || a.potlis.at(-1) || null;
 export const unopened = (a) => a.potlis.filter((p) => p.phase !== 'opened');
 
@@ -55,14 +67,15 @@ function take(a, bag, by = 1) {
     ops: { ...a.ops, sold: a.ops.sold + by },
   };
 }
-function receive(a, { tag, via, phase = 'claimed' }) {
+function receive(a) {
   const bag = tonightsBag(a);
   if (!bag) return null;
   const n = Math.max(0, ...a.potlis.map((p) => Number(p.id.slice(1))));
-  return { ...take(a, bag), potlis: [...a.potlis, { id: `p${n + 1}`, code: `P-${4417 + n * 8}`, tag, via, bag, phase, handed: false, late: false, rating: 0 }] };
+  return { ...take(a, bag), potlis: [...a.potlis, { id: `p${n + 1}`, code: `P-${4417 + n * 8}`, tag: TAG, bag, phase: 'claimed', handed: false, late: false, rating: 0 }] };
 }
 
-export const addaTick = (a, dt) => ({ ...a, tonight: { ...a.tonight, secondsLeft: Math.max(0, a.tonight.secondsLeft - dt) } });
+/** The last minute never runs out, so a long demo can't lock itself out. "Sell out tonight" shows that ending. */
+export const addaTick = (a, dt) => ({ ...a, tonight: { ...a.tonight, secondsLeft: Math.max(60, a.tonight.secondsLeft - dt) } });
 
 export function addaReducer(state, action, { toast, push }) {
   const a = state.adda;
@@ -82,9 +95,9 @@ export function addaReducer(state, action, { toast, push }) {
     case 'ADDA_SAVE_PREFS':
       return home({ ...set({ prefs: action.prefs, prefsSet: true, on: true }), hostelId: action.hostelId });
 
-    // ---------------- Buy ----------------
-    case 'ADDA_BUY': {
-      const next = receive(a, { tag: TAGS.buy, via: 'buy' });
+    // ---------------- Potli ----------------
+    case 'ADDA_POTLI_BUY': {
+      const next = receive(a);
       return next ? { ...state, adda: next } : state;
     }
     case 'ADDA_AT_GATE':
@@ -106,18 +119,7 @@ export function addaReducer(state, action, { toast, push }) {
     case 'ADDA_OUTLET':
       return set({ outlet: action.outlet });
 
-    // ---------------- Save ----------------
-    case 'ADDA_BUDGET':
-      return setIn('budget', action.patch);
-    case 'ADDA_SAVE_ADD':
-      return set({ saved: Math.min(SAVE.total, a.saved + SAVE.step) });
-    case 'ADDA_SAVE_REFUND':
-      return toast({ ...set({ saved: 0 }), swiggyMoney: state.swiggyMoney + a.saved }, { kind: 'ok', title: `${rs(a.saved)} refunded`, body: 'Back in your Swiggy Money. Simulated.' });
-    case 'ADDA_SAVE_USE': {
-      const next = a.saved >= SAVE.total && receive(a, { tag: TAGS.save, via: 'save' });
-      return next ? { ...state, adda: { ...next, saved: 0 } } : state;
-    }
-    // Booked with savings, then cancelled before it reaches the gate.
+    // Cancelled before the rider reaches the gate.
     case 'ADDA_CANCEL': {
       const p = a.potlis.find((x) => x.id === action.id && x.phase === 'claimed');
       if (!p) return state;
@@ -125,23 +127,37 @@ export function addaReducer(state, action, { toast, push }) {
       return toast({ ...state, adda: { ...next, potlis: a.potlis.filter((x) => x !== p) } }, { kind: 'ok', title: `${rs(POTLI.checkout)} refunded`, body: 'Your Potli is cancelled. Simulated.' });
     }
 
+    // ---------------- Gullak ----------------
+    case 'ADDA_BUDGET':
+      return setIn('budget', action.patch);
+    case 'ADDA_SAVE_ADD':
+      return set({ saved: Math.min(GULLAK.total, a.saved + GULLAK.step) });
+    case 'ADDA_SAVE_REFUND':
+      return toast({ ...set({ saved: 0 }), swiggyMoney: state.swiggyMoney + a.saved }, { kind: 'ok', title: `${rs(a.saved)} refunded`, body: 'Back in your Swiggy Money. Simulated.' });
+    // Only once it's full, and never more than what's in it. The rest stays in the Gullak.
+    case 'ADDA_GULLAK_DINNER':
+      return a.saved >= GULLAK.total && action.food.price <= a.saved
+        ? set({ saved: a.saved - action.food.price, dinner: 'paid', dinnerFood: action.food })
+        : state;
+
     // ---------------- Split ----------------
     case 'ADDA_SETTLE':
       if (a.debt) return set({ debt: null, settledBy: action.by });
       // Paid by UPI first, then placed the order: four equal shares, nothing left to settle.
       return action.by === 'order' && a.settledBy === 'upi' ? set({ settledBy: 'both' }) : state;
 
-    // ---------------- Send ----------------
+    // ---------------- Khana Khaya? ----------------
     case 'ADDA_ASK_HOME':
-      return set({ home: 'asked' });
+      return set({ home: 'asked', homeFood: null });
+    // `food` is null when nothing suits this student.
     case 'ADDA_FROM_HOME':
-      return set({ home: tonightsBag(a) ? 'offered' : 'later', homeTag: action.tag });
-    case 'ADDA_HOME_ACCEPT': {
-      const next = receive(a, { tag: a.homeTag, via: 'home', phase: 'gate' });
-      return next ? { ...state, adda: { ...next, home: 'accepted' } } : set({ home: 'later' });
-    }
+      return set({ home: action.food ? 'offered' : 'later', homeFood: action.food || null, homeNote: action.note || '' });
+    case 'ADDA_HOME_ACCEPT':
+      return a.home === 'offered' ? set({ home: 'accepted' }) : state;
     case 'ADDA_HOME_DECLINE':
-      return set({ home: 'declined' });
+      return a.home === 'offered' ? set({ home: 'declined' }) : state;
+    case 'ADDA_KHANA_ATE':
+      return a.home === 'accepted' ? set({ home: 'ate' }) : state;
 
     // ---------------- Local Picks ----------------
     case 'ADDA_PICK': {

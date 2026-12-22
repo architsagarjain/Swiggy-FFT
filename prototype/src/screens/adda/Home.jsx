@@ -2,31 +2,33 @@ import React, { useState } from 'react';
 import { useStore } from '../../store/store.jsx';
 import { soldOut, tonightsBag, unopened } from '../../store/adda.js';
 import TopVerticalHeader from '../../shell/TopVerticalHeader.jsx';
-import { ALLERGENS, DEMO_EMAIL, DIETS, FOODS, HOME_STATES, PEOPLE, POTLI, SAVE, rs } from '../../data/adda.js';
+import { ALLERGENS, DEMO_EMAIL, DIETS, FOODS, GULLAK, HOME_STATES, PEOPLE, POTLI, rs } from '../../data/adda.js';
 import { CAMPUS, HOSTELS, DROP_POINTS, hostelById } from '../../data/campus.js';
 import { suits } from '../../lib/adda.js';
-import { IcSearch, IcChevron, IcShield, IcBag, IcWallet, IcGift } from '../../components/Icons.jsx';
+import { IcSearch, IcChevron, IcShield } from '../../components/Icons.jsx';
 import { AddControl } from '../../components/UI.jsx';
-import DishArt from '../../components/DishArt.jsx';
+import Jar from '../../components/Jar.jsx';
 import Loader from '../../components/Loader.jsx';
 import Potli from '../../components/Potli.jsx';
-import { Avatar, Page } from './shared.jsx';
-import { DIET_LABEL } from './Potli.jsx';
+import { Avatar, Dish, Page } from './shared.jsx';
+import { fmtClock } from '../../lib/time.js';
+import { DIET_LABEL, TIMES } from './Potli.jsx';
 
-const AGAIN = ['d-s1', 'd-t4', 'd-th3', 'd-c1', 'd-w5'];
+// Only from shops Riya has had before, so the Potli's shop really is new.
+const AGAIN = ['d-s1', 'd-w5', 'd-c1', 'd-c4', 'd-s6'];
 
-/* ---------------- Student home: one Potli, three ways to get it, and the split ---------------- */
+/* ---------------- Student home: the Potli, and the three other fixes ---------------- */
 export default function StudentHome() {
   const { state, dispatch } = useStore();
   const { adda } = state;
-  const { prefs } = adda;
+  const { prefs, debt, saved, home } = adda;
   const go = (screen, params) => dispatch({ type: 'NAV', screen, params });
   const waiting = unopened(adda);
-  const { debt } = adda;
-  const ways = [
-    ['buy', 'Buy', tonightsBag(adda) ? `${rs(POTLI.price)}, tonight` : soldOut(adda) ? 'All gone tonight' : 'None suits you tonight', IcBag],
-    ['save', 'Save', adda.saved ? `${rs(adda.saved)} of ${rs(SAVE.total)}` : `${rs(SAVE.step)} at a time`, IcWallet],
-    ['send', 'Send', 'From home', IcGift],
+  const bag = tonightsBag(adda);
+  const fixes = [
+    ['gullak', 'Gullak', saved ? `${rs(saved)} set aside for a tight day` : 'Set money aside for a tight day', <Jar rows={Math.floor(saved / GULLAK.step)} size={37} />],
+    ['split', 'Split', debt ? `You owe ${PEOPLE[debt.to].name} ${rs(debt.amt)}` : 'You and Aman are square', <Avatar who="aman" size={46} />],
+    ['khana', 'Khana Khaya?', home === 'offered' ? 'Ma paid for your dinner' : 'Let Ma pay for dinner', <span className="ma-ava">Ma</span>],
   ];
   const again = AGAIN.map((id) => FOODS.find((f) => f.id === id)).filter((f) => suits(f, prefs));
   const inCart = (id) => state.cart?.items.find((i) => i.id === id)?.qty;
@@ -34,42 +36,42 @@ export default function StudentHome() {
   return (
     <div style={{ position: 'absolute', inset: 0, background: 'var(--salt)' }}>
       <div className="body has-nav">
-        <TopVerticalHeader theme="student" active="food">
-          <div style={{ padding: '10px 14px 12px', background: '#fff' }}>
-            <button className="searchbar" data-wt="home-search" style={{ width: '100%', height: 46, borderRadius: 12, border: '1.5px solid var(--line)', background: '#fff' }} onClick={() => go('nearby')}>
-              <IcSearch size={17} stroke="var(--ink-4)" />
-              <span className="grow t-bodys" style={{ textAlign: 'left', color: 'var(--ink-4)' }}>Search outlets near you</span>
-            </button>
-          </div>
-        </TopVerticalHeader>
+        <TopVerticalHeader theme="student" active="food" />
 
         <div className="adda-pad adda-stack">
           {waiting.map((p) => (
             <button key={p.id} className="adda-card set-line" style={{ display: 'flex' }} data-wt="home-waiting" onClick={() => go('potliPass', { id: p.id })}>
               <Potli size={58} wiggle={p.phase === 'gate'} />
-              <span className="grow"><span className="t-h2" style={{ display: 'block' }}>{p.tag}</span><span className="t-bodys c3">{p.phase === 'gate' ? 'At the gate now' : 'Being packed'}</span></span>
+              <span className="grow"><span className="t-h2" style={{ display: 'block' }}>Your Potli</span><span className="t-bodys c3">{p.handed ? 'Collected. Open it' : p.phase === 'gate' ? 'At your hostel gate now' : `At your hostel gate at ${fmtClock(TIMES.pickup)}`}</span></span>
               <IcChevron size={18} stroke="var(--brand)" />
             </button>
           ))}
 
           <section className="four" data-wt="home-four">
-            <div className="four-top">
-              <h1>One Potli. Three ways to get it.</h1>
-              <Potli size={92} />
-            </div>
-            <div className="four-grid">
-              {ways.map(([screen, label, line, Icon]) => (
-                <button key={screen} data-wt={`way-${screen}`} onClick={() => go(screen)}>
-                  <Icon size={24} stroke="var(--brand)" sw={2} /><b>{label}</b><span>{line}</span>
-                </button>
-              ))}
-            </div>
-            <button className="split-card" data-wt="way-split" onClick={() => go('split')}>
-              <Avatar who="aman" size={44} />
-              <span className="grow"><b>Split</b><span>{debt ? `You owe ${PEOPLE[debt.to].name} ${rs(debt.amt)}` : 'You and Aman are square'}</span></span>
-              <IcChevron size={20} stroke="var(--brand)" />
+            <h1>Four ways to eat well till the 30th</h1>
+            <button className="hero" data-wt="way-potli" onClick={() => go('potli')}>
+              <span className="grow">
+                <b>Potli</b>
+                <span>A surprise meal, brought to your hostel gate</span>
+                {bag
+                  ? <em><strong>{rs(POTLI.price)}</strong>worth {rs(POTLI.menuValueMin)} or more</em>
+                  : <em>{soldOut(adda) ? 'All gone tonight' : 'None suits you tonight'}</em>}
+              </span>
+              <Potli size={128} />
             </button>
+            {fixes.map(([screen, name, line, art]) => (
+              <button key={screen} className="fix" data-wt={`way-${screen}`} onClick={() => go(screen)}>
+                <span className="fix-art">{art}</span>
+                <span className="grow"><b>{name}</b><span>{line}</span></span>
+                <IcChevron size={20} stroke="var(--brand)" />
+              </button>
+            ))}
           </section>
+
+          <button className="searchbar" data-wt="home-search" style={{ width: '100%', height: 48, borderRadius: 14, border: '1.5px solid var(--line)', background: '#fff' }} onClick={() => go('nearby')}>
+            <IcSearch size={17} stroke="var(--ink-4)" />
+            <span className="grow t-bodys" style={{ textAlign: 'left', color: 'var(--ink-4)' }}>Search outlets near you</span>
+          </button>
 
           {again.length > 0 && (
             <section data-wt="home-again">
@@ -78,7 +80,7 @@ export default function StudentHome() {
                 {again.map((f, i) => (
                   <div key={f.id}>
                     <button aria-label={`${f.name}, ${f.outlet}`} onClick={() => go('restaurant', { id: f.rid })}>
-                      <DishArt kind={f.art} size={84} />
+                      <Dish food={f} size={84} />
                       <span className="t-h3 clamp2">{f.name}</span>
                       <span className="t-bodys c4">₹{f.price}</span>
                     </button>
@@ -134,7 +136,7 @@ export function AddaPrefs() {
   };
 
   if (checking) {
-    return <div className="center" style={{ position: 'absolute', inset: 0, background: '#fff' }}><Loader label="Checking your student email" sub="Simulated for the demo" /></div>;
+    return <div className="center" style={{ position: 'absolute', inset: 0, background: '#fff' }}><Loader label="Checking your student email" sub="Simulated" /></div>;
   }
   return (
     <Page
@@ -158,13 +160,13 @@ export function AddaPrefs() {
       </div>
       {!more ? (
         <button className="adda-card set-line" style={{ display: 'flex' }} data-wt="prefs-more" onClick={() => setMore(true)}>
-          <span className="grow"><span className="t-h3" style={{ display: 'block' }}>{hostelById(hostelId).name}, pick up at {DROP_POINTS[0].name}</span><span className="t-bodys c4">Change hostel or add your home state</span></span>
+          <span className="grow"><span className="t-h3" style={{ display: 'block' }}>{hostelById(hostelId).name}, home in {p.home || 'India'}</span><span className="t-bodys c4">Change hostel or home state</span></span>
           <IcChevron size={17} stroke="var(--ink-5)" />
         </button>
       ) : (
         <div className="adda-card">
           <div className="t-h2">Your hostel</div>
-          <div className="t-bodys c4" style={{ marginTop: 2 }}>{DROP_POINTS[0].walkMins[hostelId]} min walk to {DROP_POINTS[0].name}</div>
+          <div className="t-bodys c4" style={{ marginTop: 2 }}>{DROP_POINTS[0].walkMins[hostelId]} min walk to the gate</div>
           <div className="chips" style={{ marginTop: 10 }}>{HOSTELS.map((h) => <button key={h.id} aria-pressed={hostelId === h.id} className={hostelId === h.id ? 'on' : ''} onClick={() => setHostel(h.id)}>{h.name}</button>)}</div>
           <label className="t-h2" htmlFor="home-state" style={{ display: 'block', marginTop: 20 }}>Where’s home?</label>
           <select id="home-state" className="pick-select" style={{ marginTop: 10 }} value={p.home} onChange={(e) => setP({ ...p, home: e.target.value })}>

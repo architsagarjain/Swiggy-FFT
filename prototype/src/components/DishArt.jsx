@@ -1,5 +1,10 @@
 import React from 'react';
 
+/** The rendered food, by name: src/assets/food-<name>.webp. */
+const PHOTOS = Object.fromEntries(Object.entries(import.meta.glob('../assets/food-*.webp', { eager: true, import: 'default' })).map(([path, url]) => [path.slice(path.lastIndexOf('food-') + 5, -5), url]));
+/** A dish's picture: the one asked for, or the one for its kind. Nothing means it is still a drawing. */
+export const photoOf = (kind, pic) => PHOTOS[pic] || PHOTOS[kind];
+
 /** Small fixed-seed scatter so every render draws the same grains and herbs. */
 function scatter(n, r, seed = 1) {
   let s = seed * 9301 + 49297;
@@ -75,11 +80,13 @@ const KINDS = {
 };
 
 let uid = 0;
-/** A dish seen from above, in a steel bowl or on a steel plate. */
-export default function DishArt({ kind, size = 64, title, bare = false }) {
+/** A dish: its picture, or a drawing from above in a steel bowl or on a steel plate. */
+export default function DishArt({ kind, pic, size = 64, title, bare = false }) {
   const id = React.useMemo(() => `da${++uid}`, []);
   const [bg, inner] = KINDS[kind] || KINDS.dal;
   const plate = bg === 'plate';
+  const photo = photoOf(kind, pic);
+  if (photo) return <img src={photo} alt={title || ''} width={size} height={size} style={{ display: 'block', flex: 'none', objectFit: 'contain' }} />;
   return (
     <svg width={size} height={size} viewBox="0 0 100 100" role={title ? 'img' : undefined} aria-label={title} aria-hidden={title ? undefined : true} style={{ display: 'block', flex: 'none' }}>
       <defs>

@@ -1,33 +1,36 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { useStore } from '../../store/store.jsx';
-import { ALLERGENS, HIDDEN_EARNERS, NIGHT, NIGHTLY, OTHER_BAG_CODES, ROUTE, TOP_SELLER, rs } from '../../data/adda.js';
-import { soldOut } from '../../store/adda.js';
+import { ALLERGENS, HIDDEN_EARNERS, NIGHT, NIGHTLY, OTHER_BAG_CODES, PILOT, POTLI, ROUTE, TOP_SELLER, rs } from '../../data/adda.js';
+import { soldOut, tonightsPick } from '../../store/adda.js';
 import { potliStatus } from '../../lib/adda.js';
 import { fmtClock } from '../../lib/time.js';
 import { Page } from './shared.jsx';
-import { TIMES } from './Potli.jsx';
+import { DIET_LABEL, TIMES } from './Potli.jsx';
+
+const When = ({ at }) => <div className="when">{fmtClock(at)}</div>;
 
 export default function Backstage({ tab: first = 'outlet' }) {
   const [tab, setTab] = useState(first);
   return (
     <Page title="Behind the scenes">
       <div className="seg" style={{ background: '#e4e5ea' }}>
-        {[['outlet', 'Outlet'], ['rider', 'Rider'], ['swiggy', 'Swiggy']].map(([id, l]) => <button key={id} data-wt={`back-${id}`} className={tab === id ? 'on' : ''} onClick={() => setTab(id)}>{l}</button>)}
+        {[['outlet', 'Shop'], ['ai', 'AI pick'], ['rider', 'Rider'], ['swiggy', 'Swiggy']].map(([id, l]) => <button key={id} data-wt={`back-${id}`} className={tab === id ? 'on' : ''} onClick={() => setTab(id)}>{l}</button>)}
       </div>
       {tab === 'outlet' && <Outlet />}
+      {tab === 'ai' && <AiPicks />}
       {tab === 'rider' && <Rider />}
       {tab === 'swiggy' && <Dashboard />}
     </Page>
   );
 }
 
-/* ---------------- Outlet ---------------- */
+/* ---------------- 8:00, the shop ---------------- */
 function Outlet() {
   const { state, dispatch } = useStore();
   const { tonight, ops } = state.adda;
-  const bag = tonight.bags.find((b) => b.id === 'pt-bake');
-  const [n, setN] = useState(3);
+  const bag = tonight.bags.find((b) => b.id === 'pt-roll');
+  const [n, setN] = useState(4);
   const [all, setAll] = useState(bag.allergens);
   const [sent, setSent] = useState(0);
   const list = () => {
@@ -37,8 +40,9 @@ function Outlet() {
   return (
     <>
       <div className="adda-card" data-wt="outlet-list">
-        <div className="t-bodys c4">{bag.outlet}</div>
-        <div className="t-h1" style={{ marginTop: 2 }}>Made a little extra today?</div>
+        <When at={TIMES.list} />
+        <div className="t-h1">How many Potlis tonight?</div>
+        <div className="t-body c3" style={{ marginTop: 3 }}>{bag.outlet}, a little extra made this evening or a small batch.</div>
         <div className="center" style={{ gap: 26, margin: '18px 0' }}>
           <button className="btn soft" aria-label="One less" style={{ width: 54, padding: 0, fontSize: 24 }} disabled={n <= 1} onClick={() => setN(n - 1)}>−</button>
           <div className="ta-c" style={{ width: 80 }}><div className="adda-num" style={{ fontSize: 46 }}>{n}</div><div className="t-bodys c4">Potli{n > 1 ? 's' : ''}</div></div>
@@ -46,10 +50,11 @@ function Outlet() {
         </div>
         <div className="t-h3" style={{ marginBottom: 8 }}>Contains</div>
         <div className="chips">{ALLERGENS.map((a) => <button key={a} aria-pressed={all.includes(a)} className={all.includes(a) ? 'on' : ''} onClick={() => setAll(all.includes(a) ? all.filter((x) => x !== a) : [...all, a])}>{a}</button>)}</div>
-        <div className="t-bodys c4" style={{ marginTop: 12 }}>Veg. Made today at {fmtClock(TIMES.made)}.</div>
+        <div className="t-bodys c4" style={{ marginTop: 12 }}>Veg, made tonight at {fmtClock(TIMES.made)}. Goes on every tag.</div>
+        <div className="earn"><b>{rs(POTLI.split.shop * n)}</b> for you, {rs(POTLI.split.shop)} each, and {n > 1 ? `${n} new customers` : 'a new customer'}</div>
         <button className="btn block lg" data-wt="outlet-submit" style={{ marginTop: 14 }} onClick={list}>List {n} Potli{n > 1 ? 's' : ''}</button>
-        <div className="t-bodys c3 ta-c" style={{ marginTop: 10 }}>{sent ? `Listed. ${bag.left} of yours are up for claims.` : `${bag.left} already up for claims`}</div>
-        <button className="linkbtn ta-c" style={{ width: '100%' }} data-wt="sell-out" onClick={() => dispatch({ type: 'ADDA_SELL_OUT', back: soldOut(state.adda) })}>{soldOut(state.adda) ? 'Demo: bring tonight’s Potlis back' : 'Sell out tonight'}</button>
+        <div className="t-bodys c3 ta-c" style={{ marginTop: 10 }}>{sent ? `Listed. ${bag.left} of yours are up for tonight.` : `${bag.left} already up for tonight`}</div>
+        <button className="linkbtn ta-c" style={{ width: '100%' }} data-wt="sell-out" onClick={() => dispatch({ type: 'ADDA_SELL_OUT', back: soldOut(state.adda) })}>{soldOut(state.adda) ? 'Bring tonight’s Potlis back' : 'Sell out tonight'}</button>
       </div>
 
       <div className="adda-card" data-wt="outlet-earners">
@@ -67,7 +72,41 @@ function Outlet() {
   );
 }
 
-/* ---------------- Rider ---------------- */
+/* ---------------- 8:15, the pick: the same rule that chooses the student's own ---------------- */
+function AiPicks() {
+  const { state } = useStore();
+  const { prefs, potlis } = state.adda;
+  const { bag, rows } = tonightsPick(state.adda);
+  const no = prefs.allergies.join(', ').toLowerCase();
+  const fate = (r) => (!r.allowed ? [r.bag.diet === 'nonveg' && prefs.diet !== 'nonveg' ? 'Not veg' : r.bag.allergens.some((a) => prefs.allergies.includes(a)) ? 'Allergy' : `Not ${DIET_LABEL[prefs.diet]}`, 'no'] : !r.left ? ['None left', 'no'] : r.bag === bag ? ['Picked', 'yes'] : r.tried ? ['Tried before', ''] : ['Next in line', '']);
+  const order = [...rows].sort((a, b) => (b.bag === bag) - (a.bag === bag) || b.allowed - a.allowed || a.tried - b.tried);
+  return (
+    <>
+      <div className="adda-card" data-wt="ai-pick">
+        <When at={TIMES.match} />
+        <div className="t-h1">AI picks each Potli</div>
+        <div className="t-body c3" style={{ marginTop: 3 }}>{potlis.length ? `${state.name}’s next one` : `Choosing for ${state.name}`}: {DIET_LABEL[prefs.diet].toLowerCase()}, {no ? `no ${no}` : 'no allergies'}</div>
+        <ol className="ai-steps">
+          <li><b>Diet and allergies first</b><span>Fixed rules. Nothing can override them.</span></li>
+          <li><b>Then shops {state.name} hasn’t tried</b><span>So each Potli is a different shop.</span></li>
+          <li><b>Then {state.name}’s ratings</b><span>More of the food they give 4★ and 5★.</span></li>
+        </ol>
+      </div>
+      <div className="adda-card" data-wt="ai-rows">
+        <div className="t-h2" style={{ marginBottom: 4 }}>Tonight’s shops</div>
+        {order.map((r) => { const [word, tone] = fate(r); return (
+          <div key={r.bag.id} className="row gap3 menu-row">
+            <div className="grow"><div className="t-h3">{r.bag.outlet}</div><div className="t-bodys c4">{DIET_LABEL[r.bag.diet]}, {r.bag.kind}</div></div>
+            <span className={`fate ${tone}`}>{word}</span>
+          </div>
+        ); })}
+        <div className="t-bodys c4" style={{ marginTop: 10 }}>Simulated. A simple rule makes these picks in the prototype.</div>
+      </div>
+    </>
+  );
+}
+
+/* ---------------- 8:30, the rider ---------------- */
 function Rider() {
   const { state, dispatch } = useStore();
   const { ops, potlis } = state.adda;
@@ -87,17 +126,18 @@ function Rider() {
   return (
     <>
       <div className="adda-card" data-wt="rider-route">
-        <div className="t-h1">One route, one gate</div>
-        <div className="t-bodys c4" style={{ margin: '2px 0 16px' }}>{total} Potlis, at the gate by {fmtClock(TIMES.pickup)}</div>
+        <When at={TIMES.collect} />
+        <div className="t-h1">One planned trip</div>
+        <div className="t-bodys c4" style={{ margin: '2px 0 16px' }}>{total} Potlis from every shop, to one gate</div>
         <div className="timeline">
-          {[...stops.map((r) => ({ name: r.name, sub: `Collect ${r.bags}`, done: true })), { name: 'Cyberpark Gate', sub: ops.atGate ? 'You’re here' : '9 min away', done: ops.atGate }].map((s, i, a) => (
+          {[...stops.map((r) => ({ name: r.name, sub: `Collect ${r.bags}`, done: true })), { name: 'Hostel gate', sub: ops.atGate ? 'You’re here' : `By ${fmtClock(TIMES.pickup)}`, done: ops.atGate }].map((s, i, a) => (
             <div key={s.name} className="tl-row">
               <div className="tl-rail"><div className={`tl-dot ${s.done ? 'done' : 'now'}`} />{i < a.length - 1 && <div className="tl-line done" />}</div>
               <div className="tl-body"><div className="t-h3">{s.name}</div><div className="t-bodys c4">{s.sub}</div></div>
             </div>
           ))}
         </div>
-        {!ops.atGate && <button className="btn block lg" data-wt="rider-arrive" onClick={() => dispatch({ type: 'ADDA_AT_GATE' })}>I’m at Cyberpark Gate</button>}
+        {!ops.atGate && <button className="btn block lg" data-wt="rider-arrive" onClick={() => dispatch({ type: 'ADDA_AT_GATE' })}>I’m at the hostel gate</button>}
       </div>
       {ops.atGate && (
         <div className="adda-card" data-wt="rider-scan">
@@ -116,10 +156,29 @@ function Rider() {
   );
 }
 
-/* ---------------- Swiggy dashboard ---------------- */
+/* ---------------- The next day, at Swiggy ---------------- */
 const RESULTS = Object.entries(NIGHTLY).map(([n, amt]) => [Number(n), amt]);
-const NOTE = { [NIGHT.paysForItself]: 'Pays for itself', [NIGHT.nearNormalMargin]: 'Near normal margin' };
-const MEASURE = [['Extra orders', 'Do students order more, or just swap an order they’d have made?'], ['Repeat buyers', 'Do they come back, and buy from that shop at full price?'], ['Safety', 'Every Potli handed over before its eat-by time.']];
+const NOTE = { [NIGHT.paysForItself]: 'Pays for itself', [NIGHT.goodNight]: `${NIGHT.margin}% margin` };
+const { split } = POTLI;
+const EACH = [
+  ['Shop', split.shop, 'and a new customer', '#ff5200'],
+  ['Payment, refunds, tag', split.fees, '', '#ffb48f'],
+  ['Delivery', split.delivery, 'one planned trip', '#8a5a44'],
+  ['Swiggy', split.swiggy, 'and a full-price order later', '#1f1a17'],
+];
+const RULES = [
+  ['Potlis a night', `${PILOT.potlisPerNight} by ${PILOT.goBy}`, `Under ${PILOT.stopUnder} after ${PILOT.stopAfter}`],
+  ['Extra orders', `${PILOT.extraOrders}%`, `Under ${PILOT.stopExtraUnder}%`],
+  ['Buyers who return', `${PILOT.buyersReturn}%`, '–'],
+  ['Food safety', 'No failures', 'Any failure'],
+];
+const ROADMAP = [
+  ['Weeks 1-4', '20 a night at Masters’ Union. Potli and Split only'],
+  ['Weeks 5-8', 'Grow to 40 a night. Then decide: go or stop'],
+  ['10 campuses', '8-10 nearby shops each'],
+  ['100 campuses', 'Add Gullak and Khana Khaya?'],
+  ['1,000 campuses', 'Then PGs and coaching hubs'],
+];
 
 function Dashboard() {
   const { state } = useStore();
@@ -132,12 +191,12 @@ function Dashboard() {
         <div className="t-bodys c3">Potlis tonight, simulated</div>
         <div className="row gap3" style={{ alignItems: 'baseline', marginTop: 2 }}>
           <span className="adda-num" style={{ fontSize: 46 }}>{sold}</span>
-          <span className="t-h3">{potliStatus(sold, NIGHT)}</span>
+          <span className="t-h2">{potliStatus(sold, NIGHT)}</span>
         </div>
       </div>
       <div className="adda-card" data-wt="dash-model">
-        <div className="t-h2">What one night earns</div>
-        <div className="t-bodys c3" style={{ margin: '2px 0 8px' }}>Our estimate, after {rs(NIGHT.runCost)} for the run</div>
+        <div className="t-h2">What one night earns Swiggy</div>
+        <div className="t-bodys c3" style={{ margin: '2px 0 8px' }}>Our estimate, after {rs(NIGHT.runCost)} for the trip</div>
         <table className="tbl nights">
           <thead><tr><th>Potlis</th><th><span className="sr">Compared</span></th><th>Result</th></tr></thead>
           <tbody>{RESULTS.map(([n, a]) => (
@@ -148,11 +207,30 @@ function Dashboard() {
             </tr>
           ))}</tbody>
         </table>
+        <div className="t-bodys c3" style={{ marginTop: 8 }}>Swiggy’s food average is {NIGHT.foodAverage}%.</div>
       </div>
-      <div className="adda-card" data-wt="dash-measure">
-        <div className="t-h2">What we will measure</div>
-        <div className="t-bodys c3" style={{ marginTop: 2 }}>No buyers yet. This is what a pilot would track.</div>
-        {MEASURE.map(([k, v]) => <div key={k} className="menu-row" style={{ marginTop: 8 }}><div className="t-h3">{k}</div><div className="t-bodys c3">{v}</div></div>)}
+      <div className="adda-card" data-wt="dash-each">
+        <div className="t-h2">Where each {rs(POTLI.price)} goes</div>
+        <div className="t-bodys c3" style={{ marginTop: 2 }}>At {NIGHT.goodNight} a night, our estimate</div>
+        <div className="each-bar" aria-hidden="true">{EACH.map(([k, v, , c]) => <i key={k} style={{ flex: v, background: c }} />)}</div>
+        {EACH.map(([k, v, more, c]) => (
+          <div key={k} className="row gap3 each-row"><i style={{ background: c }} /><span className="grow"><b>{k}</b>{more && <span>{more}</span>}</span><b>{rs(v)}</b></div>
+        ))}
+      </div>
+      <div className="adda-card" data-wt="dash-pilot">
+        <div className="t-h2">Go or stop, decided before we start</div>
+        <div className="t-bodys c3" style={{ margin: '2px 0 10px' }}>{PILOT.nights} nights, {rs(PILOT.potlis).slice(1)} Potlis. These are targets. There are no buyers yet.</div>
+        <table className="tbl rules">
+          <thead><tr><th>We measure</th><th>Go</th><th>Stop</th></tr></thead>
+          <tbody>{RULES.map(([k, go, stop]) => <tr key={k}><td>{k}</td><td><b>{go}</b></td><td>{stop}</td></tr>)}</tbody>
+        </table>
+        <div className="t-h2" style={{ margin: '22px 0 12px' }}>One campus to 1,000</div>
+        <div className="timeline">{ROADMAP.map(([k, v], i) => (
+          <div key={k} className="tl-row">
+            <div className="tl-rail"><div className={`tl-dot ${i ? '' : 'now'}`} />{i < ROADMAP.length - 1 && <div className="tl-line" />}</div>
+            <div className="tl-body"><div className="t-h3">{k}</div><div className="t-bodys c4">{v}</div></div>
+          </div>
+        ))}</div>
       </div>
     </>
   );

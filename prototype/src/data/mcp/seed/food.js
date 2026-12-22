@@ -79,7 +79,7 @@ export const RESTAURANTS = [
     id: 'r-rollsmith',
     name: 'Roll Smith',
     cuisines: ['Rolls', 'Kebab', 'Street Food'],
-    rating: 4.0,
+    rating: 4.4,
     ratingCount: '4.3K',
     etaMins: 24,
     costForTwo: 200,
@@ -178,6 +178,7 @@ export const MENUS = {
       section: 'Biryani',
       items: [
         m('d-t4', 'Hyderabadi Chicken Biryani', 249, { veg: false, bestseller: true, rating: 4.6, ratingCount: '3.4K', desc: 'Dum-cooked long grain rice, raita and salan included.', serves: 1, hue: 26 }),
+        m('d-t10', 'Chicken Biryani (Mini)', 159, { veg: false, rating: 4.5, ratingCount: '1.3K', desc: 'The same dum biryani, sized for one.', hue: 26 }),
         m('d-t5', 'Veg Dum Biryani', 189, { rating: 4.1, ratingCount: '960', desc: 'Seasonal vegetables, saffron rice, fried onion.', hue: 36 }),
       ],
     },
@@ -206,6 +207,8 @@ export const MENUS = {
       items: [
         m('d-s5', 'South Indian Meals Plate', 159, { rating: 4.5, ratingCount: '1.1K', desc: 'Rice, sambar, rasam, two poriyals, curd and payasam.', serves: 1, hue: 34 }),
         m('d-s6', 'Curd Rice', 69, { hue: 50 }),
+        m('d-s9', 'Lemon Rice', 79, { rating: 4.3, ratingCount: '640', hue: 48 }),
+        m('d-s10', 'Banana Chips', 49, { rating: 4.4, ratingCount: '510', hue: 44 }),
       ],
     },
     {
@@ -277,6 +280,17 @@ export const MENUS = {
         m('d-r1', 'Paneer Tikka Roll', 109, { bestseller: true, rating: 4.2, ratingCount: '1.5K', customisable: true, hue: 28 }),
         m('d-r2', 'Egg Double Roll', 89, { veg: false, rating: 4.1, ratingCount: '1.2K', hue: 40 }),
         m('d-r3', 'Chicken Seekh Roll', 139, { veg: false, bestseller: true, rating: 4.3, ratingCount: '2.3K', hue: 18 }),
+        m('d-r4', 'Aloo Roll', 69, { rating: 4.1, ratingCount: '3.6K', hue: 34 }),
+        m('d-r5', 'Mushroom Tikka Roll', 119, { rating: 4.6, ratingCount: '90', hue: 24 }),
+        m('d-r6', 'Soya Chaap Roll', 129, { rating: 4.5, ratingCount: '70', hue: 22 }),
+      ],
+    },
+    {
+      section: 'Sides and sweets',
+      items: [
+        m('d-r7', 'Masala Fries', 69, { rating: 4.3, ratingCount: '1.1K', hue: 40 }),
+        m('d-r8', 'Dahi Kebab (4 pcs)', 109, { rating: 4.7, ratingCount: '60', hue: 30 }),
+        m('d-r9', 'Gulab Jamun (2 pcs)', 49, { rating: 4.4, ratingCount: '980', hue: 20 }),
       ],
     },
   ],
@@ -310,6 +324,13 @@ export const MENUS = {
         m('d-th1', 'Unlimited Veg Thali', 149, { bestseller: true, rating: 4.4, ratingCount: '3.2K', desc: '4 rotis, rice, 2 sabzi, dal, curd, salad, sweet. Refills free.', serves: 1, hue: 32 }),
         m('d-th2', 'Mini Thali', 99, { rating: 4.2, ratingCount: '1.4K', hue: 36 }),
         m('d-th3', 'Rajma Chawal', 119, { bestseller: true, rating: 4.5, ratingCount: '2.1K', hue: 22 }),
+      ],
+    },
+    {
+      section: 'Jain kitchen',
+      items: [
+        m('d-th4', 'Jain Meal Box', 149, { rating: 4.4, ratingCount: '620', desc: 'Phulka, jeera rice, dal and two sabzis. No onion, garlic or roots.', hue: 32 }),
+        m('d-th5', 'Moong Dal Halwa', 59, { rating: 4.6, ratingCount: '410', hue: 36 }),
       ],
     },
   ],

@@ -1,6 +1,7 @@
 import React from 'react';
 import { PEOPLE } from '../../data/adda.js';
 import { AppBar } from '../../components/UI.jsx';
+import DishArt from '../../components/DishArt.jsx';
 
 export function Page({ title, sub, children, nav = true, foot }) {
   return (
@@ -11,6 +12,24 @@ export function Page({ title, sub, children, nav = true, foot }) {
         <div className="sp6" />
       </div>
       {foot && <div className="cta-bar">{foot}</div>}
+    </div>
+  );
+}
+
+/** A dish: its picture when there is one, or a drawing. */
+export const Dish = ({ food, size }) => <DishArt kind={food.art} pic={food.pic} size={size} />;
+
+/** Pick one of up to three dinners. */
+export function DinnerList({ foods, value, onPick, wt, price }) {
+  return (
+    <div className="dinners" role="radiogroup" aria-label="Dinner" data-wt={wt}>
+      {foods.map((x) => (
+        <button key={x.id} role="radio" aria-checked={value?.id === x.id} onClick={() => onPick(x)}>
+          <Dish food={x} size={60} />
+          <span className="grow"><b>{x.name}</b><span>{x.outlet}</span></span>
+          <em>{price(x)}</em>
+        </button>
+      ))}
     </div>
   );
 }
