@@ -2,6 +2,8 @@
 
 **Video mode does the tapping for you.** Open the site and press **Video mode**, or open [`?video`](https://architsagarjain.github.io/Swiggy-FFT/docs/?video). It plays the table below to the second, then returns to the app. Any key or tap stops it. Start your screen recorder first, then reload the `?video` page.
 
+An orange title card names each feature for two seconds before it starts, at 0:18, 0:30, 0:52, 1:10, 1:32 and 1:49. On a laptop, the name stays beside the phone while the feature plays.
+
 | Time | On screen | Say this |
 | --- | --- | --- |
 | 0:00 | Swiggy home. **Student Mode** turns on | “Small food money never becomes a meal. Student Mode changes that.” |
