@@ -8,11 +8,12 @@ const SHOPS = [['Roll Smith', 9, 150], ['Thali Ghar', 6, 372], ['Tandoor Junctio
 const COLS = 10;
 
 export default function Scenes({ t }) {
-  const list = cue('scenes', 'list') - 0.35;
+  const list = cue('scenes', 'sells') - 0.3;
   const ride = cue('scenes', 'one') - 0.1;
   const trip = cue('scenes', 'trip');
   const twenty = cue('scenes', 'twenty') - 0.05;
   const pays = cue('scenes', 'pays') - 0.05;
+  const wins = [cue('scenes', 'sells') + 0.1, cue('scenes', 'customer') - 0.35];
   const p = seg(t, ride, trip + 0.25);
   const x = mix(-300, 1410, p < 0.5 ? 2 * p * p * 0.86 + p * 0.14 : 1 - ((1 - p) ** 2 * 2 * 0.86 + (1 - p) * 0.14));
   const stop = trip + 0.25;
@@ -47,6 +48,13 @@ export default function Scenes({ t }) {
 
       <At x={1610} y={GROUND - 160}><div style={{ transformOrigin: '50% 100%', transform: `scaleY(${land(t, 0.15, 0.65)})` }}><HostelGate w={308} lamp={seg(t, stop - 0.6, stop)} open={ease(t, stop - 0.4, stop)} /></div></At>
       {t > ride && <At x={x} y={GROUND - 104 - Math.abs(Math.sin(x / 74)) * 4} z={2}><Scooter w={308} spin={x * 2.1} lean={knock(t - stop, 1.8, 5) * 5} load={t > stop + 0.2 ? Math.max(0, 1 - n / 19) : picked / 3} /></At>}
+
+      {/* the shop's two wins */}
+      {t < trip && [['Extra food sold', '₹90 a Potli for the shop'], ['A new customer', 'Now paying full price']].map(([name, sub], i) => (
+        <At key={name} x={1535} y={236 + i * 176} s={spring(t - wins[i], 1.8, 7)} o={1 - ease(t, trip - 0.5, trip - 0.1)}>
+          <div className="s2-card" style={{ width: 600, height: 146 }}><b className="s2-win">{i + 1}</b><div style={{ flex: 1 }}><strong style={{ fontSize: 48 }}>{name}</strong><span style={{ fontSize: 30 }}>{sub}</span></div></div>
+        </At>
+      ))}
 
       {/* what came to the gate */}
       {Array.from({ length: 20 }, (_, i) => {

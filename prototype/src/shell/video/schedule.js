@@ -7,11 +7,11 @@ const LINES = {
   mode: 'So she opens Swiggy, and turns on Student Mode. She sets her food and allergies once. Now she has four ways to eat well till the thirtieth.',
   gullak: 'First, Gullak. It’s her savings jar. Swiggy sets aside twenty-five rupees each time she orders. Today’s order makes it a hundred. One tap, and it pays for tonight’s dinner.',
   split: 'Next, Split. Last week, Riya paid for a group dinner, so Aman owes her a hundred. She taps, adjust in next order. This time Aman pays two hundred, and Riya pays nothing. They’re square.',
-  potli: 'Then comes the Potli. A surprise meal for one hundred and nineteen rupees, worth two hundred or more. AI picks it from a shop she hasn’t tried. Before paying, she can check if it’s veg, what it contains, and when it was made. Just not what it is.',
+  potli: 'Then comes the Potli. A shop near campus made a little extra food tonight. Riya gets it as a surprise meal, for one hundred and nineteen rupees, worth two hundred or more. AI picks a shop she hasn’t tried. Before paying, she sees if it’s veg, and what it contains. Just not what it is.',
   gate: 'At nine-thirty, it reaches her hostel gate. She scans the code, and opens it.',
   khana: 'A few days later, Ma texts. Khana khaya? Riya taps, not yet. So Ma picks a dinner on her own phone, and pays for it from Kolkata. Riya eats, and writes back. Haan Ma, kha liya.',
-  back: 'And that Potli shop? Riya liked it, so she orders again. At full price.',
-  scenes: 'Behind the scenes, shops list their Potlis, and one rider brings them all in one trip. By our estimate, twenty a night pays for itself.',
+  back: 'And that shop? Riya had never heard of it. Now she orders again, at full price.',
+  scenes: 'So the shop wins twice. It sells its extra food, and gets a new customer. One rider brings every Potli in one trip. By our estimate, twenty a night pays for itself.',
   end: 'One switch. Four fixes. And Riya makes it to the thirtieth.',
 };
 
@@ -23,11 +23,11 @@ const CAPTIONS = {
   mode: ['So she opens Swiggy,', 'and turns on Student Mode.', 'She sets her food and allergies once.', 'Now she has four ways', 'to eat well till the 30th.'],
   gullak: ['First, Gullak. It’s her savings jar.', 'Swiggy sets aside ₹25*2', 'each time she orders.', 'Today’s order makes it ₹100.*2', 'One tap, and it pays', 'for tonight’s dinner.'],
   split: ['Next, Split.', 'Last week, Riya paid', 'for a group dinner,', 'so Aman owes her ₹100.*2', 'She taps “Adjust in next order”.', 'This time Aman pays ₹200,*2', 'and Riya pays nothing. They’re square.'],
-  potli: ['Then comes the Potli.', 'A surprise meal for ₹119,*5', 'worth ₹200*2 or more.', 'AI picks it from a shop', 'she hasn’t tried.', 'Before paying, she can check', 'if it’s veg, what it contains,', 'and when it was made.', 'Just not what it is.'],
+  potli: ['Then comes the Potli.', 'A shop near campus made', 'a little extra food tonight.', 'Riya gets it as a surprise meal,', 'for ₹119,*5 worth ₹200*2 or more.', 'AI picks a shop she hasn’t tried.', 'Before paying, she sees', 'if it’s veg, and what it contains.', 'Just not what it is.'],
   gate: ['At 9:30, it reaches her hostel gate.', 'She scans the code, and opens it.'],
   khana: ['A few days later, Ma texts.', '“Khana khaya?” Riya taps “Not yet”.', 'So Ma picks a dinner', 'on her own phone,', 'and pays for it from Kolkata.', 'Riya eats, and writes back.', '“Haan Ma, kha liya.”'],
-  back: ['And that Potli shop?', 'Riya liked it, so she orders again.', 'At full price.'],
-  scenes: ['Behind the scenes,', 'shops list their Potlis,', 'and one rider brings them all', 'in one trip.', 'By our estimate, 20 a night', 'pays for itself.'],
+  back: ['And that shop?', 'Riya had never heard of it.', 'Now she orders again, at full price.'],
+  scenes: ['So the shop wins twice.', 'It sells its extra food,', 'and gets a new customer.', 'One rider brings every Potli', 'in one trip.', 'By our estimate, 20 a night', 'pays for itself.'],
   end: ['One switch. Four fixes.', 'And Riya makes it to the 30th.'],
 };
 
@@ -112,7 +112,7 @@ e.accept = Math.max(e.riyaphone + 0.75, say('khana', 'eats') + 0.1);
 e.khaliya = Math.max(e.accept + 0.9, say('khana', 'haan') + 0.1);
 e.menu = chapter('back').at + COVER.out + 0.15;
 e.add = say('back', 'orders') + 0.2;
-e.shops = say('scenes', 'shops');
+e.shops = say('scenes', 'sells');
 e.rider = say('scenes', 'one') + 0.1;
 e.swiggy = say('scenes', 'by') - 0.1;
 e.night20 = Math.max(e.swiggy + 0.6, say('scenes', 'twenty'));

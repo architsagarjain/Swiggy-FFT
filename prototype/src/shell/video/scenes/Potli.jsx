@@ -1,6 +1,9 @@
 import React from 'react';
 import { At, Big, Say, Tick, clamp, knock, mix, seg, show, spring } from './kit.jsx';
-import { Pouch, ShopIcon, drop, ease, land, squash, cue, on } from './second-kit.jsx';
+import roll from '../../../assets/food-roll.webp';
+import fries from '../../../assets/food-fries.webp';
+import jamun from '../../../assets/food-jamun.webp';
+import { Pouch, Shop, ShopIcon, drop, ease, land, squash, cue, on } from './second-kit.jsx';
 
 /** What the AI weighs up. The one it picks keeps its name to itself, as it does in the app. */
 const SHOPS = [
@@ -10,22 +13,27 @@ const SHOPS = [
   ['Thali Ghar', 'Next in line', false],
 ];
 const PICK = 4;
+/** The shop's extra food, only as shapes: what it is stays a surprise. [picture, x, height] */
+const EXTRA = [[fries, 1335, 190], [roll, 1535, 236], [jamun, 1745, 140]];
 
 export default function Potli({ t, dur }) {
   const hit = cue('potli', 'Potli') + 0.1;
+  const shop = cue('potli', 'shop') - 0.35;
+  const extra = cue('potli', 'extra') - 0.15;
+  const gets = cue('potli', 'gets') - 0.1;
   const meal = cue('potli', 'surprise');
   const price = cue('potli', 'one') - 0.1;
   const worth = cue('potli', 'worth') - 0.1;
   const ai = cue('potli', 'AI');
   const untried = cue('potli', 'hasnt');
   const before = cue('potli', 'Before') - 0.25;
-  const beats = [cue('potli', 'veg') - 0.1, cue('potli', 'contains') - 0.1, cue('potli', 'made') - 0.1];
+  const beats = [cue('potli', 'veg') - 0.1, cue('potli', 'contains') - 0.1, cue('potli', 'contains') + 0.5];
   const not = cue('potli', 'Just') - 0.05;
   const pay = on('potli', 'pay');
 
   // the Potli
   const up = drop(t, hit);
-  const sq = squash(t, hit, 0.24) + squash(t, ai, 0.05) + squash(t, not, 0.1);
+  const sq = squash(t, hit, 0.24) + squash(t, gets + 0.72, 0.09) + squash(t, gets + 0.92, 0.07) + squash(t, ai, 0.05) + squash(t, not, 0.1);
   const wob = knock(t - not, 2.1, 1.9) * 7 + knock(t - pay, 3, 4) * 5;
   const flip = seg(t, not, not + 0.34); // the price tag turns over
   const bye = ease(t, Math.max(pay + 0.3, dur - 0.4), Math.max(pay + 1, dur + 0.35));
@@ -52,7 +60,21 @@ export default function Potli({ t, dur }) {
         </div>
       )}
 
-      {/* right, first: what it is */}
+      {/* right, first: a shop with a little extra, which goes into the Potli */}
+      {t > shop && t < gets + 1.2 && (
+        <>
+          <At x={1535 + 620 * ease(t, gets + 0.1, gets + 0.65)} y={655}><div style={{ transformOrigin: '50% 100%', transform: `scaleY(${spring(t - shop, 1.7, 7)}) scale(${1 + knock(t - extra, 2.6, 6) * 0.05})` }}><Shop name="Near campus" w={390} lit={land(t, shop + 0.3, extra + 0.3)} /></div></At>
+          <At x={1535} y={128} s={spring(t - extra - 0.25, 2, 7.5) * (1 - seg(t, gets - 0.05, gets + 0.2))}><div className="s2-chip hot" style={{ fontSize: 46 }}>A little extra tonight</div></At>
+          {EXTRA.map(([pic, x, h], i) => {
+            const up2 = spring(t - extra - i * 0.1, 1.7, 11);
+            const p = seg(t, gets + i * 0.1, gets + 0.72 + i * 0.1);
+            if (up2 <= 0 || p >= 1) return null;
+            return <At key={x} x={mix(1535 + (x - 1535) * up2, 385, p)} y={mix(mix(620, 312, up2), 400, p) - 150 * 4 * p * (1 - p)} s={mix(up2, 0.45, p)} r={p * -200 + Math.sin(t * 2.2 + i) * 3} z={p > 0 ? 0 : 2}><img src={pic} alt="" style={{ height: h, filter: 'brightness(0) opacity(.82)' }} /></At>;
+          })}
+        </>
+      )}
+
+      {/* then what it is */}
       {talk > 0 && (
         <div style={{ position: 'absolute', left: 1236, top: 336, opacity: talk, transform: `translateX(${(1 - talk) * 70}px)` }}>
           <div className="s2-clip"><Big size={138}><span style={{ display: 'block', transform: `translateY(${112 * (1 - land(t, meal - 0.1, meal + 0.4))}%)` }}>A surprise</span></Big></div>
