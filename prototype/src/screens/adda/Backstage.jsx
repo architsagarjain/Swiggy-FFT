@@ -49,7 +49,7 @@ function Outlet() {
         <div className="t-bodys c4" style={{ marginTop: 12 }}>Veg. Made today at {fmtClock(TIMES.made)}.</div>
         <button className="btn block lg" data-wt="outlet-submit" style={{ marginTop: 14 }} onClick={list}>List {n} Potli{n > 1 ? 's' : ''}</button>
         <div className="t-bodys c3 ta-c" style={{ marginTop: 10 }}>{sent ? `Listed. ${bag.left} of yours are up for claims.` : `${bag.left} already up for claims`}</div>
-        <button className="linkbtn ta-c" style={{ width: '100%' }} data-wt="sell-out" onClick={() => dispatch({ type: 'ADDA_SELL_OUT', back: soldOut(state.adda) })}>{soldOut(state.adda) ? 'Demo: bring tonight’s Potlis back' : 'Demo: sell out tonight'}</button>
+        <button className="linkbtn ta-c" style={{ width: '100%' }} data-wt="sell-out" onClick={() => dispatch({ type: 'ADDA_SELL_OUT', back: soldOut(state.adda) })}>{soldOut(state.adda) ? 'Demo: bring tonight’s Potlis back' : 'Sell out tonight'}</button>
       </div>
 
       <div className="adda-card" data-wt="outlet-earners">

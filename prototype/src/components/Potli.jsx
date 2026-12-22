@@ -6,6 +6,11 @@ import closed from '../assets/potli-closed.webp';
 import back from '../assets/potli-back.webp';
 import food from '../assets/potli-food.webp';
 import front from '../assets/potli-front.webp';
+import bun from '../assets/food-bun.webp';
+import khari from '../assets/food-khari.webp';
+import jeera from '../assets/food-jeera.webp';
+
+const PICS = { bun, khari, jeera };
 
 const SOFT = { type: 'spring', stiffness: 110, damping: 14 };
 const POP = { type: 'spring', stiffness: 120, damping: 13 };
@@ -40,7 +45,7 @@ export default function Potli({ size = 120, stage, wiggle = false, tag, layer, d
       {opens && layer !== 'front' && <motion.img src={back} alt="" style={sheet} {...paper} />}
       {opens && !layer && (dishes
         ? dishes.map((x, i) => (
-          <motion.div key={x.name} className="potli-dish" style={{ left: size * (0.5 + (i - (dishes.length - 1) / 2) * 0.23 - 0.24), bottom: size * (i % 2 ? 0.46 : 0.34) }} {...rise(i)}><DishArt kind={x.art} size={size * 0.48} bare /></motion.div>
+          <motion.div key={x.name} className="potli-dish" style={{ left: size * (0.5 + (i - (dishes.length - 1) / 2) * (x.pic ? 0.18 : 0.23) - 0.24), bottom: size * (i % 2 ? 0.46 : 0.34) }} {...rise(i)}>{x.pic ? <img src={PICS[x.pic]} alt="" className="potli-pic" style={{ width: size * 0.44, margin: size * 0.02 }} /> : <DishArt kind={x.art} size={size * 0.48} bare />}</motion.div>
         ))
         : <motion.img src={food} alt="" style={{ ...sheet, transformOrigin: '50% 50%' }} {...rise(0)} />)}
       {opens && layer !== 'back' && <motion.img src={front} alt="" style={sheet} {...paper} />}

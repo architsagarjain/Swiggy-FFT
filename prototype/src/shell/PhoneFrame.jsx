@@ -19,12 +19,9 @@ const LIGHT_STATUS = new Set(['processing', 'success', 'food', 'dineout', 'scene
 
 /** Says on every screen whether what's shown is real. */
 function SourceTag({ source, light }) {
-  const text = { live: 'LIVE', saved: `SAVED ${savedAt || ''}`.trim() }[source] || 'SIMULATED';
+  const text = { live: 'LIVE', saved: savedAt ? `SAVED ${new Date(savedAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }).toUpperCase()}` : 'SAVED' }[source] || 'SIMULATED';
   return (
-    <div className={`honest${light ? ' light' : ''}`}>
-      <b className={`source-tag${text === 'LIVE' ? ' live' : ''}`} data-wt="source-tag">{text}</b>
-      <span data-wt="concept-tag">Student concept, not an official Swiggy product</span>
-    </div>
+    <div className={`source-tag${light ? ' light' : ''}${text === 'LIVE' ? ' live' : ''}`} data-wt="source-tag">{text}</div>
   );
 }
 

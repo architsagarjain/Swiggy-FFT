@@ -30,7 +30,7 @@ The outlet, rider and Swiggy screens are under **Account → Behind the scenes**
 
 ## What’s real and what isn’t
 
-Every screen says **LIVE**, **SAVED** with its date, or **SIMULATED** at the top, beside “Student concept, not an official Swiggy product”.
+Every screen says **LIVE**, **SAVED** with its date, or **SIMULATED** at the top.
 
 | | |
 | --- | --- |
@@ -84,6 +84,7 @@ To update the live site, run `npm run build`, copy `prototype/dist/` into `docs/
 | `prototype/src/screens/` | Screens, with Student Mode in `adda/` |
 | `prototype/src/shell/CoachSteps.js` | The guided tour, in six chapters |
 | `prototype/src/shell/VideoMode.jsx` | Video mode and its timings |
+| `prototype/src/intro/` | The intro, and `sound.js` with its sound cues |
 | `prototype/scripts/live.mjs` | Live Swiggy search for a laptop |
 | `docs/` | The built site that GitHub Pages serves |
 

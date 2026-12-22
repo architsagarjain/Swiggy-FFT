@@ -119,7 +119,7 @@ export function PotliPass({ id }) {
 
   let foot;
   if (missed) foot = <button className="btn block lg" data-wt="potli-help" onClick={() => dispatch({ type: 'TOAST', toast: { kind: 'ok', title: 'Help is on the way', body: 'Support will message you here. Simulated.' } })}>Get help</button>;
-  else if (phase === 'claimed') foot = <button className="btn dark block lg" data-wt="potli-skip-time" onClick={() => dispatch({ type: 'ADDA_AT_GATE' })}>Demo: skip to pickup time</button>;
+  else if (phase === 'claimed') foot = <button className="btn dark block lg" data-wt="potli-skip-time" onClick={() => dispatch({ type: 'ADDA_AT_GATE' })}>Skip to pickup time</button>;
   else if (phase === 'gate' && !p.handed) foot = <button className="btn block lg" data-wt="potli-scan" onClick={() => go('potliScan')}>Scan to collect</button>;
   else foot = <button className="btn block lg" data-wt="potli-open" onClick={() => go('potliReveal')}>{phase === 'opened' ? 'Open it again' : 'Open your Potli'}</button>;
 
@@ -138,7 +138,7 @@ export function PotliPass({ id }) {
         <div><div className="k">Eat by</div><div className="v">{fmtClock(TIMES.eatBy)}</div></div>
       </div>
       {phase === 'claimed' && p.via === 'save' && <button className="linkbtn ta-c" data-wt="potli-cancel" onClick={() => { dispatch({ type: 'BACK' }); dispatch({ type: 'ADDA_CANCEL', id: p.id }); }}>Cancel and get {rs(POTLI.checkout)} back</button>}
-      {waiting && !expired && <button className="linkbtn ta-c" data-wt="potli-late" onClick={() => dispatch({ type: 'ADDA_LATE', id: p.id, late: missed ? 'expired' : 'missed' })}>{missed ? 'Demo: go past the eat-by time' : 'Demo: what if I’m late?'}</button>}
+      {waiting && !expired && <button className="linkbtn ta-c" data-wt="potli-late" onClick={() => dispatch({ type: 'ADDA_LATE', id: p.id, late: missed ? 'expired' : 'missed' })}>{missed ? 'Go past the eat-by time' : 'What if I’m late?'}</button>}
     </Page>
   );
 }
@@ -189,7 +189,7 @@ export function PotliReveal({ id }) {
   const { state, dispatch } = useStore();
   const calm = useReducedMotion();
   const p = potliById(state.adda, id);
-  const [stage, setStage] = useState(calm ? 4 : 0);
+  const [stage, setStage] = useState(calm || p?.phase === 'opened' ? 4 : 0); // coming back to an open one doesn't tie it up again
   useEffect(() => {
     if (stage === 0 || stage >= 4) return undefined;
     const t = setTimeout(() => setStage(stage + 1), HOLD[stage]);

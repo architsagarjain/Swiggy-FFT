@@ -14,7 +14,7 @@ export const initialAdda = () => ({
   homeTag: TAGS.send,
   outlet: null, // a real outlet the team chose to show as the Potli's maker
   debt: { ...DEBT }, // what this student owes, or null once square
-  settledBy: null, // upi | order
+  settledBy: null, // upi | order | both
   picks: { tried: [], asked: [], rated: {} },
   ops: { sold: 22, scanned: [], atGate: false, featured: [] },
 });
@@ -127,7 +127,9 @@ export function addaReducer(state, action, { toast, push }) {
 
     // ---------------- Split ----------------
     case 'ADDA_SETTLE':
-      return a.debt ? set({ debt: null, settledBy: action.by }) : state;
+      if (a.debt) return set({ debt: null, settledBy: action.by });
+      // Paid by UPI first, then placed the order: four equal shares, nothing left to settle.
+      return action.by === 'order' && a.settledBy === 'upi' ? set({ settledBy: 'both' }) : state;
 
     // ---------------- Send ----------------
     case 'ADDA_ASK_HOME':

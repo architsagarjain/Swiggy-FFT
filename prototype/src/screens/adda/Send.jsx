@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { useStore } from '../../store/store.jsx';
 import { DROP_POINTS } from '../../data/campus.js';
 import { POTLI, rs } from '../../data/adda.js';
@@ -53,7 +53,7 @@ function AskHome() {
             <QR text={url} size={96} label="QR code for the page a parent sees" />
             <div className="grow"><div className="t-h3">Send this link home</div><button className="btn soft sm" style={{ marginTop: 10 }} onClick={() => shareLink(url, `${state.name} could use a Potli tonight.`, dispatch)}>Share link</button></div>
           </div>
-          <button className="btn dark block" data-wt="ask-home-view" style={{ marginTop: 14 }} onClick={() => dispatch({ type: 'NAV', screen: 'parent', params: { name: state.name } })}>Demo: open Ma’s phone</button>
+          <button className="btn dark block" data-wt="ask-home-view" style={{ marginTop: 14 }} onClick={() => dispatch({ type: 'NAV', screen: 'parent', params: { name: state.name } })}>Open Ma’s phone</button>
         </>
       )}
     </div>
@@ -62,16 +62,17 @@ function AskHome() {
 
 /** What opens on a parent's phone. The link carries a first name and nothing else. */
 export function Parent({ name, solo }) {
-  const { dispatch } = useStore();
+  const { state, dispatch } = useStore();
+  const left = useRef(false);
   const [by, setBy] = useState('Ma');
   const [note, setNote] = useState('Eat well.');
-  const [paid, setPaid] = useState(false);
+  const [paid, setPaid] = useState(!solo && state.adda.home === 'offered');
   const tag = `From ${by.trim() || 'home'}. ${note.trim() || 'Eat well.'}`;
   const pay = () => {
     setPaid(true);
     if (!solo) dispatch({ type: 'ADDA_FROM_HOME', tag });
   };
-  const back = () => dispatch({ type: 'BACK' });
+  const back = () => { if (left.current) return; left.current = true; dispatch({ type: 'BACK' }); }; // a second tap while it closes would go back twice
   return (
     <div className="parent">
       <div className="body pad-status">

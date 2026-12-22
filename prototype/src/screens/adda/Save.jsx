@@ -1,11 +1,11 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
+import React, { useEffect, useState } from 'react';
 import { useStore } from '../../store/store.jsx';
 import { tonightsBag } from '../../store/adda.js';
 import { FOODS, POTLI, SAVE, rs } from '../../data/adda.js';
 import { brokePlan, suits } from '../../lib/adda.js';
 import { Callout } from '../../components/UI.jsx';
 import DishArt from '../../components/DishArt.jsx';
+import Jar from '../../components/Jar.jsx';
 import Potli from '../../components/Potli.jsx';
 import { Page } from './shared.jsx';
 
@@ -64,35 +64,6 @@ function PerDay() {
 }
 
 /* ---------------- A Potli booked ₹25 at a time ---------------- */
-const SPOTS = Array.from({ length: 20 }, (_, i) => {
-  const row = Math.floor(i / 5);
-  const col = i % 5;
-  return [54 + col * 23 + (row % 2) * 5 - (col === 4 && row % 2 ? 6 : 0), 204 - row * 23, ((i * 47) % 26) - 13];
-});
-
-function Jar({ saved }) {
-  const calm = useReducedMotion();
-  const coins = saved / 5;
-  const start = useRef(coins);
-  return (
-    <svg width="176" height="198" viewBox="0 0 200 226" role="img" aria-label={`Jar with ₹${saved}`} style={{ overflow: 'visible' }}>
-      <ellipse cx="100" cy="218" rx="72" ry="7" fill="rgba(31,26,23,.12)" />
-      <path d="M44 46h112q0 14 12 25 9 9 9 24v98q0 24-24 24H47q-24 0-24-24V95q0-15 9-24 12-11 12-25Z" fill="#fff" stroke="#f3c9b4" strokeWidth="3" />
-      <AnimatePresence>
-        {SPOTS.slice(0, coins).map(([x, y, r], i) => (
-          <motion.g key={i} initial={calm || i < start.current ? false : { y: -200 }} animate={{ y: 0 }} exit={{ y: -240, opacity: 0 }} transition={{ type: 'spring', stiffness: 160, damping: 13, delay: calm || i < start.current ? 0 : (i % 5) * 0.07 }}>
-            <g transform={`rotate(${r} ${x} ${y})`}>
-              <ellipse cx={x} cy={y + 3} rx="15" ry="9.5" fill="#a83800" /><ellipse cx={x} cy={y} rx="15" ry="9.5" fill="#ff7a3d" /><ellipse cx={x} cy={y} rx="10.500" ry="6.200" fill="none" stroke="#ffede3" strokeWidth="1.8" />
-            </g>
-          </motion.g>
-        ))}
-      </AnimatePresence>
-      <path d="M36 98v84" stroke="#ffede3" strokeWidth="7" strokeLinecap="round" />
-      <rect x="38" y="24" width="124" height="26" rx="8" fill="#d94400" /><rect x="38" y="24" width="124" height="9" rx="4.500" fill="#ff5200" /><rect x="80" y="30" width="40" height="5" rx="2.500" fill="#5a1500" />
-    </svg>
-  );
-}
-
 function Jarful() {
   const { state, dispatch } = useStore();
   const { saved } = state.adda;
@@ -104,7 +75,7 @@ function Jarful() {
   };
   return (
     <div className="adda-card gullak" data-wt="gullak">
-      <Jar saved={saved} />
+      <Jar rows={saved / SAVE.step} />
       <div className="adda-num" style={{ marginTop: 14, fontSize: 38 }}>{rs(saved)} <small>of {rs(SAVE.total)}</small></div>
       <div className="saves" aria-hidden="true">{Array.from({ length: SAVE.times }, (_, i) => <span key={i} className={saved >= SAVE.step * (i + 1) ? 'on' : ''}>{rs(SAVE.step)}</span>)}</div>
       <div className="t-body c3" style={{ marginTop: 10 }}>{full ? `This covers the ${rs(SAVE.coversPrice)} Potli. ${rs(SAVE.gstLeftToPay)} is left to pay for GST.` : `Add ${rs(SAVE.step)} to four orders and you’ve booked a Potli.`}</div>

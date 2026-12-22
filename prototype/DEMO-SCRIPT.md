@@ -1,6 +1,6 @@
 # Recording the two-minute video
 
-**Video mode does the tapping for you.** Open the site and press **▶ Video mode**, or open [`?video`](https://architsagarjain.github.io/Swiggy-FFT/docs/?video). It plays the table below to the second, then returns to the app. Any key or tap stops it. Start your screen recorder first, then reload the `?video` page.
+**Video mode does the tapping for you.** Open the site and press **Video mode**, or open [`?video`](https://architsagarjain.github.io/Swiggy-FFT/docs/?video). It plays the table below to the second, then returns to the app. Any key or tap stops it. Start your screen recorder first, then reload the `?video` page.
 
 | Time | On screen | Say this |
 | --- | --- | --- |
@@ -17,6 +17,8 @@
 | 1:44 | Order again from that shop, at full price | “She liked it, so she orders again. That’s the order Swiggy really wants.” |
 | 1:51 | Outlet, rider and Swiggy screens | “Outlets sell a little extra. Riders make one trip. Swiggy gains a habit.” |
 | 1:58 | The Potli, and “Small money. Full month.” | “Small money. Full month.” |
+
+**The intro has sound.** It waits for one tap, because browsers block sound until then. If you record it, turn on system audio in your screen recorder. The `?video` page skips the intro.
 
 **Before you record:** hide notifications, names, addresses and phone numbers.
 

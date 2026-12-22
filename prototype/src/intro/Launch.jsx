@@ -1,5 +1,6 @@
 import React, { useLayoutEffect, useRef, useState } from 'react';
 import Potli from '../components/Potli.jsx';
+import { introSound } from './sound.js';
 import './intro.css';
 
 export const SWIGGY_PIN = 'M12.034 24c-.376-.411-2.075-2.584-3.95-5.513-.547-.916-.901-1.63-.833-1.814.178-.48 3.355-.743 4.333-.308.298.132.29.307.29.409 0 .44-.022 1.619-.022 1.619a.441.441 0 1 0 .883-.002l-.005-2.939c0-.255-.278-.319-.331-.329-.511-.002-1.548-.006-2.661-.006-2.457 0-3.006.101-3.423-.172-.904-.591-2.383-4.577-2.417-6.819C3.849 4.964 5.723 2.225 8.362.868A8.13 8.13 0 0 1 12.026 0c4.177 0 7.617 3.153 8.075 7.209l.001.011c.084.981-5.321 1.189-6.39.904-.164-.044-.206-.212-.206-.284L13.5 4.996a.442.442 0 0 0-.884.002l.009 3.866a.33.33 0 0 0 .268.32l3.354-.001c1.79 0 2.542.207 3.042.588.333.254.461.739.349 1.37C18.633 16.755 12.273 23.71 12.034 24z';
@@ -23,18 +24,21 @@ const Title = ({ on }) => (
     <div className="il-logo"><span><Pin /></span><em><b>Swiggy</b></em></div>
     <h1><span>Student</span><span>Mode</span></h1>
     <p><span>Small money.</span> <span>Full month.</span></p>
-    <small>Student concept, not an official Swiggy product</small>
   </div>
 );
 
 /**
  * Swiggy's pin drops in. Three bits of small food money gather into a Potli. It
  * unties, and the phone spins up out of the cloth, tilts past its edge and lands
- * in the centre with the live app on it. Any tap or key skips it.
+ * in the centre with the live app on it. It starts on a tap, because browsers
+ * hold sound back until then. Another tap or key skips it.
  */
 export default function Launch({ phoneRef, finish }) {
   const ui = useRef(null);
   const [tie, setTie] = useState(0);
+  const [gate, setGate] = useState(null); // null while checking, then true if it waits for a tap
+  const begin = useRef(() => {});
+  const skip = useRef(() => {});
 
   useLayoutEffect(() => {
     const root = ui.current.parentElement;
@@ -52,10 +56,11 @@ export default function Launch({ phoneRef, finish }) {
     const sacks = $$('.il-potli');
     const titles = $$('.il-title').map((el) => ({
       logo: el.querySelector('.il-logo'), tile: el.querySelector('.il-logo span'), word: el.querySelector('.il-logo b'), clip: el.querySelector('.il-logo em'),
-      h1: el.querySelector('h1'), halves: [...el.querySelectorAll('h1 span')], p: el.querySelector('p'), lines: [...el.querySelectorAll('p span')], note: el.querySelector('small'),
+      h1: el.querySelector('h1'), halves: [...el.querySelectorAll('h1 span')], p: el.querySelector('p'), lines: [...el.querySelectorAll('p span')],
     }));
     const guide = root.querySelector('.coach-launcher');
-    const extras = [root.querySelector('.stage-live-badge'), root.querySelector('.stage-features-text')].filter(Boolean);
+    const ways = [...root.querySelectorAll('.stage-ways button')];
+    const sound = introSound();
     wrap.inert = true;
 
     // Give the real phone a body for the flight: metal slices, a side with a button, a branded back.
@@ -177,39 +182,47 @@ export default function Launch({ phoneRef, finish }) {
       // 6. Everything around the phone.
       const enter = pop(t, 7.75, 8.35);
       if (guide) { guide.style.opacity = clamp((t - 7.75) * 4); guide.style.scale = 0.8 + 0.2 * enter; }
-      extras.forEach((el) => { el.style.opacity = ease(t, 7.85, 8.4); });
+      ways.forEach((el, i) => { el.style.opacity = clamp((t - 7.6 - i * 0.08) * 6); el.style.scale = 0.6 + 0.4 * pop(t, 7.6 + i * 0.08, 8.15 + i * 0.08); });
     };
 
-    let frame; let last = performance.now(); let t = 0; let over = false;
-    const stop = () => { if (!over) { over = true; cancelAnimationFrame(frame); finish(false); } };
+    let frame; let last; let t = 0; let over = false; let playing = false;
+    const stop = () => { if (!over) { over = true; cancelAnimationFrame(frame); sound.end(t < END); finish(false); } };
     const tick = (now) => {
+      const from = t;
       t += Math.min(0.1, Math.max(0, now - last) / 1000); // a hidden tab pauses it
       last = now;
+      sound.between(from, t);
       if (t >= END) return stop();
       draw(t);
       frame = requestAnimationFrame(tick);
       return undefined;
     };
     const resize = () => { size(); draw(t); };
+    const play = () => { if (playing || over) return; playing = true; setGate(false); sound.wake(); last = performance.now(); frame = requestAnimationFrame(tick); };
+    // The first tap or key starts it. After that, one skips it.
+    begin.current = () => { if (!playing) play(); else if (t > 0.4) stop(); };
+    const key = (e) => { if (e.metaKey || e.ctrlKey || e.altKey || e.key === 'Shift') return; if (e.key === 'Escape') stop(); else begin.current(); };
+    skip.current = stop;
     size();
     draw(0);
-    frame = requestAnimationFrame(tick);
-    window.addEventListener('keydown', stop);
+    sound.allowed().then((ok) => { if (ok) play(); else if (!playing && !over) setGate(true); });
+    window.addEventListener('keydown', key);
     window.addEventListener('resize', resize);
     return () => {
       cancelAnimationFrame(frame);
-      window.removeEventListener('keydown', stop);
+      if (!over) { over = true; sound.end(true); }
+      window.removeEventListener('keydown', key);
       window.removeEventListener('resize', resize);
       wrap.inert = false;
       [...body, front, cover].forEach((el) => el.remove());
       ['transform', 'visibility'].forEach((p) => wrap.style.removeProperty(p));
       phone.style.removeProperty('--fly');
-      [guide, ...extras].forEach((el) => el && ['opacity', 'scale'].forEach((p) => el.style.removeProperty(p)));
+      [guide, ...ways].forEach((el) => el && ['opacity', 'scale'].forEach((p) => el.style.removeProperty(p)));
     };
   }, [phoneRef, finish]);
 
   return (
-    <div className="intro" ref={ui} onClick={() => finish(false)}>
+    <div className="intro" ref={ui} onClick={() => begin.current()}>
       <div className="il-salt" aria-hidden="true">
         <i className="il-ring" /><i className="il-ring" />
         <div className="il-drop"><Pin className="il-pin" /></div>
@@ -219,7 +232,8 @@ export default function Launch({ phoneRef, finish }) {
       <div className="il-cloth"><Title on="on-cloth" /></div>
       <div className="il-potli back" aria-hidden="true"><Potli size={240} stage={tie} layer="back" /></div>
       <div className="il-potli front" aria-hidden="true"><Potli size={240} stage={tie} layer="front" /></div>
-      <button className="intro-skip">Skip</button>
+      {gate && <button className="intro-play"><span><svg width="44" height="44" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6c0 .7.8 1.1 1.4.8l10.8-6.8c.5-.3.5-1.1 0-1.5L9.4 4.4c-.6-.3-1.4.1-1.4.8z" /></svg></span>Tap to start, sound on</button>}
+      <button className="intro-skip" onClick={(e) => { e.stopPropagation(); skip.current(); }}>Skip</button>
     </div>
   );
 }

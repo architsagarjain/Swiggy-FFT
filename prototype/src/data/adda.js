@@ -24,7 +24,7 @@ export const LOCAL_STATE = 'Haryana';
 export const { potli: POTLI, night: NIGHT, nightlyResult: NIGHTLY, save: SAVE, split: SPLIT, budget: BUDGET, tags: TAGS } = config;
 export const rs = (n) => `₹${Number.isInteger(n) ? n.toLocaleString('en-IN') : n.toFixed(2)}`;
 
-const d = (name, price, art) => ({ name, price, art });
+const d = (name, price, art, pic) => ({ name, price, art, pic });
 
 /** Tonight's Potlis: dry bakery items, made today. `left` is live: outlets add to it, claims take from it. */
 export const BAGS = [
@@ -37,7 +37,7 @@ export const BAGS = [
   {
     id: 'pt-chai', outletId: 'r-chaipoint', outlet: 'Midnight Chai Co.', rating: 4.4, diet: 'veg', left: 4,
     km: 0.8, clue: 'Soft, buttery, and made for sharing.', allergens: ['Gluten', 'Dairy'],
-    dishes: [d('2 Bun Maska', 80, 'bun'), d('Khari', 50, 'khari'), d('Jeera Biscuits', 70, 'cookie')],
+    dishes: [d('2 Bun Maska', 80, 'bun', 'bun'), d('Khari', 50, 'khari', 'khari'), d('Jeera Biscuits', 70, 'cookie', 'jeera')],
   },
   {
     id: 'pt-egg', outletId: 'r-bakehouse', outlet: 'Cyber Bake House', rating: 4.6, diet: 'nonveg', left: 4,
@@ -47,7 +47,7 @@ export const BAGS = [
   {
     id: 'pt-jain', outletId: 'r-thalighar', outlet: 'Thali Ghar', rating: 4.4, diet: 'jain', left: 3,
     km: 1.6, clue: 'Crumbly, nutty, and gone in ten minutes.', allergens: ['Gluten', 'Dairy', 'Nuts'],
-    dishes: [d('Khari', 60, 'khari'), d('Badam Biscuits', 90, 'cookie'), d('Methi Mathri', 60, 'mathri')],
+    dishes: [d('Khari', 60, 'khari', 'khari'), d('Badam Biscuits', 90, 'cookie'), d('Methi Mathri', 60, 'mathri')],
   },
   {
     id: 'pt-south', outletId: 'r-southbowl', outlet: 'South Bowl Tiffins', rating: 4.5, diet: 'veg', left: 3,

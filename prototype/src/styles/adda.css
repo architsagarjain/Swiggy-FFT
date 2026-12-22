@@ -35,6 +35,11 @@
 /* the pouch */
 .potli { position: relative; flex: none; transform-origin: 50% 95%; }
 .potli img { position: absolute; max-width: none; height: auto; transform-origin: 50% 92%; pointer-events: none; }
+.jar { position: relative; flex: none; }
+.jar img { position: absolute; max-width: none; height: auto; }
+.jar-glass { inset: 0; width: 100%; }
+.jar-coin { width: 24.3%; }
+.potli .potli-pic { position: static; }
 .potli-dish { position: absolute; filter: drop-shadow(0 6px 5px rgba(90, 21, 0, 0.24)); }
 .potli-tied { position: absolute; inset: 0; transform-origin: 50% 95%; }
 .potli-tied img { height: 100%; width: auto; left: 50%; transform: translateX(-50%); }
@@ -74,18 +79,11 @@
 .powered { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; font: 700 14px/1.3 var(--font); color: var(--ink-1); }
 .powered span { font-weight: 500; color: var(--ink-3); margin-left: -8px; }
 
-/* real or simulated, and whose idea it is, on every screen */
-.honest { position: absolute; z-index: 91; top: 0; left: 0; right: 0; pointer-events: none; text-align: center; white-space: nowrap; }
-.source-tag { display: block; height: 31px; font: 800 9.5px/29px var(--font); letter-spacing: 0.05em; color: #fff; }
-.source-tag.live { color: #ff8a52; }
-.honest span { display: block; font: 600 9.5px/14px var(--font); color: var(--ink-3); }
-.honest.light span { color: #fff; }
-@media (max-width: 460px) {
-  .honest { top: calc(env(safe-area-inset-top, 0px) + 4px); display: flex; align-items: center; justify-content: center; gap: 7px; }
-  .source-tag { height: 17px; padding: 0 6px; border-radius: 5px; line-height: 17px; font-size: 9px; color: var(--ink-1); background: rgba(31, 26, 23, 0.09); }
-  .honest.light .source-tag { color: #fff; background: rgba(0, 0, 0, 0.3); }
-  .honest .source-tag.live { background: #c23a00; color: #fff; }
-}
+/* real or simulated, on every screen: beside the battery, or top centre on a real phone */
+.source-tag { position: absolute; z-index: 91; top: 29px; right: 57px; height: 15px; padding: 0 5px; border-radius: 5px; font: 800 9px/15px var(--font); letter-spacing: 0.05em; color: var(--ink-1); background: rgba(31, 26, 23, 0.09); white-space: nowrap; pointer-events: none; }
+.source-tag.light { color: #fff; background: rgba(0, 0, 0, 0.3); }
+.source-tag.live { color: #fff; background: #c23a00; }
+@media (max-width: 460px) { .source-tag { top: calc(env(safe-area-inset-top, 0px) + 5px); right: auto; left: 50%; transform: translateX(-50%); } }
 
 .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
 .facts > div { background: #fff; padding: 11px 13px; }
@@ -156,7 +154,6 @@
 .end-card { position: absolute; inset: 0; z-index: 300; background: var(--salt); color: var(--ink-1); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; animation: endin 0.35s ease-out; }
 .end-card h2 { font: 800 clamp(44px, 7vw, 84px)/1 var(--font); letter-spacing: -0.05em; color: #ff5200; margin-top: 26px; }
 .end-card p { font: 700 20px/1.3 var(--font); margin-top: 16px; }
-.end-card small { font: 600 13px/1.4 var(--font); color: var(--ink-3); margin-top: 8px; }
 @keyframes endin { from { opacity: 0; } }
 
 .range { width: 100%; accent-color: var(--brand); height: 32px; }

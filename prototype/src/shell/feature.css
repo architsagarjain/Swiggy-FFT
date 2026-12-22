@@ -1,0 +1,24 @@
+.feature-shield { position: absolute; inset: 0; z-index: 120; overflow: hidden; }
+.feature-card {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: clamp(28px, 5vw, 84px); padding: 24px; color: #fff; overflow: hidden;
+  background: #ff5200 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='92' height='92'%3E%3Cg fill='%23ff6a26'%3E%3Cpath d='M46 34l8 12-8 12-8-12Z'/%3E%3Ccircle r='4'/%3E%3Ccircle cx='92' r='4'/%3E%3Ccircle cy='92' r='4'/%3E%3Ccircle cx='92' cy='92' r='4'/%3E%3C/g%3E%3C/svg%3E") center;
+}
+.fc-art { flex: none; min-width: 200px; display: grid; place-items: center; }
+.fc-count { font: 700 clamp(17px, 1.6vw, 24px)/1 var(--font); }
+.feature-card h2 { margin-top: 14px; font: 800 clamp(60px, 9vw, 150px)/0.92 var(--font); letter-spacing: -0.06em; max-width: 7em; }
+.feature-card p { margin-top: 18px; font: 700 clamp(19px, 2vw, 31px)/1.25 var(--font); letter-spacing: -0.02em; max-width: 20em; text-wrap: balance; }
+.fc-pin { width: 200px; }
+.fc-faces { position: relative; display: grid; grid-template-columns: 96px 96px; gap: 14px; }
+.fc-faces b { width: 96px; height: 96px; border-radius: 50%; display: grid; place-items: center; font: 800 40px/1 var(--font); border: 4px solid #fff; }
+.fc-faces img { position: absolute; width: 84px; left: 50%; top: 50%; translate: -50% -50%; }
+
+.feature-name { position: absolute; z-index: 30; right: calc(50% + 270px); top: 50%; translate: 0 -50%; width: min(400px, calc(50vw - 300px)); color: var(--ink-1); }
+.feature-name span { font: 700 17px/1 var(--font); color: #a83200; }
+.feature-name b { display: block; margin-top: 12px; font: 800 clamp(44px, 5.4vw, 88px)/0.94 var(--font); letter-spacing: -0.055em; color: #ff5200; }
+.feature-name i { display: block; margin-top: 16px; font: 700 clamp(16px, 1.4vw, 21px)/1.35 var(--font); text-wrap: balance; }
+
+@media (max-width: 960px) {
+  .feature-name { display: none; }
+  .feature-card { flex-direction: column; gap: 34px; text-align: center; }
+  .feature-card h2 { font-size: clamp(54px, 17vw, 96px); }
+}

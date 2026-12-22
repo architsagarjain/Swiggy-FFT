@@ -43,7 +43,7 @@ const STEPS = {
     ['view', 'send', 'ask-home-view', 'See what Ma sees', 'Just one Potli, never Riya’s orders or spending.', on('parent')],
     ['pay', 'parent', 'parent-pay', 'Ma sends it', 'No real payment is made.', has('parent-back', 'parent')],
     ['back', 'parent', 'parent-back', 'Back to Riya', 'It needs a yes from Riya.', on('send')],
-    ['yes', 'send', 'home-accept', '“From Ma. Eat well.”', 'If Riya says no thanks, Ma gets a refund.', has('home-accepted', 'send')],
+    ['yes', 'send', 'home-accept', '“From Ma. Eat well.”', 'If Riya says no thanks, Ma gets a refund.', ({ state }) => !['none', 'asked', 'offered'].includes(state.adda.home)],
   ],
   'Behind the scenes': [
     ['outlet', 'backstage', 'outlet-list', 'The shop lists Potlis in a few taps', 'Below it: bakes that earn well but sell little.', null, (d) => { home(d); d({ type: 'NAV', screen: 'backstage' }); }],
@@ -59,4 +59,18 @@ export function buildCoachSteps() {
       id: `${act}-${id}`, act, screen, target: `[data-wt="${wt}"]`, side: 'left', title, note, isDone, onEnter, infoOnly: !isDone,
     })),
   );
+}
+
+/** Puts the phone back on a step's screen, wherever the person has wandered to. */
+export function returnTo(screen, { adda, name }, dispatch) {
+  if (screen === 'food') { dispatch({ type: 'TAB', tab: 'food', sub: 'food' }); return; }
+  home(dispatch);
+  if (screen === 'adda') return;
+  if (screen === 'parent') dispatch({ type: 'NAV', screen: 'send' }); // so "Back to Riya" has somewhere to go
+  const last = adda.potlis.at(-1);
+  const params = {
+    parent: { name },
+    outlet: last && { id: last.bag.outletId, name: last.bag.outlet, sample: true },
+  }[screen] || (last && { id: last.id }) || {};
+  dispatch({ type: 'NAV', screen, params });
 }

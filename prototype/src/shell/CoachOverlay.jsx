@@ -1,7 +1,12 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useStore } from '../store/store.jsx';
-import { CHAPTERS, buildCoachSteps } from './CoachSteps.js';
+import { CHAPTERS, buildCoachSteps, returnTo } from './CoachSteps.js';
+import Potli from '../components/Potli.jsx';
+import Jar from '../components/Jar.jsx';
+import { SWIGGY_PIN } from '../intro/Launch.jsx';
+import coin from '../assets/coin.webp';
+import FeatureCard from './FeatureCard.jsx';
 
 function getScreenRoot() {
   return document.querySelector('.screen-root');
@@ -12,7 +17,7 @@ function getActiveScreenEl(expectedScreen) {
   if (!root) return null;
   if (expectedScreen) {
     const list = root.querySelectorAll(`[data-screen="${expectedScreen}"]`);
-    if (list.length) return list[list.length - 1];
+    return list.length ? list[list.length - 1] : null;
   }
   const all = root.querySelectorAll('[data-screen]');
   return all.length ? all[all.length - 1] : root;
@@ -129,8 +134,20 @@ function rectChanged(a, b) {
   );
 }
 
+/** Beside the phone: each way in, and the tour chapter it plays. */
+const WAYS = [
+  ['Buy', 'One tonight for ₹99', <Potli key="a" size={168} stage={3} />],
+  ['Save', '₹25, four times', <Jar key="b" rows={4} size={138} />],
+  ['Send', 'From Ma, any city', <Potli key="c" size={168} tag="From Ma. Eat well." />],
+  ['Split', 'Settles in the next order', <span key="d" className="way-coins"><img src={coin} alt="" /><img src={coin} alt="" /></span>],
+];
+
 export default function CoachOverlay({ mode, onModeChange, stageRef, phoneRef }) {
   const { state, dispatch } = useStore();
+  const stateRef = useRef(state);
+  stateRef.current = state;
+  // Ask the app which screen is up, not the page: a screen that's still sliding away is there too.
+  const topScreen = () => stateRef.current.stack.at(-1).screen;
   const steps = useMemo(buildCoachSteps, []);
   const [stepIdx, setStepIdx] = useState(0);
   const [settledKey, setSettledKey] = useState('');
@@ -148,56 +165,93 @@ export default function CoachOverlay({ mode, onModeChange, stageRef, phoneRef })
   const advancingRef = useRef(false);
 
   const step = steps[stepIdx] || steps[0];
-  const isActive = mode === 'active';
+  // The title card between chapters: { idx, key, before }. The tour holds still while it's up.
+  const [card, setCard] = useState(null);
+  const cardRef = useRef(null);
+  const skippedRef = useRef('');
+  const [visit, setVisit] = useState(0); // goes up to find and scroll to the target again
+  const isActive = mode === 'active' && !card;
   const currentStepKey = `${stepIdx}-${step?.id || ''}`;
   const isSettled = isActive && settledKey === currentStepKey;
 
+  const showCard = useCallback((idx, before) => {
+    if (cardRef.current) return;
+    cardRef.current = { idx, before, key: `card-${performance.now()}` };
+    setCard(cardRef.current);
+  }, []);
+
+  /** The cloth hides the phone now, so change the step and the screen underneath. */
+  const cardCovered = useCallback(() => {
+    const { idx, before } = cardRef.current;
+    const s = steps[idx];
+    before?.();
+    if (s.onEnter) s.onEnter(dispatch, stateRef.current);
+    else returnTo(s.screen, stateRef.current, dispatch);
+    enteredStepRef.current = `${idx}-${s.id}`;
+    advancingRef.current = false;
+    skippedRef.current = '';
+    setClickedTarget(false);
+    setStepIdx(idx);
+  }, [dispatch, steps]);
+
+  const cardDone = useCallback(() => { cardRef.current = null; setCard(null); }, []);
+
+  /** Go to a step, with a title card if that crosses into another chapter. */
+  const goTo = useCallback((idx) => {
+    if (idx >= steps.length) onModeChange('done');
+    else if (steps[idx].act !== steps[stepIdxRef.current].act) showCard(idx);
+    else setStepIdx(idx);
+  }, [onModeChange, showCard, steps]);
+
   /** Start from the top, or from one chapter with everything before it already set up. */
   const startTour = useCallback((chapter = 0) => {
-    setClickedTarget(false);
-    setSettledKey('');
-    enteredStepRef.current = '';
-    advancingRef.current = false;
-    dispatch({ type: 'RESET' });
-    if (chapter) dispatch({ type: 'ADDA_DEMO' });
-    else dispatch({ type: 'TAB', tab: 'food', sub: 'food' });
-    const at = steps.findIndex((s) => s.act === CHAPTERS[chapter]);
-    setStepIdx(at);
-    stepIdxRef.current = at;
-    onModeChange('active');
-  }, [dispatch, onModeChange, steps]);
+    showCard(steps.findIndex((s) => s.act === CHAPTERS[chapter]), () => {
+      dispatch({ type: 'RESET' });
+      if (chapter) dispatch({ type: 'ADDA_DEMO' });
+      onModeChange('active');
+    });
+  }, [dispatch, onModeChange, showCard, steps]);
 
   const exitTour = useCallback(() => {
     onModeChange('idle');
   }, [onModeChange]);
 
-  const advanceStep = useCallback(() => {
-    if (advancingRef.current) return;
+  /** This step can't be done, so go on to the next chapter. */
+  const leaveChapter = useCallback(() => {
+    if (cardRef.current) return;
+    const { act } = steps[stepIdxRef.current];
+    const next = steps.findIndex((s, i) => i > stepIdxRef.current && s.act !== act);
+    goTo(next < 0 ? steps.length : next);
+  }, [goTo, steps]);
+
+  /** `from` is the step being finished: a second tap on a fading "Got it" must not finish the next one too. */
+  const advanceStep = useCallback((from) => {
+    if (advancingRef.current || cardRef.current || from !== stepIdxRef.current) return;
     advancingRef.current = true;
     setClickedTarget(false);
     setTimeout(() => {
       advancingRef.current = false;
-      const next = stepIdxRef.current + 1;
-      if (next >= steps.length) {
-        onModeChange('done');
-      } else {
-        setStepIdx(next);
-      }
+      goTo(from + 1);
     }, 80);
-  }, [steps.length, onModeChange]);
+  }, [goTo]);
 
   /** Skip does the step for you, so the next screen is never empty. */
   const skipStep = useCallback(async () => {
     const at = stepIdxRef.current;
     const s = steps[at];
-    if (s.infoOnly) { advanceStep(); return; }
-    for (let n = 0; n < 40 && stepIdxRef.current === at; n++) {
-      const el = findElement(s.target, s.screen);
+    if (skippedRef.current === s.id) return; // already on it
+    skippedRef.current = s.id;
+    setTimeout(() => { if (skippedRef.current === s.id) skippedRef.current = ''; }, 3000);
+    if (s.infoOnly) { advanceStep(at); return; }
+    for (let n = 0; n < 40 && stepIdxRef.current === at && !cardRef.current; n++) {
+      const el = topScreen() === s.screen && findElement(s.target, s.screen);
       if (el && !el.disabled) { el.click(); return; }
       await new Promise((r) => setTimeout(r, 70));
     }
-    if (stepIdxRef.current === at) advanceStep();
-  }, [advanceStep, steps]);
+    if (stepIdxRef.current !== at) return;
+    if (topScreen() === s.screen && !findElement(s.target, s.screen)) leaveChapter();
+    else advanceStep(at);
+  }, [advanceStep, leaveChapter, steps]);
 
   // Run optional non-navigating step hook (e.g., simulate peer joins on Tracking)
   useEffect(() => {
@@ -230,9 +284,10 @@ export default function CoachOverlay({ mode, onModeChange, stageRef, phoneRef })
 
   // Evaluate completion condition strictly whenever state, screen, or click updates
   useEffect(() => {
-    if (!isActive || !step || step.infoOnly || advancingRef.current) return;
+    if (!isActive || !step || step.infoOnly) return undefined;
     const timer = setInterval(() => {
-      const activeScreen = getActiveScreenName();
+      if (advancingRef.current) return;
+      const activeScreen = topScreen();
       const ok = step.isDone?.({
         state,
         activeScreen,
@@ -241,12 +296,63 @@ export default function CoachOverlay({ mode, onModeChange, stageRef, phoneRef })
       });
       if (ok) {
         clearInterval(timer);
-        advanceStep();
+        advanceStep(stepIdxRef.current);
       }
     }, 80);
 
     return () => clearInterval(timer);
   }, [isActive, step, state, clickedTarget, advanceStep]);
+
+  /** Back to the last step that can be shown again. One that's already done would only jump forward. */
+  const prevStep = useCallback(() => {
+    const done = (s) => s.isDone?.({ state: stateRef.current, activeScreen: s.screen, findEl: () => null });
+    let at = stepIdxRef.current - 1;
+    while (at > 0 && done(steps[at])) at -= 1;
+    skippedRef.current = '';
+    if (at < 0) return;
+    if (steps[at].act !== steps[stepIdxRef.current].act) { showCard(at); return; }
+    advancingRef.current = true; // let the old screen slide away before judging the step
+    setTimeout(() => { advancingRef.current = false; }, 700);
+    returnTo(steps[at].screen, stateRef.current, dispatch);
+    setStepIdx(at);
+  }, [dispatch, showCard, steps]);
+
+  // Never get stuck. If the person wanders off, bring the phone back to this step.
+  // If the step can't happen (nothing suits their allergies, say), go on to the next chapter.
+  useEffect(() => {
+    if (!isActive || !step) return undefined;
+    let away = 0;
+    let missing = 0;
+    let covered = 0;
+    const timer = setInterval(() => {
+      if (advancingRef.current) return;
+      if (topScreen() !== step.screen) {
+        missing = 0;
+        away += 1;
+        setSettledKey('');
+        // Tapping ahead of a "Got it" step counts: carry on from there.
+        const at = stepIdxRef.current + 1;
+        if (away === 2 && step.infoOnly && steps[at]?.isDone?.({ state: stateRef.current, activeScreen: topScreen(), findEl: findElement })) {
+          goTo(at + 1);
+          return;
+        }
+        if (away % 6 === 0) returnTo(step.screen, stateRef.current, dispatch);
+        return;
+      }
+      const el = findElement(step.target, step.screen);
+      if (away) setVisit((v) => v + 1);
+      away = 0;
+      // Scrolled out of sight or under the tab bar: bring it back, once.
+      const r = el?.getBoundingClientRect();
+      const hit = el && document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+      covered = !el || (hit && (el.contains(hit) || hit.contains(el))) ? 0 : covered + 1;
+      if (covered === 6) setVisit((v) => v + 1);
+      missing = el ? 0 : missing + 1;
+      if (missing < 14) return;
+      leaveChapter();
+    }, 250);
+    return () => clearInterval(timer);
+  }, [isActive, step, steps, dispatch, goTo, leaveChapter]);
 
   // Locate target, settle horizontal & vertical scroll cleanly BEFORE revealing callout/cursor
   useEffect(() => {
@@ -261,7 +367,7 @@ export default function CoachOverlay({ mode, onModeChange, stageRef, phoneRef })
     const locateAndSettle = async () => {
       let attempt = 0;
       while (!cancelled) {
-        const el = findElement(step.target, step.screen);
+        const el = topScreen() === step.screen && findElement(step.target, step.screen);
         if (el) {
           // Wait for Navigator slide/modal spring transition to stop moving the element
           let stableCount = 0;
@@ -300,7 +406,7 @@ export default function CoachOverlay({ mode, onModeChange, stageRef, phoneRef })
     return () => {
       cancelled = true;
     };
-  }, [isActive, currentStepKey, step]);
+  }, [isActive, currentStepKey, step, visit]);
 
   // Dismiss any top toast if it physically sits over a top-band clickable target
   useEffect(() => {
@@ -426,35 +532,41 @@ export default function CoachOverlay({ mode, onModeChange, stageRef, phoneRef })
   const totalSteps = steps.length;
   const pct = Math.round(((stepIdx + 1) / totalSteps) * 100);
 
+  const cardEl = card && (
+    <FeatureCard key={card.key} name={steps[card.idx].act} at={CHAPTERS.indexOf(steps[card.idx].act) + 1} of={CHAPTERS.length} onCovered={cardCovered} onDone={cardDone} />
+  );
+  if (card && mode === 'active') return <>{cardEl}</>;
+
   // ---------------- Idle / Completed Launcher ----------------
   if (!isActive) {
     return (
       <>
-        <div className="stage-live-badge" aria-label="About this prototype">
-          <span>Student concept, not an official Swiggy product</span>
-        </div>
-
-        <div className={`coach-launcher${!['food', 'instamart', 'dineout', 'scenes'].includes(state.stack.at(-1).screen) ? ' tucked' : ''}`} aria-label="Interactive product tour">
-          <button className="coach-start-btn" onClick={() => startTour(0)}>
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" style={{ marginLeft: 3 }} aria-hidden="true">
-              <path d="M8 5.2v13.6c0 .7.8 1.1 1.4.8l10.8-6.8c.5-.3.5-1.1 0-1.5L9.4 4.4c-.6-.3-1.4.1-1.4.8z" />
-            </svg>
-            <span className="coach-start-label">{mode === 'done' ? 'Replay' : 'Start Tour'}</span>
-          </button>
-          <p className="coach-launcher-copy">
-            {mode === 'done'
-              ? 'Tour complete. Explore freely or replay.'
-              : 'Two minutes, or jump to one part:'}
-          </p>
-          <div className="coach-chapters">
-            {CHAPTERS.map((c, i) => <button key={c} onClick={() => startTour(i)}>{c}</button>)}
-            <button className="video" data-wt="video-mode" title="Plays the two-minute video by itself. Press any key to stop." onClick={() => onModeChange('video')}>▶ Video mode</button>
+        <div className={`coach-launcher${!['food', 'instamart', 'dineout', 'scenes'].includes(state.stack.at(-1).screen) ? ' tucked' : ''}`} aria-label="About Student Mode">
+          <div className="land-logo"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d={SWIGGY_PIN} fill="currentColor" /></svg></span>Swiggy</div>
+          <h1>Student<br />Mode</h1>
+          <p>Small money. Full month.</p>
+          <div className="land-go">
+            <button className="coach-start-btn" onClick={() => startTour(0)}>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M8 5.2v13.6c0 .7.8 1.1 1.4.8l10.8-6.8c.5-.3.5-1.1 0-1.5L9.4 4.4c-.6-.3-1.4.1-1.4.8z" />
+              </svg>
+              <span className="coach-start-label">{mode === 'done' ? 'Replay' : 'Start Tour'}</span>
+            </button>
+            <button className="land-video" data-wt="video-mode" title="Plays the two-minute video by itself. Press any key to stop." onClick={() => onModeChange('video')}>Video mode</button>
+          </div>
+          <div className="land-more">
+            {['Near you', 'Behind the scenes'].map((c) => <button key={c} onClick={() => startTour(CHAPTERS.indexOf(c))}>{c}</button>)}
           </div>
         </div>
 
-        <div className="stage-features-text">
-          {['Buy', 'Save', 'Send', 'Split'].map((f, i) => <React.Fragment key={f}>{i > 0 && <span className="stage-feat-dot">·</span>}{f}</React.Fragment>)}
+        <div className="stage-ways">
+          {WAYS.map(([c, line, art]) => (
+            <button key={c} className={`way-${c.toLowerCase()}`} onClick={() => startTour(CHAPTERS.indexOf(c))}>
+              <span className="way-art">{art}</span><b>{c}</b><i>{line}</i>
+            </button>
+          ))}
         </div>
+        {cardEl}
       </>
     );
   }
@@ -522,7 +634,7 @@ export default function CoachOverlay({ mode, onModeChange, stageRef, phoneRef })
           <button
             className="coach-hud-btn"
             disabled={stepIdx === 0}
-            onClick={() => setStepIdx((i) => Math.max(0, i - 1))}
+            onClick={prevStep}
             title="Previous step"
           >
             Prev
@@ -615,7 +727,7 @@ export default function CoachOverlay({ mode, onModeChange, stageRef, phoneRef })
             <p className="coach-callout-note">{step.note}</p>
 
             {step.infoOnly ? (
-              <button className="coach-next-btn" onClick={advanceStep}>
+              <button className="coach-next-btn" onClick={() => advanceStep(stepIdx)}>
                 Got it, next step
               </button>
             ) : (

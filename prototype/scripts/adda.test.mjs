@@ -5,6 +5,7 @@ import { suits, matchBag, adjustNextOrder, brokePlan, perDay, tagLines, potliSta
 import { BAGS, FOODS, ALLERGENS, BUDGET, DEBT, NIGHT, NIGHTLY, PEOPLE, POTLI, ROUTE, SAVE, SPLIT, TAGS, bagWorth, rs } from '../src/data/adda.js';
 import { initialAdda, addaReducer, soldOut, tonightsBag } from '../src/store/adda.js';
 import { savedOutlets, sampleOutlets } from '../src/lib/swiggy.js';
+import { CHAPTERS, buildCoachSteps, returnTo } from '../src/shell/CoachSteps.js';
 
 const DIETS = ['veg', 'nonveg', 'jain'];
 const subsets = ALLERGENS.reduce((s, a) => [...s, ...s.map((x) => [...x, a])], [[]]);
@@ -100,4 +101,35 @@ test('outlet search: saved data first, then samples', () => {
   assert.equal(savedOutlets('bakery', { searches: {} }), null);
   assert.deepEqual(savedOutlets('real', { searches: { bakery: [o], cake: [o] } }), [o]);
   assert.ok(sampleOutlets('bakery').length && sampleOutlets('momos').length && !sampleOutlets('zzzz').length);
+});
+
+test('the tour can always put the phone back on a step’s own screen', () => {
+  for (const potlis of [[], [{ id: 'p1', bag: { outletId: 'o1', outlet: 'A bakery' } }]]) {
+    for (const s of buildCoachSteps()) {
+      const sent = [];
+      returnTo(s.screen, { name: 'Riya', adda: { potlis } }, (a) => sent.push(a));
+      const top = sent.at(-1);
+      assert.equal(top.type === 'TAB' ? top.tab : top.screen, s.screen, s.id);
+      assert.ok(top.type === 'TAB' || top.params, `${s.id} has params`);
+    }
+  }
+});
+test('leaving Ma’s phone goes back to Send, not past it', () => {
+  const sent = [];
+  returnTo('parent', { name: 'Riya', adda: { potlis: [] } }, (a) => sent.push(a));
+  assert.deepEqual(sent.map((a) => a.screen || a.tab), ['adda', 'send', 'parent']);
+});
+test('the last Send step ends whether Riya accepts, declines or none suits', () => {
+  const yes = buildCoachSteps().find((s) => s.id === 'Send-yes');
+  const done = (home) => yes.isDone({ state: { adda: { home } } });
+  assert.deepEqual(['none', 'asked', 'offered', 'accepted', 'declined', 'later'].map(done), [false, false, false, true, true, true]);
+});
+test('each chapter’s steps sit together, in the order of the title cards', () => {
+  const acts = buildCoachSteps().map((s) => s.act);
+  assert.deepEqual(acts.filter((a, i) => a !== acts[i - 1]), CHAPTERS);
+});
+test('paying by UPI and then placing the order still finishes', () => {
+  const s = run({ type: 'ADDA_SETTLE', by: 'upi' }, { type: 'ADDA_SETTLE', by: 'order' });
+  assert.equal(s.adda.debt, null);
+  assert.equal(s.adda.settledBy, 'both');
 });
