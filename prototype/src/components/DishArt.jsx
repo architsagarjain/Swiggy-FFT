@@ -3,7 +3,7 @@ import React from 'react';
 /** The rendered food, by name: src/assets/food-<name>.webp. */
 const PHOTOS = Object.fromEntries(Object.entries(import.meta.glob('../assets/food-*.webp', { eager: true, import: 'default' })).map(([path, url]) => [path.slice(path.lastIndexOf('food-') + 5, -5), url]));
 /** A dish's picture: the one asked for, or the one for its kind. Nothing means it is still a drawing. */
-export const photoOf = (kind, pic) => PHOTOS[pic] || PHOTOS[kind];
+export const photoOf = (kind, pic) => PHOTOS[pic] || PHOTOS[kind === 'dal' ? 'halwa' : kind]; // the only dal dish is the moong dal halwa
 
 /** Small fixed-seed scatter so every render draws the same grains and herbs. */
 function scatter(n, r, seed = 1) {
