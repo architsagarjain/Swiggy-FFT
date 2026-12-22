@@ -9,7 +9,7 @@ import { fmtClock } from '../lib/time.js';
 import { walkMins } from '../lib/geofence.js';
 import { initialAdda, addaReducer, addaTick, bootFromUrl } from './adda.js';
 
-const DEMO_START_MINS = 20 * 60 + 8; // 8:08 PM — prime dinner-Batch hour
+const DEMO_START_MINS = 19 * 60 + 8; // 7:08 PM: claims stay open until 8:15 PM
 
 const initial = () => ({
   // ---- navigation ----
@@ -54,9 +54,6 @@ const initial = () => ({
   orders: [],
   activeOrderId: null,
 
-  // ---- plan: classes from the calendar, and the week's meals ----
-  plan: { source: null, timetable: null, meals: ['lunch'], skip: {}, swap: {}, paid: null },
-
   // ---- surplus ----
   unlocks: BULK_UNLOCKS.map((u) => ({ ...u })),
   flash: FLASH_SURPLUS.map((f) => ({ ...f })),
@@ -64,7 +61,7 @@ const initial = () => ({
   // ---- spaces ----
   spaceBooking: null,
 
-  // ---- Mahina (student mode) ----
+  // ---- Student Mode ----
   adda: initialAdda(),
 
   // ---- ui ----
@@ -356,14 +353,6 @@ function reducer(state, action) {
         },
       );
     }
-
-    // ---------------- plan ----------------
-    case 'PLAN_CLASSES':
-      return { ...state, plan: { ...state.plan, source: action.source, timetable: action.timetable, paid: action.keepPaid ? state.plan.paid : null } };
-    case 'PLAN_SET':
-      return { ...state, plan: { ...state.plan, ...action.patch } };
-    case 'PLAN_PAY':
-      return { ...state, plan: { ...state.plan, paid: action.amount } };
 
     // ---------------- surplus ----------------
     case 'SET_BULK_FALLBACK':

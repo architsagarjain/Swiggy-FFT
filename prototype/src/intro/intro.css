@@ -1,35 +1,66 @@
-.intro {
-  position: absolute; inset: 0; z-index: 90; overflow: hidden; cursor: pointer; background: #ffede3; color: var(--ink-1); text-align: center;
-  animation: intro-lift 0.55s cubic-bezier(0.76, 0, 0.24, 1) 4.1s both;
-}
-.intro-a, .intro-b { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
-.intro-bits { display: flex; gap: clamp(10px, 1.6vw, 24px); }
-.intro-bits i {
-  --x: 0px; --y: 0px; width: clamp(150px, 19vw, 270px); padding: clamp(20px, 2.6vw, 38px) 12px; border-radius: 24px; background: #fff;
-  font: 600 clamp(14px, 1.3vw, 19px)/1.3 var(--font); color: var(--ink-3);
-  animation: intro-pop 0.5s cubic-bezier(0.2, 1.3, 0.4, 1) both, intro-gather 0.45s cubic-bezier(0.6, 0, 0.8, 0.4) 2.05s forwards;
-}
-.intro-bits b { display: block; font: 800 clamp(34px, 4.2vw, 62px)/1.05 var(--font); letter-spacing: -0.045em; color: var(--brand); white-space: nowrap; }
-.intro-bits i:nth-child(1) { --x: 20vw; }
-.intro-bits i:nth-child(2) { animation-delay: 0.28s, 2.05s; }
-.intro-bits i:nth-child(3) { --x: -20vw; animation-delay: 0.56s, 2.05s; }
-.intro-a p { font: 800 clamp(22px, 3vw, 42px)/1.15 var(--font); letter-spacing: -0.035em; margin-top: clamp(28px, 5vh, 52px); padding: 0 24px; text-wrap: balance; animation: intro-up 0.45s ease-out 0.95s both, intro-out 0.25s ease-in 1.95s forwards; }
-.intro-potli { animation: intro-land 0.6s cubic-bezier(0.2, 1.35, 0.4, 1) 2.45s both; }
-.intro-b h1 { font: 800 clamp(58px, 8vw, 116px)/1 var(--font); letter-spacing: -0.055em; margin-top: 10px; animation: intro-up 0.45s ease-out 2.75s both; }
-.intro-b p { font: 700 clamp(18px, 1.9vw, 27px)/1.3 var(--font); color: var(--ink-3); margin-top: 6px; animation: intro-up 0.45s ease-out 2.95s both; }
-.intro small { position: absolute; left: 0; right: 0; bottom: calc(66px + env(safe-area-inset-bottom, 0px)); font: 600 13px/1.4 var(--font); color: var(--ink-4); }
-.intro-skip { position: absolute; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); width: 88px; margin-left: -44px; min-height: 44px; font: 700 14px/1 var(--font); color: var(--ink-3); }
+/* The phone is the real one: it sits between the back and the front of the Potli. */
+.stage.launching { isolation: isolate; overflow: hidden; cursor: pointer; }
+.launching .stage-phone-wrap { position: relative; z-index: 5; transform-style: preserve-3d; will-change: transform; pointer-events: none; }
+.launching .phone { transform-style: preserve-3d; box-shadow: none; background: none; }
+.launching .phone .screen-root { transform: translateZ(0.2px); }
+.launching :is(.coach-launcher, .stage-live-badge, .stage-features-text) { opacity: 0; pointer-events: none; }
 
-@keyframes intro-pop { from { opacity: 0; transform: translateY(30px) scale(0.8); } }
-@keyframes intro-gather { to { opacity: 0; transform: translate(var(--x), var(--y)) scale(0.12); } }
-@keyframes intro-up { from { opacity: 0; transform: translateY(16px); } }
-@keyframes intro-out { to { opacity: 0; } }
-@keyframes intro-land { from { opacity: 0; transform: scale(0.2); } }
-@keyframes intro-lift { from { clip-path: inset(0 0 0 0); } to { clip-path: inset(0 0 100% 0); } }
+.intro { position: absolute; inset: 0; cursor: pointer; color: var(--ink-1); }
+.intro > * { position: absolute; }
+.il-salt, .il-cloth { inset: 0; overflow: hidden; }
+.il-salt { z-index: 2; background: #ffede3; }
+.il-cloth {
+  z-index: 3; inset: -2% -6%; visibility: hidden; border-radius: 50% 50% 0 0 / 5% 5% 0 0;
+  background: #ff5200 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='92' height='92'%3E%3Cg fill='%23ff7a3d'%3E%3Cpath d='M46 34l8 12-8 12-8-12Z'/%3E%3Ccircle r='4'/%3E%3Ccircle cx='92' r='4'/%3E%3Ccircle cy='92' r='4'/%3E%3Ccircle cx='92' cy='92' r='4'/%3E%3C/g%3E%3C/svg%3E") center;
+}
+.il-potli { left: 50%; top: 50%; visibility: hidden; pointer-events: none; }
+.il-potli.back { z-index: 4; }
+.il-potli.front { z-index: 6; }
 
-@media (max-aspect-ratio: 1/1) {
-  .intro-bits { flex-direction: column; }
-  .intro-bits i { width: min(66vw, 280px); padding: 15px 12px; }
-  .intro-bits i:nth-child(1) { --x: 0px; --y: 120px; }
-  .intro-bits i:nth-child(3) { --x: 0px; --y: -120px; }
+.il-title { position: absolute; inset: 0; }
+.on-cloth { inset: 1.923% 5.357%; color: #fff; }
+.il-title > * { position: absolute; left: 50%; top: 50%; white-space: nowrap; }
+.il-logo { display: flex; align-items: center; transform-origin: 0 50%; color: #ff5200; }
+.on-cloth .il-logo { color: #fff; }
+.il-logo span { height: 100%; aspect-ratio: 1; border-radius: 26%; background: #ff5200; color: #fff; display: grid; place-items: center; flex: none; }
+.on-cloth .il-logo span { background: #fff; color: #ff5200; }
+.il-logo svg { height: 72%; }
+.il-logo em { overflow: hidden; height: 100%; display: block; }
+.il-logo b { display: block; font: 800 92px/1.2 var(--font); letter-spacing: -0.045em; padding-left: 20px; }
+.il-title h1 { font-weight: 800; font-family: var(--font); line-height: 1; letter-spacing: -0.06em; color: #ff5200; }
+.on-cloth h1 { color: #fff; }
+.il-title h1 span, .il-title p span { display: inline-block; }
+.il-title h1 span:first-child { padding-right: 0.12em; }
+.il-title h1 span:last-child { padding-left: 0.12em; }
+.il-title p { font: 700 clamp(19px, 2vw, 30px)/1.2 var(--font); letter-spacing: -0.02em; }
+.on-salt p { visibility: hidden; }
+.il-title small { top: auto; bottom: calc(60px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); font: 600 13px/1.4 var(--font); }
+.on-salt small { color: var(--ink-3); }
+
+.il-drop { position: absolute; left: 50%; top: 50%; color: #ff5200; }
+.il-pin { position: absolute; display: block; max-width: none; height: auto; transform-origin: 50% 100%; }
+.il-ring { position: absolute; left: 50%; top: calc(50% + 40px); width: 420px; height: 110px; border-radius: 50%; border: 5px solid #ff5200; opacity: 0; }
+.il-bit { position: absolute; left: 50%; top: 50%; width: clamp(190px, 20vw, 270px); padding: 20px 14px 18px; border-radius: 20px; background: #fff; text-align: center; font: 600 16px/1.3 var(--font); color: var(--ink-3); opacity: 0; }
+.il-bit b { display: block; font: 800 clamp(34px, 4vw, 54px)/1.05 var(--font); letter-spacing: -0.045em; color: #ff5200; }
+.intro-skip { z-index: 60; right: 20px; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); min-width: 72px; min-height: 44px; border-radius: 99px; font: 700 14px/1 var(--font); color: var(--ink-1); background: rgba(255, 255, 255, 0.82); }
+
+/* the handset's body, only while it is in the air */
+.launch-slice, .launch-front, .launch-back, .launch-gleam, .launch-cover { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; }
+.launch-slice { background: currentColor; box-shadow: 0 0 0 9.9px currentColor; }
+.launch-front { background: #000; transform: translateZ(-0.05px); box-shadow: 0 0 0 2px #2a2d35, 0 0 0 10px #15171c; }
+.launch-back { inset: -10px; border-radius: 60px; background: #ff5200; display: grid; place-items: center; }
+.launch-back svg { width: 38%; }
+.launch-side {
+  position: absolute; top: 6%; height: 88%; left: calc(100% + 10px); width: 23px; transform-origin: 0 50%; transform: rotateY(90deg); pointer-events: none;
+  background: linear-gradient(#dfe2e5, #dfe2e5) 50% 27% / 9px 13% no-repeat, linear-gradient(90deg, #25262a, #a3a7ae 8%, #d9dbdd 13%, #555962 20%, #343944 50%, #626671 82%, #b9babf 93%, #282b33);
+}
+.launch-gleam { overflow: hidden; transform: translateZ(0.5px); }
+.launch-gleam i { position: absolute; inset: -25% -40%; background: linear-gradient(108deg, transparent 32%, rgba(255, 255, 255, 0.16) 42%, rgba(255, 255, 255, 0.42) 49%, transparent 62%); }
+.launch-cover { inset: -4% -6%; z-index: 95; border-radius: 0; background: #ff5200; display: grid; place-items: center; }
+.launch-cover svg { width: 34%; }
+
+@media (max-width: 460px) {
+  .launching .phone, .launching .phone .screen-root { border-radius: var(--fly, 0) !important; }
+  .il-logo b { font-size: 66px; padding-left: 14px; }
+  .il-ring { width: 270px; height: 74px; top: calc(50% + 28px); }
 }

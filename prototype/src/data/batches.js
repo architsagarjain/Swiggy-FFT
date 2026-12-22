@@ -91,7 +91,7 @@ export function seedBatches(nowMins) {
       id: makeBatchId(9045),
       vertical: 'food',
       sourceId: 'mixed-surplus',
-      sourceName: 'Night / Surplus drop',
+      sourceName: 'Night drop',
       dropPointId: 'dp-cyberpark',
       dropPointName: 'Cyberpark Gate',
       cap: 4000,

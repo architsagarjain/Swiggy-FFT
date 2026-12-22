@@ -48,9 +48,7 @@ export const IcSpark = (p) => (
 export const IcTag = (p) => (
   <S {...p}><path d="M4 11V5a1 1 0 0 1 1-1h6l9 9-7 7-9-9Z" /><circle cx="8" cy="8" r="1.4" /></S>
 );
-export const IcCalendar = (p) => (
-  <S {...p}><rect x="3.5" y="5.5" width="17" height="15" rx="2.5" /><path d="M3.5 10h17M8 3.5v4M16 3.5v4" /></S>
-);
+
 export const IcLeaf = (p) => (
   <S {...p}><path d="M20 4C9 4 4 9 4 15c0 2.5 1.5 5 1.5 5S9 12 20 9c0 0-1 7-8 9" /></S>
 );
@@ -102,9 +100,7 @@ export const IcFlame = (p) => (
 export const IcGift = (p) => (
   <S {...p}><rect x="3.5" y="9" width="17" height="11" rx="2" /><path d="M3.5 13h17M12 9v11" /><path d="M12 9S10.5 4 8 4a2 2 0 0 0 0 5h4ZM12 9s1.5-5 4-5a2 2 0 0 1 0 5h-4Z" /></S>
 );
-export const IcSwap = (p) => (
-  <S {...p}><path d="M4 8h13l-3-3M20 16H7l3 3" /></S>
-);
+
 export const IcCoffee = (p) => (
   <S {...p}><path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9Z" /><path d="M16 10.5h1.8a2.6 2.6 0 0 1 0 5.2H16" /><path d="M7 5.5v-2M10.5 5.5v-2M14 5.5v-2" /></S>
 );

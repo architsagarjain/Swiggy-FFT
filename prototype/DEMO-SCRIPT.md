@@ -1,25 +1,25 @@
 # Recording the two-minute video
 
-Follows the team’s storyboard. Reloading resets everything, so practise as often as you like.
+**Video mode does the tapping for you.** Open the site and press **▶ Video mode**, or open [`?video`](https://architsagarjain.github.io/Swiggy-FFT/docs/?video). It plays the table below to the second, then returns to the app. Any key or tap stops it. Start your screen recorder first, then reload the `?video` page.
 
-**Before you record**
-
-- For live search, run `npm run live` on the recording laptop and sign in first (steps in the README). If that isn’t working, use the public link. Its label says SIMULATED, so it stays honest.
-- Hide notifications, names, addresses and phone numbers.
-
-| Time | Do this | Say this |
+| Time | On screen | Say this |
 | --- | --- | --- |
-| 0:00 | Open the link and let the intro play | “Small food money never becomes a meal. Mahina changes that.” |
-| 0:10 | Turn on **Mahina**, then **Verify and start** | “One Potli. Four ways to get it.” |
-| 0:20 | **Near you**, then tap Bakery | “Riya is new here. These are real places near her.” |
-| 0:38 | **Home → Settle → Send Aman a Potli** | “Aman paid last week. She doesn’t send money. She sends dinner.” |
-| 0:55 | **Home → Save**, then **Drop in ₹25** | “Mid-month is tight. But she has been saving ₹25 at a time.” |
-| 1:10 | **Home → Buy**, pause, then **Get it for ₹99** | “She knows it’s safe. She doesn’t know what it is.” |
-| 1:22 | **Demo: skip to pickup time**, scan, then **Tap to untie** | Say nothing for two seconds. Then: “Made today, by a shop she’s never tried.” |
-| 1:35 | **Done → Send → Ask home**, open Ma’s phone, send, go back | “And on a bad day, one comes from home.” |
-| 1:46 | **Go and get it**, open it, then **Order again** | “She loved it. So she orders again, at full price.” |
-| 1:55 | **Account → Behind the scenes**, tap all three tabs | “Small money. Full month.” |
+| 0:00 | Swiggy home. **Student Mode** turns on | “Small food money never becomes a meal. Student Mode changes that.” |
+| 0:10 | Home with Buy, Save, Send and Split | “One Potli. Three ways to get it. And a split that settles itself.” |
+| 0:20 | Near you, search for rolls | “Riya is new here. Students who know the city rate these places.” |
+| 0:32 | Split: you owe Aman ₹100 | “Aman paid for dinner last week. She owes him ₹100.” |
+| 0:40 | **Adjust in next order**. ₹200 and ₹0, then “You and Aman are square.” | “She doesn’t chase, and he doesn’t ask. The next order settles it.” |
+| 0:54 | ₹1,500 for 15 days is ₹100 a day | “By mid-month, money is tight.” |
+| 1:02 | The fourth ₹25 goes in, and the Potli is booked | “But she has saved ₹25 on four orders. That’s one Potli.” |
+| 1:12 | Potli card with diet, allergens and times | “She knows it’s safe. She doesn’t know what it is.” |
+| 1:20 | Scan, open, the food appears. Tag: “From you” | Say nothing for two seconds. Then: “Made today, by a shop she’s never tried.” |
+| 1:34 | A new Potli. Tag: “From Ma. Eat well.” | “On a bad day, one comes from home.” |
+| 1:44 | Order again from that shop, at full price | “She liked it, so she orders again. That’s the order Swiggy really wants.” |
+| 1:51 | Outlet, rider and Swiggy screens | “Outlets sell a little extra. Riders make one trip. Swiggy gains a habit.” |
+| 1:58 | The Potli, and “Small money. Full month.” | “Small money. Full month.” |
 
-Only say “real places” if the label says LIVE or SAVED SWIGGY DATA. On the public link, say “places near her”.
+**Before you record:** hide notifications, names, addresses and phone numbers.
 
-**To name a real outlet at the opening:** in live or saved results, open that outlet and press **Demo: show as the Potli’s maker**. “Order again” then opens its real menu. The food in the Potli is still our drawing, so use an outlet that sells bakery items, and ask them first.
+**To use a live search at 0:20:** record that clip separately with `npm run live` on a laptop (steps in the README). Its label turns to LIVE. If it isn’t working by 9:55 pm, skip it and keep the simulated clip.
+
+**To tap through it yourself:** use **Start Tour**. Skip does the step for you.

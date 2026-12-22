@@ -1,0 +1,12 @@
+{
+  "modeName": "Student Mode",
+  "productName": "Potli",
+  "potli": { "price": 99, "gst": 4.95, "checkout": 103.95, "menuValueMin": 200, "outletReceives": 74, "label": "MODEL" },
+  "night": { "runCost": 400, "riders": 2, "leftPerPotliBeforeDelivery": 17.8, "paysForItself": 23, "nearNormalMargin": 40, "listBy": "20:00", "match": "20:15", "collect": "20:30", "gate": "21:30", "missedAfter": "22:15", "label": "MODEL" },
+  "nightlyResult": { "10": -222, "20": -44, "23": 9, "30": 134, "40": 312 },
+  "save": { "step": 25, "times": 4, "total": 100, "coversPrice": 99, "gstLeftToPay": 3.95 },
+  "split": { "firstOrder": 400, "people": 4, "paidBy": "Aman", "riyaOwes": 100, "options": ["Pay by UPI", "Adjust in next order"], "nextOrder": { "total": 400, "Riya": 200, "Aman": 0, "Zoya": 100, "Kabir": 100 } },
+  "budget": { "left": 1500, "days": 15, "perDay": 100 },
+  "tags": { "buy": "From your neighbourhood", "save": "From you", "send": "From Ma. Eat well." },
+  "pilotTargets": { "potlisPerNightByWeek8": 40, "extraOrders": 0.8, "buyersReturn": 0.4, "label": "TARGET" }
+}

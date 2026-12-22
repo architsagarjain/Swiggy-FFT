@@ -13,7 +13,7 @@ import {
 
 /**
  * My Account — modeled directly on IMG_4563.PNG, IMG_4564.PNG, IMG_4565.PNG.
- * "Student Rewards" is the second way into student mode, after the Mahina switch.
+ * "Student Rewards" is the second way into student mode, after the Student Mode switch.
  */
 export default function Account() {
   const { state, dispatch } = useStore();

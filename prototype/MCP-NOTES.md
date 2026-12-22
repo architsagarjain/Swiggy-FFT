@@ -104,11 +104,6 @@ each one would return.
 piece that turns "wait a bit and save money" into a decision a user can see the
 reasoning for.
 
-### Ahead
-
-`ahead.get_week`, `ahead.plan_week` — read and write a week of pre-booked
-meals mapped onto scheduled Batch drops.
-
 ### Below-retail supply
 
 `surplus.list_bulk_unlocks`, `surplus.list_flash`,

@@ -1,33 +1,32 @@
 import React, { useState } from 'react';
 import { useStore } from '../../store/store.jsx';
-import { tonightsBag, unopened } from '../../store/adda.js';
+import { soldOut, tonightsBag, unopened } from '../../store/adda.js';
 import TopVerticalHeader from '../../shell/TopVerticalHeader.jsx';
-import { ALLERGENS, DEMO_EMAIL, DIETS, FOODS, GULLAK_FULL, HOME_STATES, PEOPLE, POTLI_PRICE } from '../../data/adda.js';
+import { ALLERGENS, DEMO_EMAIL, DIETS, FOODS, HOME_STATES, PEOPLE, POTLI, SAVE, rs } from '../../data/adda.js';
 import { CAMPUS, HOSTELS, DROP_POINTS, hostelById } from '../../data/campus.js';
 import { suits } from '../../lib/adda.js';
-import { IcSearch, IcChevron, IcShield, IcBag, IcWallet, IcSwap, IcGift } from '../../components/Icons.jsx';
+import { IcSearch, IcChevron, IcShield, IcBag, IcWallet, IcGift } from '../../components/Icons.jsx';
 import { AddControl } from '../../components/UI.jsx';
 import DishArt from '../../components/DishArt.jsx';
 import Loader from '../../components/Loader.jsx';
 import Potli from '../../components/Potli.jsx';
-import { Page, Concept } from './shared.jsx';
+import { Avatar, Page } from './shared.jsx';
 import { DIET_LABEL } from './Potli.jsx';
 
 const AGAIN = ['d-s1', 'd-t4', 'd-th3', 'd-c1', 'd-w5'];
 
-/* ---------------- Student home: one Potli, four ways to get it ---------------- */
-export default function MahinaHome() {
+/* ---------------- Student home: one Potli, three ways to get it, and the split ---------------- */
+export default function StudentHome() {
   const { state, dispatch } = useStore();
   const { adda } = state;
   const { prefs } = adda;
   const go = (screen, params) => dispatch({ type: 'NAV', screen, params });
   const waiting = unopened(adda);
-  const debt = adda.gang.ledger.find((d) => d.from === 'you');
+  const { debt } = adda;
   const ways = [
-    ['buy', 'Buy', tonightsBag(adda) ? `₹${POTLI_PRICE}, made today` : 'Nothing suits you tonight', IcBag],
-    ['save', 'Save', adda.gullak ? `₹${adda.gullak} of ₹${GULLAK_FULL} in` : '₹25 at a time', IcWallet],
-    ['settle', 'Settle', debt ? `You owe ${PEOPLE[debt.to].name} ₹${debt.amt}` : 'You’re all even', IcSwap],
-    ['send', 'Send', 'Or ask home for one', IcGift],
+    ['buy', 'Buy', tonightsBag(adda) ? `${rs(POTLI.price)}, tonight` : soldOut(adda) ? 'All gone tonight' : 'None suits you tonight', IcBag],
+    ['save', 'Save', adda.saved ? `${rs(adda.saved)} of ${rs(SAVE.total)}` : `${rs(SAVE.step)} at a time`, IcWallet],
+    ['send', 'Send', 'From home', IcGift],
   ];
   const again = AGAIN.map((id) => FOODS.find((f) => f.id === id)).filter((f) => suits(f, prefs));
   const inCart = (id) => state.cart?.items.find((i) => i.id === id)?.qty;
@@ -35,7 +34,7 @@ export default function MahinaHome() {
   return (
     <div style={{ position: 'absolute', inset: 0, background: 'var(--salt)' }}>
       <div className="body has-nav">
-        <TopVerticalHeader theme="mahina" active="food">
+        <TopVerticalHeader theme="student" active="food">
           <div style={{ padding: '10px 14px 12px', background: '#fff' }}>
             <button className="searchbar" data-wt="home-search" style={{ width: '100%', height: 46, borderRadius: 12, border: '1.5px solid var(--line)', background: '#fff' }} onClick={() => go('nearby')}>
               <IcSearch size={17} stroke="var(--ink-4)" />
@@ -55,8 +54,8 @@ export default function MahinaHome() {
 
           <section className="four" data-wt="home-four">
             <div className="four-top">
-              <h1>One Potli.<br />Four ways to get it.</h1>
-              <Potli size={100} />
+              <h1>One Potli. Three ways to get it.</h1>
+              <Potli size={92} />
             </div>
             <div className="four-grid">
               {ways.map(([screen, label, line, Icon]) => (
@@ -65,6 +64,11 @@ export default function MahinaHome() {
                 </button>
               ))}
             </div>
+            <button className="split-card" data-wt="way-split" onClick={() => go('split')}>
+              <Avatar who="aman" size={44} />
+              <span className="grow"><b>Split</b><span>{debt ? `You owe ${PEOPLE[debt.to].name} ${rs(debt.amt)}` : 'You and Aman are square'}</span></span>
+              <IcChevron size={20} stroke="var(--brand)" />
+            </button>
           </section>
 
           {again.length > 0 && (
@@ -94,7 +98,6 @@ export default function MahinaHome() {
           <button className="textbtn" data-wt="home-prefs" onClick={() => go('addaPrefs')}>
             {DIET_LABEL[prefs.diet]}{prefs.allergies.length ? `, no ${prefs.allergies.join(', ').toLowerCase()}` : ''}. <u>Change preferences</u>
           </button>
-          <Concept />
         </div>
         <div style={{ height: count ? 84 : 12 }} />
       </div>
@@ -135,7 +138,7 @@ export function AddaPrefs() {
   }
   return (
     <Page
-      title={first ? 'Set up Mahina' : 'Preferences'}
+      title={first ? 'Set up Student Mode' : 'Preferences'}
       nav={false}
       foot={<button className="btn block lg" data-wt="prefs-save" onClick={first ? start : save}>{first ? 'Verify and start' : 'Save'}</button>}
     >
@@ -170,7 +173,6 @@ export function AddaPrefs() {
           </select>
         </div>
       )}
-      <Concept />
     </Page>
   );
 }

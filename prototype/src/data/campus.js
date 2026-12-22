@@ -78,7 +78,7 @@ export const CAMPUS_DEMAND = {
 export const SCHEDULED_DROPS = [
   { id: 'sd-lunch', vertical: 'food', label: 'Lunch drop', time: 13 * 60 + 15, timeLabel: '1:15 PM', zone: 'All hostels' },
   { id: 'sd-dinner', vertical: 'food', label: 'Dinner drop', time: 20 * 60 + 30, timeLabel: '8:30 PM', zone: 'All hostels' },
-  { id: 'sd-night', vertical: 'food', label: 'Night / Surplus drop', time: 22 * 60 + 45, timeLabel: '10:45 PM', zone: 'All hostels', surplus: true },
+  { id: 'sd-night', vertical: 'food', label: 'Night drop', time: 22 * 60 + 45, timeLabel: '10:45 PM', zone: 'All hostels', surplus: true },
   { id: 'sd-im-eve', vertical: 'instamart', label: 'Instamart evening', time: 18 * 60, timeLabel: '6:00 PM', zone: 'All hostels' },
   { id: 'sd-im-night', vertical: 'instamart', label: 'Instamart night', time: 22 * 60, timeLabel: '10:00 PM', zone: 'All hostels' },
 ];

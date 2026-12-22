@@ -1,5 +1,7 @@
-// Sample data for Mahina (student mode). Outlets, dishes, ratings, allergens and
-// money figures are all made up for the prototype.
+// Sample data for Student Mode. Outlets, dishes, ratings and allergens are made up.
+// The team's numbers come from config.json, and are estimates unless marked there.
+import config from './config.json' with { type: 'json' };
+
 
 /** A made-up address on the college's domain. */
 export const DEMO_EMAIL = 'riya.demo@mastersunion.org';
@@ -19,7 +21,8 @@ export const HOME_STATES = [
 ];
 export const LOCAL_STATE = 'Haryana';
 
-export const POTLI_PRICE = 99;
+export const { potli: POTLI, night: NIGHT, nightlyResult: NIGHTLY, save: SAVE, split: SPLIT, budget: BUDGET, tags: TAGS } = config;
+export const rs = (n) => `₹${Number.isInteger(n) ? n.toLocaleString('en-IN') : n.toFixed(2)}`;
 
 const d = (name, price, art) => ({ name, price, art });
 
@@ -27,27 +30,28 @@ const d = (name, price, art) => ({ name, price, art });
 export const BAGS = [
   {
     id: 'pt-bake', outletId: 'r-bakehouse', outlet: 'Cyber Bake House', rating: 4.6, diet: 'veg', left: 4,
-    clue: 'Flaky, golden, and better with chai.', allergens: ['Gluten', 'Dairy'],
-    dishes: [d('2 Veg Puffs', 70, 'puff'), d('Banana Bread', 80, 'bread'), d('Nankhatai', 60, 'cookie')],
+    // The food in the Potli photo, so what opens matches the name and the allergens.
+    photo: true, km: 1.2, clue: 'Flaky, golden, and a little festive.', allergens: ['Gluten', 'Dairy', 'Nuts'],
+    dishes: [d('Veg Puff', 45, 'puff'), d('Almond Cake', 70, 'bread'), d('Motichoor Laddoo', 45, 'cookie'), d('Milk Barfi', 50, 'cookie')],
   },
   {
     id: 'pt-chai', outletId: 'r-chaipoint', outlet: 'Midnight Chai Co.', rating: 4.4, diet: 'veg', left: 4,
-    clue: 'Soft, buttery, and made for sharing.', allergens: ['Gluten', 'Dairy'],
+    km: 0.8, clue: 'Soft, buttery, and made for sharing.', allergens: ['Gluten', 'Dairy'],
     dishes: [d('2 Bun Maska', 80, 'bun'), d('Khari', 50, 'khari'), d('Jeera Biscuits', 70, 'cookie')],
   },
   {
     id: 'pt-egg', outletId: 'r-bakehouse', outlet: 'Cyber Bake House', rating: 4.6, diet: 'nonveg', left: 4,
-    clue: 'Spicy inside, crisp outside, sweet at the end.', allergens: ['Gluten', 'Dairy', 'Egg'],
+    km: 1.2, clue: 'Spicy inside, crisp outside, sweet at the end.', allergens: ['Gluten', 'Dairy', 'Egg'],
     dishes: [d('2 Chicken Puffs', 110, 'puff'), d('Garlic Bun', 45, 'bun'), d('Tea Cake', 60, 'bread')],
   },
   {
     id: 'pt-jain', outletId: 'r-thalighar', outlet: 'Thali Ghar', rating: 4.4, diet: 'jain', left: 3,
-    clue: 'Crumbly, nutty, and gone in ten minutes.', allergens: ['Gluten', 'Dairy', 'Nuts'],
+    km: 1.6, clue: 'Crumbly, nutty, and gone in ten minutes.', allergens: ['Gluten', 'Dairy', 'Nuts'],
     dishes: [d('Khari', 60, 'khari'), d('Badam Biscuits', 90, 'cookie'), d('Methi Mathri', 60, 'mathri')],
   },
   {
     id: 'pt-south', outletId: 'r-southbowl', outlet: 'South Bowl Tiffins', rating: 4.5, diet: 'veg', left: 3,
-    clue: 'Very crunchy, and from the south.', allergens: [],
+    km: 1.9, clue: 'Very crunchy, and from the south.', allergens: [],
     dishes: [d('Murukku', 70, 'murukku'), d('Banana Chips', 70, 'chips'), d('Til Chikki', 60, 'chikki')],
   },
 ];
@@ -57,7 +61,7 @@ const f = (id, name, price, rid, outlet, art, diet, allergens = []) => ({
   id, name, price, rid, outlet, art, diet, allergens, veg: diet !== 'nonveg',
 });
 
-/** Dishes already on the app's menus, with the tags Mahina filters on. */
+/** Dishes already on the app's menus, with the tags Student Mode filters on. */
 export const FOODS = [
   f('d-th2', 'Mini Thali', 99, 'r-thalighar', 'Thali Ghar', 'thali', 'veg', ['Gluten', 'Dairy']),
   f('d-s1', 'Masala Dosa', 89, 'r-southbowl', 'South Bowl Tiffins', 'dosa', 'veg'),
@@ -77,43 +81,16 @@ export const FOODS = [
 ];
 export const foodById = (id) => FOODS.find((x) => x.id === id);
 
-// ---------------- Gang ----------------
-export const GANG_CODE = '4K7P';
+// ---------------- People ----------------
+/** All fictional. */
 export const PEOPLE = {
-  you: { name: 'You', hue: 24 },
-  aman: { name: 'Aman', hue: 210, prefs: { diet: 'nonveg', allergies: [] } },
-  zoya: { name: 'Zoya', hue: 275, prefs: { diet: 'veg', allergies: ['Nuts'] } },
-  kabir: { name: 'Kabir', hue: 340, prefs: { diet: 'veg', allergies: [] } },
+  you: { name: 'Riya', hue: 24 },
+  aman: { name: 'Aman', hue: 210 },
+  zoya: { name: 'Zoya', hue: 275 },
+  kabir: { name: 'Kabir', hue: 340 },
 };
-export const GANG_OUTLET = { id: 'r-wokbox', name: 'Wok & Box' };
-export const GANG_MENU = [
-  { id: 'd-w5', name: 'Veg Momos (8 pcs)', price: 99, art: 'momos', diet: 'veg' },
-  { id: 'd-w1', name: 'Hakka Noodles', price: 139, art: 'noodles', diet: 'veg' },
-  { id: 'd-w4', name: 'Chilli Paneer (Dry)', price: 169, art: 'curry', diet: 'veg' },
-  { id: 'd-w6', name: 'Chicken Momos (8 pcs)', price: 129, art: 'momos', diet: 'nonveg' },
-  { id: 'd-w3', name: 'Chicken Schezwan Noodles', price: 179, art: 'noodles', diet: 'nonveg' },
-];
-/** What the simulated friends do, in seconds after the Gang starts. */
-export const GANG_SCRIPT = [
-  { at: 2, join: 'kabir' },
-  { at: 4, join: 'aman' },
-  { at: 5, add: ['kabir', 'd-w5'] },
-  { at: 6, join: 'zoya' },
-  { at: 7, add: ['aman', 'd-w3'] },
-  { at: 9, add: ['zoya', 'd-w1'] },
-];
-/** Left over from earlier orders. Aman's share tonight is ₹184, so it cancels out. */
-export const GANG_DUES = [
-  { from: 'you', to: 'aman', amt: 100, why: 'Aman paid for momos last week' },
-  { from: 'kabir', to: 'aman', amt: 184 },
-  { from: 'zoya', to: 'you', amt: 60 },
-];
-
-// ---------------- Save ----------------
-/** The Gullak is a Potli booked in advance, ₹25 at a time, and refundable until it is full. */
-export const GULLAK_STEP = 25;
-export const GULLAK_FULL = 100;
-export const GULLAK_START_DAY = 5;
+/** What Riya owes, from the group order Aman paid for. */
+export const DEBT = { from: 'you', to: 'aman', amt: SPLIT.riyaOwes };
 
 // ---------------- Local Picks ----------------
 const p = (id, name, place, art, diet, allergens, local, all, locals, by, tip, foodId) => ({
@@ -148,8 +125,3 @@ export const ROUTE = [
   { name: 'South Bowl Tiffins', bags: 6 },
 ];
 export const OTHER_BAG_CODES = ['P-2093', 'P-3310', 'P-4418', 'P-5526'];
-export const PAST_NIGHTS = [
-  { day: 'Mon', bags: 17 }, { day: 'Tue', bags: 19 }, { day: 'Wed', bags: 18 },
-  { day: 'Thu', bags: 23 }, { day: 'Fri', bags: 27 }, { day: 'Sat', bags: 25 },
-];
-export const REPEAT = { buyers: 64, again: 27 };

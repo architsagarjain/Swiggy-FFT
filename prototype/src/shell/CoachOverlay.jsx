@@ -25,7 +25,7 @@ function getActiveScreenName() {
   return all.length ? all[all.length - 1].getAttribute('data-screen') : null;
 }
 
-function findElement(selector, expectedScreen) {
+export function findElement(selector, expectedScreen) {
   const root = getScreenRoot();
   if (!root || !selector) return null;
   const scope = getActiveScreenEl(expectedScreen);
@@ -85,7 +85,7 @@ function animateScrollProp(container, prop, dest, dur = 340) {
   });
 }
 
-async function smoothScrollIntoView(el) {
+export async function smoothScrollIntoView(el) {
   // 1. Scroll horizontal shelf (.hscroll) smoothly if element is offscreen left/right
   const hParent = getHorizontalScrollParent(el);
   if (hParent) {
@@ -185,6 +185,19 @@ export default function CoachOverlay({ mode, onModeChange, stageRef, phoneRef })
       }
     }, 80);
   }, [steps.length, onModeChange]);
+
+  /** Skip does the step for you, so the next screen is never empty. */
+  const skipStep = useCallback(async () => {
+    const at = stepIdxRef.current;
+    const s = steps[at];
+    if (s.infoOnly) { advanceStep(); return; }
+    for (let n = 0; n < 40 && stepIdxRef.current === at; n++) {
+      const el = findElement(s.target, s.screen);
+      if (el && !el.disabled) { el.click(); return; }
+      await new Promise((r) => setTimeout(r, 70));
+    }
+    if (stepIdxRef.current === at) advanceStep();
+  }, [advanceStep, steps]);
 
   // Run optional non-navigating step hook (e.g., simulate peer joins on Tracking)
   useEffect(() => {
@@ -435,11 +448,12 @@ export default function CoachOverlay({ mode, onModeChange, stageRef, phoneRef })
           </p>
           <div className="coach-chapters">
             {CHAPTERS.map((c, i) => <button key={c} onClick={() => startTour(i)}>{c}</button>)}
+            <button className="video" data-wt="video-mode" title="Plays the two-minute video by itself. Press any key to stop." onClick={() => onModeChange('video')}>▶ Video mode</button>
           </div>
         </div>
 
         <div className="stage-features-text">
-          {['Buy', 'Save', 'Settle', 'Send'].map((f, i) => <React.Fragment key={f}>{i > 0 && <span className="stage-feat-dot">·</span>}{f}</React.Fragment>)}
+          {['Buy', 'Save', 'Send', 'Split'].map((f, i) => <React.Fragment key={f}>{i > 0 && <span className="stage-feat-dot">·</span>}{f}</React.Fragment>)}
         </div>
       </>
     );
@@ -513,7 +527,7 @@ export default function CoachOverlay({ mode, onModeChange, stageRef, phoneRef })
           >
             Prev
           </button>
-          <button className="coach-hud-btn" onClick={advanceStep} title="Next step">
+          <button className="coach-hud-btn" onClick={skipStep} title="Do this step for me">
             Skip
           </button>
           <button className="coach-hud-btn" onClick={() => startTour(0)} title="Restart tour">

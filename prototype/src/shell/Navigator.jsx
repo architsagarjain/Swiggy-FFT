@@ -9,20 +9,18 @@ import { DineoutHome, Venue } from '../screens/Dineout.jsx';
 import Scenes from '../screens/Scenes.jsx';
 import Cart from '../screens/Cart.jsx';
 import { BatchDetail } from '../screens/Batch.jsx';
-import Plan from '../screens/Plan.jsx';
 import Surplus from '../screens/Surplus.jsx';
 import { SpacesList, SpaceDetail, SpaceCheckout } from '../screens/Spaces.jsx';
 import { Payment, UpiPin, Processing, Success } from '../screens/Checkout.jsx';
 import Tracking from '../screens/Tracking.jsx';
 import { Orders, OrderDetail } from '../screens/Orders.jsx';
 import Account from '../screens/Account.jsx';
-import MahinaHome, { AddaPrefs } from '../screens/adda/Home.jsx';
+import StudentHome, { AddaPrefs } from '../screens/adda/Home.jsx';
 import { Buy, PotliPass, PotliScan, PotliReveal } from '../screens/adda/Potli.jsx';
 import Save from '../screens/adda/Save.jsx';
-import Settle from '../screens/adda/Settle.jsx';
+import Split, { NextOrder } from '../screens/adda/Split.jsx';
 import Send, { Parent } from '../screens/adda/Send.jsx';
 import Nearby, { Outlet } from '../screens/adda/Nearby.jsx';
-import Gang, { GangJoin } from '../screens/adda/Gang.jsx';
 import Picks from '../screens/adda/Picks.jsx';
 import Backstage from '../screens/adda/Backstage.jsx';
 
@@ -40,7 +38,6 @@ const REGISTRY = {
   scenes: Scenes,
 
   batchDetail: BatchDetail,
-  plan: Plan,
   surplus: Surplus,
   spaces: SpacesList,
   spaceDetail: SpaceDetail,
@@ -56,11 +53,12 @@ const REGISTRY = {
   orderDetail: OrderDetail,
   account: Account,
 
-  adda: MahinaHome,
+  adda: StudentHome,
   addaPrefs: AddaPrefs,
   buy: Buy,
   save: Save,
-  settle: Settle,
+  split: Split,
+  nextOrder: NextOrder,
   send: Send,
   parent: Parent,
   potliPass: PotliPass,
@@ -68,8 +66,6 @@ const REGISTRY = {
   potliReveal: PotliReveal,
   nearby: Nearby,
   outlet: Outlet,
-  gang: Gang,
-  gangJoin: GangJoin,
   picks: Picks,
   backstage: Backstage,
 };
@@ -77,7 +73,7 @@ const REGISTRY = {
 /** Screens that slide up like a modal rather than pushing from the right. */
 const MODAL = new Set(['payment', 'upiPin', 'cart', 'spaceCheckout']);
 /** Screens that cross-fade (tab switches and full-bleed moments). */
-const FADE = new Set(['processing', 'success', 'food', 'instamart', 'dineout', 'scenes', 'orders', 'account', 'adda', 'plan', 'nearby', 'potliReveal', 'parent']);
+const FADE = new Set(['processing', 'success', 'food', 'instamart', 'dineout', 'scenes', 'orders', 'account', 'adda', 'nearby', 'potliReveal', 'parent']);
 
 export default function Navigator() {
   const { state } = useStore();

@@ -9,7 +9,7 @@
     "build": "vite build",
     "live": "node scripts/live.mjs",
     "preview": "vite preview --host --port 5180",
-    "test": "node --test scripts/adda.test.mjs scripts/calendar.test.mjs"
+    "test": "node --test scripts/adda.test.mjs"
   },
   "dependencies": {
     "@fontsource-variable/figtree": "^5.3.1",

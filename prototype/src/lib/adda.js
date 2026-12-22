@@ -1,5 +1,5 @@
 // ============================================================
-// Mahina rules: pure functions, no React. Tested in adda.test.mjs
+// Student Mode rules: pure functions, no React. Tested in adda.test.mjs
 // ============================================================
 
 /** Is this food OK for these preferences? `diet` on food: 'jain' suits everyone. */
@@ -21,56 +21,25 @@ export function matchBag(bags, prefs, had = []) {
 /** Money left over the days it has to last, in whole rupees. */
 export const perDay = (amount, days) => (days > 0 ? Math.floor(amount / days) : 0);
 
-/** A Potli settles its own price; a leftover rupee is rounding, not a debt. */
-export function settleByPotli(ledger, from, to, price) {
-  return addDebt(ledger, to, from, price).filter((d) => !([from, to].includes(d.from) && [from, to].includes(d.to) && d.amt <= 1));
-}
-
-/** "From Ma. Eat well." reads as two lines on the tag. */
+/** A name tag reads better on two lines once it's long. */
 export function tagLines(tag) {
-  const cut = tag.search(/[.,!?] /);
-  return cut < 0 ? [tag] : [tag.slice(0, cut + 1), tag.slice(cut + 2)];
+  const stop = tag.search(/[.,!?] /);
+  if (stop >= 0) return [tag.slice(0, stop + 1), tag.slice(stop + 2)];
+  const last = tag.lastIndexOf(' ');
+  return tag.length > 14 && last > 0 ? [tag.slice(0, last), tag.slice(last + 1)] : [tag];
 }
 
-// ---------------- Gang ledger: [{ from, to, amt }], whole rupees ----------------
-
-/** Add a debt, netting it against anything owed the other way. */
-export function addDebt(ledger, from, to, amt) {
-  if (from === to || amt <= 0) return ledger;
-  const rest = ledger.filter((d) => !((d.from === from && d.to === to) || (d.from === to && d.to === from)));
-  const cur = ledger.reduce((n, d) => {
-    if (d.from === from && d.to === to) return n + d.amt;
-    if (d.from === to && d.to === from) return n - d.amt;
-    return n;
-  }, amt);
-  if (cur === 0) return rest;
-  return [...rest, cur > 0 ? { from, to, amt: cur } : { from: to, to: from, amt: -cur }];
-}
-
-/** One person pays the whole order; everyone else now owes them their share. */
-export function payOrder(ledger, payer, shares) {
-  return Object.entries(shares).reduce((l, [who, amt]) => addDebt(l, who, payer, amt), ledger);
-}
-
-/** Food per person plus delivery split to the rupee. */
-export function orderShares(items, members, fee) {
-  const base = Math.floor(fee / members.length);
-  const extra = fee - base * members.length;
-  return Object.fromEntries(
-    members.map((m, i) => [
-      m,
-      (items[m] || []).reduce((a, x) => a + x.price * x.qty, 0) + base + (i < extra ? 1 : 0),
-    ]),
-  );
-}
-
-export function netOwed(ledger, who) {
-  return ledger.reduce((n, d) => n + (d.from === who ? d.amt : 0) - (d.to === who ? d.amt : 0), 0);
-}
-
-/** Whoever owes the most overall pays next. */
-export function nextPayer(ledger, members) {
-  return members.reduce((best, m) => (netOwed(ledger, m) > netOwed(ledger, best) ? m : best), members[0]);
+/**
+ * Split: who pays what on the next group order once a debt is adjusted in it.
+ * No money moves between friends, and nobody's share drops below ₹0.
+ */
+export function adjustNextOrder(total, members, debt) {
+  const each = total / members.length;
+  const adj = debt ? Math.min(debt.amt, each) : 0;
+  return members.map((id) => {
+    const change = !debt ? 0 : id === debt.from ? adj : id === debt.to ? -adj : 0;
+    return { id, share: each, change, pays: each + change };
+  });
 }
 
 // ---------------- Broke Mode ----------------
@@ -102,13 +71,11 @@ export function brokePlan(amount, days, foods, treat) {
   return { perDay: daily, plan, spent, left: amount - spent };
 }
 
-// ---------------- Potli economics: the team's estimates, as in the deck ----------------
+// ---------------- Potli economics: the team's estimates, from config.json ----------------
 
-export const POTLI_TARGETS = { price: 99, breakEven: 23, normalMargin: 40 };
-
-export function potliStatus(bags, t = POTLI_TARGETS) {
-  if (bags >= t.normalMargin) return 'Matches Swiggy’s normal food margin';
-  if (bags > t.breakEven) return `Paid for. ${t.normalMargin - bags} more to match normal margin`;
-  if (bags === t.breakEven) return 'Pays for itself';
-  return `${t.breakEven - bags} more to pay for itself`;
+export function potliStatus(n, { paysForItself, nearNormalMargin }) {
+  if (n >= nearNormalMargin) return 'Near Swiggy’s normal margin';
+  if (n > paysForItself) return `Paid for. ${nearNormalMargin - n} more to reach near-normal margin`;
+  if (n === paysForItself) return 'Pays for itself';
+  return `${paysForItself - n} more to pay for itself`;
 }

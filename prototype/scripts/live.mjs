@@ -140,7 +140,7 @@ const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, HERE);
   try {
     if (url.pathname === '/live/login') { res.writeHead(302, { Location: await startLogin() }); return res.end(); }
-    if (url.pathname === '/callback') { await finishLogin(url.searchParams); res.writeHead(302, { Location: '/?mahina&near' }); return res.end(); }
+    if (url.pathname === '/callback') { await finishLogin(url.searchParams); res.writeHead(302, { Location: '/?student&near' }); return res.end(); }
   } catch (e) { return page(e.message); }
   const api = API[`${req.method} ${url.pathname}`];
   if (api) {

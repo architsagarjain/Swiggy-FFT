@@ -72,7 +72,7 @@ export function ImHome() {
                 <IcFlame size={18} />
               </div>
               <div className="grow">
-                <div className="t-h3">Flash Surplus · UPTO 50% OFF</div>
+                <div className="t-h3">Flash Deals · UPTO 50% OFF</div>
                 <div className="t-caps c5">
                   {state.flash.reduce((a, f) => a + f.left, 0)} sealed items · 36 to 48h shelf life
                 </div>

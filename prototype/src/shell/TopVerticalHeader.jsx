@@ -11,7 +11,7 @@ export default function TopVerticalHeader({ theme = 'food', active = 'food', chi
 
   const isDark = theme === 'food' || theme === 'dark';
   const bgStyle =
-    theme === 'mahina'
+    theme === 'student'
       ? 'var(--salt)'
       : theme === 'food'
       ? 'linear-gradient(180deg, #e04300 0%, #ff5200 100%)'
@@ -72,17 +72,6 @@ export default function TopVerticalHeader({ theme = 'food', active = 'food', chi
           </button>
 
           <button
-            data-wt="adda-switch"
-            role="switch"
-            aria-checked={state.adda.on}
-            aria-label="Student mode"
-            className={`adda-switch${state.adda.on ? ' on' : ''}${isDark ? '' : ' light'}`}
-            onClick={() => dispatch({ type: 'ADDA_TOGGLE' })}
-          >
-            Mahina<i />
-          </button>
-
-          <button
             data-wt="menu-btn"
             onClick={() => dispatch({ type: 'NAV', screen: 'account' })}
             aria-label="My Account"
@@ -99,6 +88,17 @@ export default function TopVerticalHeader({ theme = 'food', active = 'food', chi
             <IcMenu size={18} stroke="currentColor" sw={2} />
           </button>
         </div>
+
+        <button
+          data-wt="adda-switch"
+          role="switch"
+          aria-checked={state.adda.on}
+          aria-label="Student Mode"
+          className={`adda-switch${state.adda.on ? ' on' : ''}`}
+          onClick={() => dispatch({ type: 'ADDA_TOGGLE' })}
+        >
+          <span><b>Student Mode</b>{state.adda.on ? 'On' : 'Small money. Full month.'}</span><i />
+        </button>
 
         <div
           style={{

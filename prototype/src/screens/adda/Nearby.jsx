@@ -9,7 +9,7 @@ import { IcSearch, IcChevron, IcPin } from '../../components/Icons.jsx';
 import Loader from '../../components/Loader.jsx';
 import { Page } from './shared.jsx';
 
-const TRY = ['Bakery', 'Biryani', 'Momos', 'Coffee'];
+const TRY = ['Rolls', 'Bakery', 'Momos', 'Coffee'];
 
 /** Swiggy's required credit, shown only next to its real data. */
 const Powered = ({ source }) => source !== 'sample' && (
@@ -58,6 +58,7 @@ export default function Nearby() {
       {err && <Callout tone="amber" title="Live search didn’t work">{err}</Callout>}
       {!res.list ? <div className="center" style={{ padding: 48 }}><Loader label="Looking around Cyberpark" /></div> : (
         <div className="adda-card near-list" data-wt="near-list">
+          {res.source === 'sample' && res.list.length > 0 && <div className="t-bodys c3" style={{ paddingTop: 12 }}>Rated by students who know the city</div>}
           {!res.list.length && !err && <div className="t-body c3" style={{ padding: '14px 0' }}>Nothing found for “{q}”. Try another word.</div>}
           {res.list.map((o, i) => (
             <button key={o.id} className="near-row" data-wt={i === 0 ? 'near-first' : undefined} onClick={() => dispatch({ type: 'NAV', screen: 'outlet', params: { id: o.id, name: o.name, sample: res.source === 'sample' } })}>
@@ -76,7 +77,7 @@ export default function Nearby() {
       {res.source === 'live' && res.list?.length > 0 && <button className="btn soft block" data-wt="live-save" onClick={keep}>Demo: save these as a backup</button>}
       {note && <div className="t-bodys c3 ta-c" role="status">{note}</div>}
       <button className="adda-card set-line" style={{ display: 'flex' }} data-wt="near-picks" onClick={() => dispatch({ type: 'NAV', screen: 'picks' })}>
-        <IcPin size={22} stroke="var(--brand)" /><span className="grow t-h3">What locals say to eat</span><IcChevron size={17} stroke="var(--ink-5)" />
+        <IcPin size={22} stroke="var(--brand)" /><span className="grow t-h3">Dishes locals swear by</span><IcChevron size={17} stroke="var(--ink-5)" />
       </button>
     </Page>
   );
@@ -111,11 +112,11 @@ export function Outlet({ id, name, sample }) {
         {res?.menu.map((s, n) => (
           <div key={s.title + n} className="adda-card" data-wt={n === 0 ? 'outlet-menu' : undefined}>
             <div className="t-h2" style={{ marginBottom: 4 }}>{s.title}</div>
-            {s.items.map((x) => (
+            {s.items.map((x, k) => (
               <div key={x.id} className="row gap3 menu-row">
                 {(x.image || hasPhoto(x.id)) && <Photo src={x.image} seed={x.id} size={56} />}
                 <div className="grow"><div className="row gap2">{x.veg != null && <Veg veg={x.veg} size={12} />}<span className="t-h3">{x.name}</span></div><div className="t-bodys c3">{x.price != null ? `₹${x.price}` : 'Price at checkout'}{x.stock ? '' : ', sold out'}</div></div>
-                {!real && <AddControl small qty={qty(x.id)} onAdd={() => dispatch({ type: 'ADD_ITEM', vertical: 'food', sourceId: id, sourceName: name, item: { id: x.id, name: x.name, price: x.price, veg: x.veg } })} onRemove={() => dispatch({ type: 'REMOVE_ITEM', itemId: x.id })} />}
+                {!real && <AddControl small dataWt={n === 0 && k === 0 ? 'outlet-first-add' : undefined} qty={qty(x.id)} onAdd={() => dispatch({ type: 'ADD_ITEM', vertical: 'food', sourceId: id, sourceName: name, item: { id: x.id, name: x.name, price: x.price, veg: x.veg } })} onRemove={() => dispatch({ type: 'REMOVE_ITEM', itemId: x.id })} />}
               </div>
             ))}
           </div>
