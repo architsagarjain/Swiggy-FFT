@@ -881,9 +881,6 @@ export function RestaurantCard({ r, onClick, hasBatch }) {
               <BatchMark size={10} /> Batch available
             </span>
           )}
-          {r.closingBags && (
-            <span className="pill dark" style={{ fontSize: 10 }}>Closing Bags 9:30 PM</span>
-          )}
         </div>
       </button>
     </div>

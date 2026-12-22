@@ -1,5 +1,4 @@
 import { cartCount } from '../store/store.jsx';
-import { CLOSING_RESTAURANTS } from '../data/surplus.js';
 
 export function buildCoachSteps() {
   return [
@@ -785,7 +784,7 @@ export function buildCoachSteps() {
       isDone: ({ activeScreen }) => activeScreen === 'hub',
     },
 
-    // ================= ACT IV: BELOW RETAIL (BATCH RULES: NO ON BULK, YES ON FLASH & CLOSING BAGS) =================
+    // ================= ACT IV: BELOW RETAIL (BATCH RULES: NO ON BULK, YES ON FLASH) =================
     {
       id: 'hub-open-retail',
       act: 'Below Retail',
@@ -793,7 +792,7 @@ export function buildCoachSteps() {
       target: '[data-wt="hub-card-surplus"]',
       side: 'left',
       title: 'Click Below Retail for pools and surplus deals',
-      note: 'Compares three channels: Bulk Unlocks, Flash Surplus, and Closing Bags.',
+      note: 'Two ways to pay less than retail: Bulk Unlocks and Flash Surplus.',
       isDone: ({ activeScreen }) => activeScreen === 'surplus',
     },
     {
@@ -832,82 +831,14 @@ export function buildCoachSteps() {
       screen: 'cart',
       target: '[data-wt="appbar-back"]',
       side: 'left',
-      title: 'Click Back to compare Flash Surplus and Closing Bags',
-      note: 'Now see the two Below Retail channels where Batch IS valid.',
-      isDone: ({ activeScreen }) => activeScreen === 'surplus',
-    },
-    {
-      id: 'retail-bags-tab',
-      act: 'Below Retail',
-      screen: 'surplus',
-      target: '[data-wt="surplus-tab-bags"]',
-      side: 'right',
-      title: 'Click Closing Bags (Notice Batch valid)',
-      note: 'Restaurants clear remaining items before closing late at night at flat 50% off.',
-      isDone: ({ findEl }) => Boolean(findEl('[data-wt="closing-rest-r-bakehouse"]', 'surplus')),
-    },
-    {
-      id: 'retail-closing-rest',
-      act: 'Below Retail',
-      screen: 'surplus',
-      target: '[data-wt="closing-rest-r-bakehouse"]',
-      side: 'left',
-      title: 'Click Pilani Bake House',
-      note: 'Built for late-night student orders: flat 50% off available menu before close.',
-      isDone: ({ activeScreen }) => activeScreen === 'closingMenu',
-    },
-    {
-      id: 'closing-add-first',
-      act: 'Below Retail',
-      screen: 'closingMenu',
-      target: '[data-wt="closing-add-first"]',
-      side: 'right',
-      title: 'Click ADD on Chocolate Truffle Pastry (50% off)',
-      note: 'Adds half-price food straight into Food Cart.',
-      isDone: ({ state }) => Boolean(state.cart?.items.some((i) => i.id === CLOSING_RESTAURANTS[0].items[0].id)),
-    },
-    {
-      id: 'closing-open-cart',
-      act: 'Below Retail',
-      screen: 'closingMenu',
-      target: '[data-wt="cart-bar"]',
-      side: 'left',
-      title: 'Click View Cart',
-      note: 'Opens Food Cart for your 50% off Closing Bag.',
-      isDone: ({ activeScreen }) => activeScreen === 'cart',
-    },
-    {
-      id: 'closing-batch-valid-inspect',
-      act: 'Below Retail',
-      screen: 'cart',
-      target: '[data-wt="cart-batch-card"]',
-      side: 'left',
-      infoOnly: true,
-      title: 'Closing Bags works with Batch!',
-      note: 'Notice the Batch savings ladder right here and Save with Batch below. Closing Bags ship from the restaurant just like regular Food orders.',
-    },
-    {
-      id: 'closing-cart-back',
-      act: 'Below Retail',
-      screen: 'cart',
-      target: '[data-wt="appbar-back"]',
-      side: 'left',
-      title: 'Click Back to restaurant menu',
-      note: 'Skips redundant checkout and moves on to Flash Surplus.',
-      isDone: ({ activeScreen }) => activeScreen === 'closingMenu',
-    },
-    {
-      id: 'closing-menu-back',
-      act: 'Below Retail',
-      screen: 'closingMenu',
-      target: '[data-wt="appbar-back"]',
-      side: 'left',
-      title: 'Click Back to Below Retail',
-      note: 'Next check Flash Surplus on Instamart.',
+      title: 'Click Back to compare Flash Surplus',
+      note: 'Next, the Below Retail channel where Batch does work.',
       isDone: ({ activeScreen }) => activeScreen === 'surplus',
     },
     {
       id: 'retail-flash-tab',
+      // Bulk items can't be batched, so empty the cart before showing Flash Surplus.
+      onEnter: (dispatch) => dispatch({ type: 'CLEAR_CART' }),
       act: 'Below Retail',
       screen: 'surplus',
       target: '[data-wt="surplus-tab-flash"]',
@@ -943,8 +874,8 @@ export function buildCoachSteps() {
       target: '[data-wt="cart-batch-card"]',
       side: 'left',
       infoOnly: true,
-      title: 'Flash Surplus works with Batch, matching Closing Bags',
-      note: 'Summary: Batch works on Flash Surplus (same dark store) and Closing Bags (restaurant), and stays off only for direct Bulk Pools.',
+      title: 'Flash Surplus works with Batch',
+      note: 'Batch works here because every item leaves the same dark store. It stays off only for Bulk Pools.',
     },
     {
       id: 'flash-cart-back-surplus',

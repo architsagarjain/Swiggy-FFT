@@ -14,7 +14,7 @@ import Cart from '../screens/Cart.jsx';
 import StudentHub from '../screens/Hub.jsx';
 import { BatchHub, BatchDetail, BatchBrowse } from '../screens/Batch.jsx';
 import { AheadPlanner, AheadCheckout } from '../screens/Ahead.jsx';
-import Surplus, { ClosingMenu } from '../screens/Surplus.jsx';
+import Surplus from '../screens/Surplus.jsx';
 import { SpacesList, SpaceDetail, SpaceCheckout } from '../screens/Spaces.jsx';
 import { Checkout, Payment, UpiPin, Processing, Success } from '../screens/Checkout.jsx';
 import Tracking from '../screens/Tracking.jsx';
@@ -57,7 +57,6 @@ const REGISTRY = {
   ahead: AheadPlanner,
   aheadCheckout: AheadCheckout,
   surplus: Surplus,
-  closingMenu: ClosingMenu,
   spaces: SpacesList,
   spaceDetail: SpaceDetail,
   spaceCheckout: SpaceCheckout,

@@ -28,7 +28,7 @@ Standard urban food-delivery economics break down inside residential Indian univ
 | **Single-gate restriction** | Riders wait at the **Main Gate**; students walk 5–8 mins anyway, yet every individual student pays full solo delivery fees (**₹55**). | **Swiggy Batch** pools independent hostel orders across Food & Instamart onto a single rider run, stepping fees down from **₹55 → ₹25 → ₹19 → ₹12 → ₹9** with automatic **Batch Credits** refunds. |
 | **Small, price-sensitive tickets** | ₹120–₹180 late-night orders fail minimum cart checks or carry high per-order delivery overhead. | **Tag-Along** matches another checking-out student at the same restaurant within a **3-minute window** to clear delivery minimums together immediately. |
 | **Predictable class schedules** | Lectures create sharp 12 PM / 5 PM demand spikes while hostels hunger again at midnight. | **Swiggy Ahead** reads your recurring **Semester Timetable**, auto-detects free **Lunch, Snacks, Dinner & Midnight Cravings** windows, and locks weekly meals at **12% off + ₹0 delivery**. |
-| **Price & closing-hour waste** | Hostel essentials cost full MRP while nearby cafés and bakeries discard unsold food at closing time. | **Below Retail** unifies **Bulk Unlocks** (hostel pools on Instamart), **Flash Surplus** markdowns, and **Closing Bags** (**flat 50% off** in the final hour). |
+| **Price & closing-hour waste** | Hostel essentials cost full MRP while nearby cafés and bakeries discard unsold food at closing time. | **Below Retail** pairs **Bulk Unlocks** (hostel pools on Instamart) with **Flash Surplus** markdowns, and Adda's **Surprise Dabba** sells unsold restaurant food at **₹99**. |
 | **Crowded dorms vs. empty cafés** | Nearby cafés sit under-occupied between **3 PM and 7 PM** while students hunt for Wi-Fi and plug points. | **Swiggy Spaces** converts off-peak café seats into bookable study desks where **100% of the booking fee becomes redeemable café credit**. |
 
 ---
@@ -68,7 +68,7 @@ flowchart LR
     E --> F["Student Hub"]
     F --> G["Batch<br/>Pool & Save"]
     F --> H["Ahead<br/>Semester Planner"]
-    F --> I["Below Retail<br/>Bulk · Flash · Bags"]
+    F --> I["Below Retail<br/>Bulk · Flash"]
     F --> J["Spaces<br/>3–7 PM Café Desks"]
 ```
 
@@ -132,17 +132,16 @@ All screenshots below are captured directly from the live running React prototyp
 
 ---
 
-### 4. Below Retail — Bulk Unlocks, Flash Surplus & Closing Bags
+### 4. Below Retail — Bulk Unlocks & Flash Surplus
 
-Unified three-tab savings engine for hostels and evening campus runs:
+Two-tab savings engine for hostels:
 
 1. **Bulk Unlocks (Instamart Pools):** Students across a hostel pool into shared wholesale SKUs (laundry detergent, protein bars, energy drinks) to unlock wholesale unit rates once target orders are met.
 2. **Flash Surplus (Instamart Clearouts):** Live per-item clearance cards with per-product photography and real-time remaining stock counters.
-3. **Closing Bags (50% Off Before Kitchen Close):** Live restaurant countdown timers (`30 mins` – `1 hr`) opening dedicated **flat 50% off** closing menus directly to cart and UPI checkout.
 
-| Hostel Bulk Unlocks (Instamart) | Flash Surplus Clearouts | Closing Bags (`50% Off` Live Timer) |
-| :---: | :---: | :---: |
-| <img src="docs/screenshots/08-below-retail-bulk-unlocks.png" width="240" alt="Bulk Unlocks hostel pooling cards" /> | <img src="docs/screenshots/09-below-retail-flash-surplus.png" width="240" alt="Flash Surplus product grid" /> | <img src="docs/screenshots/10-closing-bags-menu.png" width="240" alt="Closing Bags 50 percent off restaurant menu" /> |
+| Hostel Bulk Unlocks (Instamart) | Flash Surplus Clearouts |
+| :---: | :---: |
+| <img src="docs/screenshots/08-below-retail-bulk-unlocks.png" width="240" alt="Bulk Unlocks hostel pooling cards" /> | <img src="docs/screenshots/09-below-retail-flash-surplus.png" width="240" alt="Flash Surplus product grid" /> |
 
 ---
 

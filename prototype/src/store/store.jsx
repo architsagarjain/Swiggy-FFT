@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useEffect, useMemo, useReducer, useRef } from 'react';
 import { seedBatches, MEMBER_HINTS, SAMPLE_CARTS } from '../data/batches.js';
-import { BULK_UNLOCKS, FLASH_SURPLUS, CLOSING_BAGS } from '../data/surplus.js';
+import { BULK_UNLOCKS, FLASH_SURPLUS } from '../data/surplus.js';
 import { DROP_POINTS, dropPointById } from '../data/campus.js';
 import { EMPTY_TIMETABLE } from '../data/ahead.js';
 import { feeForCount, creditBack, buildBill } from '../lib/pricing.js';
@@ -70,7 +70,6 @@ const initial = () => ({
   // ---- surplus ----
   unlocks: BULK_UNLOCKS.map((u) => ({ ...u })),
   flash: FLASH_SURPLUS.map((f) => ({ ...f })),
-  bags: CLOSING_BAGS.map((b) => ({ ...b })),
 
   // ---- spaces ----
   spaceBooking: null,
@@ -154,7 +153,7 @@ function reducer(state, action) {
       return { ...state, running: action.running };
     // Director-only: move the wall clock straight to a time of day, without
     // running the whole simulation forward (which would expire live Batches).
-    // Used to reach the 9:30 PM Closing Bag window and the 10:45 PM drop.
+    // Used to reach the 10:45 PM drop.
     case 'SET_CLOCK': {
       const deltaS = (action.mins - state.simMins) * 60;
       return {
@@ -503,12 +502,6 @@ function reducer(state, action) {
           : `${u.needed - u.joined} more in ${u.hostelName} unlocks ₹${u.unlockPrice}.`,
       });
     }
-    case 'TAKE_BAG': {
-      const bags = state.bags.map((b) =>
-        b.id === action.bagId ? { ...b, left: Math.max(0, b.left - 1) } : b,
-      );
-      return { ...state, bags };
-    }
 
     // ---------------- spaces ----------------
     case 'BOOK_SPACE':
@@ -724,7 +717,6 @@ function tick(state, dt) {
   // --- Surplus drift ------------------------------------------
   if (s.tickCount % 24 === 0) {
     s.flash = s.flash.map((f) => (Math.random() < 0.35 && f.left > 1 ? { ...f, left: f.left - 1 } : f));
-    s.bags = s.bags.map((b) => (Math.random() < 0.18 && b.left > 1 ? { ...b, left: b.left - 1 } : b));
     s.unlocks = s.unlocks.map((u) =>
       Math.random() < 0.25 && u.joined < u.needed - 2 ? { ...u, joined: u.joined + 1 } : u,
     );

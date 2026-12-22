@@ -153,7 +153,7 @@ export default function StudentHub() {
               img="/images/surf-excel.jpg"
               name="Below Retail"
               badge="Pool & surplus"
-              desc="Pool Instamart essentials in your Bhavan or pick up closing bags."
+              desc="Pool Instamart essentials in your Bhavan or grab flash deals."
               onClick={() => go('surplus')}
             />
             <FeatureCard

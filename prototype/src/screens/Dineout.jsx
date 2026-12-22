@@ -2,13 +2,11 @@ import React, { useEffect, useState } from 'react';
 import { useStore } from '../store/store.jsx';
 import { mcp } from '../data/mcp/client.js';
 import { inr } from '../lib/pricing.js';
-import { fmtClock } from '../lib/time.js';
+
 import TopVerticalHeader from '../shell/TopVerticalHeader.jsx';
 import FoodTile from '../components/FoodTile.jsx';
 import { AppBar, Rating, SecTitle } from '../components/UI.jsx';
-import {
-  IcSearch, IcCoffee, IcWifi, IcPlug, IcFlame,
-} from '../components/Icons.jsx';
+import { IcSearch, IcCoffee, IcWifi, IcPlug } from '../components/Icons.jsx';
 
 export function DineoutHome() {
   const { state, dispatch } = useStore();
@@ -214,26 +212,6 @@ export function Venue({ id }) {
           </div>
         )}
 
-        {v.closingBag && (
-          <div className="sec">
-            <SecTitle sub={`Unlocks ${fmtClock(v.closingBag.from)} · ₹9 Batch delivery`}>Closing Bag</SecTitle>
-            <div className="callout brand">
-              <div className="ci"><IcFlame size={17} stroke="var(--brand)" /></div>
-              <div className="grow">
-                <div className="t-h3">
-                  {inr(v.closingBag.price)} for {inr(v.closingBag.value)} value
-                </div>
-                <div className="t-caps c4" style={{ marginTop: 2 }}>
-                  {v.closingBag.left} bags left · 10:45 PM drop
-                </div>
-              </div>
-            </div>
-            <div className="sp3" />
-            <button className="btn block soft" onClick={() => dispatch({ type: 'NAV', screen: 'surplus', params: { tab: 'bags' } })}>
-              View Closing Bags
-            </button>
-          </div>
-        )}
         <div className="sp8" />
       </div>
     </div>

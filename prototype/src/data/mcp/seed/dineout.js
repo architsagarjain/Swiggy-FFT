@@ -1,6 +1,6 @@
 // Seed catalogue for the Dineout MCP server.
 // Venues double as Swiggy Spaces hosts (off-peak work tables) and, at night,
-// as Closing Bag merchants — the "all-day café flywheel" from the master doc.
+// as surplus-food merchants — the "all-day café flywheel" from the master doc.
 
 export const VENUES = [
   {
@@ -29,7 +29,6 @@ export const VENUES = [
         { id: 't4', size: 4, label: 'Mezzanine', free: false },
       ],
     },
-    closingBag: { from: 21 * 60 + 30, to: 23 * 60, value: 320, price: 129, left: 6 },
   },
   {
     id: 'v-bakehouse',
@@ -55,7 +54,6 @@ export const VENUES = [
         { id: 't2', size: 4, label: 'Garden table', free: true },
       ],
     },
-    closingBag: { from: 21 * 60 + 30, to: 23 * 60, value: 350, price: 149, left: 4 },
   },
   {
     id: 'v-brewbench',
@@ -82,7 +80,6 @@ export const VENUES = [
         { id: 't3', size: 8, label: 'Project room', free: true },
       ],
     },
-    closingBag: null,
   },
   {
     id: 'v-courtyard',
@@ -108,6 +105,5 @@ export const VENUES = [
         { id: 't2', size: 6, label: 'Indoor booth', free: true },
       ],
     },
-    closingBag: { from: 21 * 60 + 45, to: 23 * 60, value: 280, price: 139, left: 5 },
   },
 ];

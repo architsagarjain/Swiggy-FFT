@@ -4,7 +4,7 @@
 import { RESTAURANTS, MENUS } from './seed/food.js';
 import { PRODUCTS, GO_TO_ITEMS, IM_STORE } from './seed/instamart.js';
 import { VENUES } from './seed/dineout.js';
-import { BULK_UNLOCKS, FLASH_SURPLUS, CLOSING_BAGS } from '../surplus.js';
+import { BULK_UNLOCKS, FLASH_SURPLUS } from '../surplus.js';
 import { DROP_POINTS, CAMPUS } from '../campus.js';
 
 const contains = (hay, needle) => String(hay).toLowerCase().includes(String(needle).toLowerCase());
@@ -171,9 +171,6 @@ export async function handle(server, tool, params = {}) {
 
     case 'surplus.list_flash':
       return { results: FLASH_SURPLUS };
-
-    case 'surplus.list_closing_bags':
-      return { results: CLOSING_BAGS };
 
     case 'surplus.join_unlock':
       return { ok: true, unlockId: params.unlockId };

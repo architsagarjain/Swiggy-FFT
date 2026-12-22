@@ -742,44 +742,6 @@ function buildSteps() {
         await c.scrollBody(240, 850, 'surplus');
       },
     },
-    {
-      id: 'below-closing',
-      actionMs: 2000,
-      readMs: 4600,
-      title: 'Check Closing Bags for nearby restaurants closing soon with live timers',
-      run: (dispatch, state) => {
-        ensureVerifiedAndInside(dispatch, state);
-        if (getActiveScreenName() !== 'surplus') dispatch({ type: 'NAV', screen: 'surplus', params: { tab: 'bags' } });
-      },
-      choreo: async (c) => {
-        await c.waitForScreen('surplus');
-        await c.scrollBody(0, 350, 'surplus');
-        await c.tap({ text: 'Closing Bags' }, { screen: 'surplus', realClick: true });
-        await c.sleep(500);
-      },
-    },
-    {
-      id: 'below-closing-menu-checkout',
-      actionMs: 3000,
-      readMs: 4800,
-      title: 'Order flat 50% off closing menu items straight into Cart for Batch checkout',
-      run: (dispatch, state) => {
-        ensureVerifiedAndInside(dispatch, state);
-      },
-      choreo: async (c, dispatch) => {
-        const restBtn = findElement({ text: 'Pilani Bake House' }, 'surplus');
-        if (restBtn) {
-          await c.tap({ text: 'Pilani Bake House' }, { screen: 'surplus', realClick: true });
-        } else {
-          dispatch({ type: 'NAV', screen: 'closingMenu', params: { id: 'r-bakehouse' } });
-        }
-        await c.waitForScreen('closingMenu');
-        await c.tap({ text: 'ADD' }, { screen: 'closingMenu', realClick: true });
-        await c.sleep(360);
-        await c.tap('[data-wt="cart-bar"]', { screen: 'closingMenu', realClick: true });
-        await c.waitForScreen('cart');
-      },
-    },
 
     // ================= ACT V: BACK TO HUB -> SWIGGY SPACES + CHECKOUT =================
     {

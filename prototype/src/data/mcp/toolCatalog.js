@@ -68,7 +68,6 @@ export const TOOLS = {
   'ahead.plan_week': { server: 'food', status: 'PROPOSED', group: 'Ahead', desc: 'Pre-book the week into Batch slots' },
   'surplus.list_bulk_unlocks': { server: 'im', status: 'PROPOSED', group: 'Surplus', desc: 'Brand-funded hostel group deals' },
   'surplus.list_flash': { server: 'im', status: 'PROPOSED', group: 'Surplus', desc: 'Short-expiry dark-store stock (WMS)' },
-  'surplus.list_closing_bags': { server: 'food', status: 'PROPOSED', group: 'Surplus', desc: 'Bakery / café closing-hour bags' },
   'surplus.join_unlock': { server: 'im', status: 'PROPOSED', group: 'Surplus', desc: 'Add yourself to a group unlock' },
   'spaces.search': { server: 'dineout', status: 'PROPOSED', group: 'Spaces', desc: 'Off-peak café work tables' },
   'spaces.hold_table': { server: 'dineout', status: 'PROPOSED', group: 'Spaces', desc: 'Hold a work table, charge redeemed on food' },

@@ -17,7 +17,6 @@ export const RESTAURANTS = [
     hue: 22,
     veg: false,
     promoted: true,
-    closingBags: false,
   },
   {
     id: 'r-southbowl',
@@ -32,7 +31,6 @@ export const RESTAURANTS = [
     offer: { text: '50% OFF UPTO ₹100', sub: 'Use STUDENT50' },
     hue: 38,
     veg: true,
-    closingBags: false,
   },
   {
     id: 'r-wokbox',
@@ -47,7 +45,6 @@ export const RESTAURANTS = [
     offer: { text: 'FLAT ₹75 OFF', sub: 'Above ₹249' },
     hue: 8,
     veg: false,
-    closingBags: false,
   },
   {
     id: 'r-chaipoint',
@@ -63,7 +60,6 @@ export const RESTAURANTS = [
     hue: 32,
     veg: true,
     open24: true,
-    closingBags: false,
   },
   {
     id: 'r-pizzaloft',
@@ -78,7 +74,6 @@ export const RESTAURANTS = [
     offer: { text: 'BUY 1 GET 1', sub: 'On medium pizzas' },
     hue: 14,
     veg: false,
-    closingBags: false,
   },
   {
     id: 'r-rollsmith',
@@ -93,7 +88,6 @@ export const RESTAURANTS = [
     offer: { text: '₹60 OFF ABOVE ₹199', sub: '' },
     hue: 26,
     veg: false,
-    closingBags: false,
   },
   {
     id: 'r-bakehouse',
@@ -105,11 +99,10 @@ export const RESTAURANTS = [
     costForTwo: 220,
     cluster: 'cl-1',
     distanceKm: 1.7,
-    offer: { text: 'CLOSING BAGS 9:30 PM', sub: '₹320 value for ₹129' },
+    offer: { text: 'ITEMS AT ₹35', sub: 'Fresh bakes' },
     hue: 34,
     veg: true,
     fssai: '12722008000123',
-    closingBags: true,
   },
   {
     id: 'r-cafedelta',
@@ -125,7 +118,6 @@ export const RESTAURANTS = [
     hue: 20,
     veg: false,
     fssai: '12722008000456',
-    closingBags: true,
     spaces: true,
   },
   {
@@ -141,7 +133,6 @@ export const RESTAURANTS = [
     offer: { text: 'UNLIMITED THALI ₹149', sub: 'Student price' },
     hue: 30,
     veg: true,
-    closingBags: false,
   },
   {
     id: 'r-burgerbay',
@@ -156,7 +147,6 @@ export const RESTAURANTS = [
     offer: { text: '₹125 COMBO', sub: 'Burger + fries' },
     hue: 12,
     veg: false,
-    closingBags: false,
   },
 ];
 

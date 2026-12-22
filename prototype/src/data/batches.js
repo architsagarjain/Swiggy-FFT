@@ -86,8 +86,7 @@ export function seedBatches(nowMins) {
       timerMins: 180,
       joinRate: 0.5,
     }),
-    // The 10:45 PM night drop. Every Closing Bag and late surplus order rides
-    // this one run, which is what makes a ₹149 bag cost ₹9 to deliver.
+    // The 10:45 PM night drop. Every late surplus order rides this one run.
     mk({
       id: makeBatchId(9045),
       vertical: 'food',
