@@ -271,7 +271,6 @@ export function Processing(props) {
         dropPointId: state.dropPointId,
         dropPointName: drop.name,
         riderName: 'Suresh K.',
-        riderPhone: '+91 •••• ••21',
         placedAt: state.simMins,
         bulkFallbackRule: state.bulkFallbackRule,
         status: mode === 'solo' ? 'preparing' : 'placed',

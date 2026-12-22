@@ -78,7 +78,6 @@ export default function Account() {
               <div style={{ font: '800 22px/1.15 var(--font)', color: 'var(--ink-1)' }}>
                 {state.name} Sharma
               </div>
-              <div className="t-bodys c3" style={{ marginTop: 4 }}>+91 - 9876543210</div>
               <div className="t-bodys c3" style={{ marginTop: 1 }}>
                 {state.verified ? state.email : 'riya.sharma07@example.com'}
               </div>
